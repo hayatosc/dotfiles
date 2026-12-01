@@ -9895,64 +9895,75 @@ url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-
 url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
 
 [[tools."github:steipete/gogcli"]]
-version = "0.47.1"
+version = "0.48.1"
 backend = "github:steipete/gogcli"
-specifiers = ["v0.47.1"]
+specifiers = ["v0.48.1"]
 
 [tools."github:steipete/gogcli"."platforms.linux-arm64"]
-checksum = "sha256:c677ac6abf5e187e987a87fe1b588f454b002a7d7019de81b9e8db02e9e902b6"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303659"
+checksum = "sha256:c091fa2014dc3d5608acef4d09fb3bb4a3eb71e4cff898b5eaddd9703599e45c"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755825"
 
 [tools."github:steipete/gogcli"."platforms.linux-arm64-musl"]
-checksum = "sha256:c677ac6abf5e187e987a87fe1b588f454b002a7d7019de81b9e8db02e9e902b6"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303659"
+checksum = "sha256:c091fa2014dc3d5608acef4d09fb3bb4a3eb71e4cff898b5eaddd9703599e45c"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755825"
 
 [tools."github:steipete/gogcli"."platforms.linux-x64"]
-checksum = "sha256:279bc3a03c1919d774e268ef229949f45b753a0e21257f9fb315b05be7a40ea9"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303615"
+checksum = "sha256:dcd956e09d1222a07c1304d836f8acd55266b2fa241ef466580ced6a02453d72"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755747"
 
 [tools."github:steipete/gogcli"."platforms.linux-x64-baseline"]
-checksum = "sha256:279bc3a03c1919d774e268ef229949f45b753a0e21257f9fb315b05be7a40ea9"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303615"
+checksum = "sha256:dcd956e09d1222a07c1304d836f8acd55266b2fa241ef466580ced6a02453d72"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755747"
 
 [tools."github:steipete/gogcli"."platforms.linux-x64-musl"]
-checksum = "sha256:279bc3a03c1919d774e268ef229949f45b753a0e21257f9fb315b05be7a40ea9"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303615"
+checksum = "sha256:dcd956e09d1222a07c1304d836f8acd55266b2fa241ef466580ced6a02453d72"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755747"
 
 [tools."github:steipete/gogcli"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:279bc3a03c1919d774e268ef229949f45b753a0e21257f9fb315b05be7a40ea9"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_linux_amd64.tar.gz"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303615"
+checksum = "sha256:dcd956e09d1222a07c1304d836f8acd55266b2fa241ef466580ced6a02453d72"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_linux_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755747"
 
 [tools."github:steipete/gogcli"."platforms.macos-arm64"]
-checksum = "sha256:40078e4a5d55ebf16bdbc99d4f5c0e3f0d5e8c862d536417ae4eae3c4008571a"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303563"
+checksum = "sha256:efb56f2400fcf6a7f25ae38a1e165fb4f9f5fd7f7b18e76b4c0b82c1e35b802f"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755687"
 
 [tools."github:steipete/gogcli"."platforms.macos-x64"]
-checksum = "sha256:bf7144a9d6f6ecebbabd2028f121fabcec0f248dd69393991adda6f34e2aaf9e"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303496"
+checksum = "sha256:c8d8a0f0ecc93b85c47e8be792bc9ac1a68de3a7cfabbc26e6e3ac3baa882635"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755604"
 
 [tools."github:steipete/gogcli"."platforms.macos-x64-baseline"]
-checksum = "sha256:bf7144a9d6f6ecebbabd2028f121fabcec0f248dd69393991adda6f34e2aaf9e"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_darwin_amd64.tar.gz"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303496"
+checksum = "sha256:c8d8a0f0ecc93b85c47e8be792bc9ac1a68de3a7cfabbc26e6e3ac3baa882635"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_darwin_amd64.tar.gz"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755604"
 
 [tools."github:steipete/gogcli"."platforms.windows-x64"]
-checksum = "sha256:601736463541f7a423f6bd180d14580e5ef6f2f1562768eff2756b713d0511a5"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_windows_amd64.zip"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303731"
+checksum = "sha256:339d764d2e1b1f57f4b3efeaef72ef933950f3929cc72387af468ff1b62db61a"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_windows_amd64.zip"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755904"
 
 [tools."github:steipete/gogcli"."platforms.windows-x64-baseline"]
-checksum = "sha256:601736463541f7a423f6bd180d14580e5ef6f2f1562768eff2756b713d0511a5"
-url = "https://github.com/steipete/gogcli/releases/download/v0.47.1/gogcli_0.47.1_windows_amd64.zip"
-url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/680303731"
+checksum = "sha256:339d764d2e1b1f57f4b3efeaef72ef933950f3929cc72387af468ff1b62db61a"
+checksum_source = "mise-versions"
+url = "https://github.com/steipete/gogcli/releases/download/v0.48.1/gogcli_0.48.1_windows_amd64.zip"
+url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/753755904"
 
 [[tools."github:zenbu-labs/terminal-browser"]]
 version = "0.16.3"
