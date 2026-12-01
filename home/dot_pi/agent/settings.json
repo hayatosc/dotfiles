@@ -140,7 +140,7 @@
     }
   },
   "deviceId": "8163c489-4b15-4858-97dc-3db771150f16",
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.5.2",
   "packages": [
     "npm:@tian.zuo/pi-antigravity",
     "npm:billion-context",
@@ -154,5 +154,9 @@
     "!**/synced/**"
   ],
   "defaultProvider": "openai-codex",
-  "defaultModel": "gpt-6.2-sol"
+  "defaultModel": "gpt-6.2-sol",
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:@tian.zuo/pi-antigravity\",\"scope\":\"user\"}": "0.12.1",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.89.0"
+  }
 }
