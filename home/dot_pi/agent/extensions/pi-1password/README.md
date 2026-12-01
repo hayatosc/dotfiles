@@ -18,7 +18,7 @@ and Linux `/dev/shm` for private, memory-backed OAuth write templates.
 - `migrateFrom` (optional, API key): exact old command strings that may be
   replaced by the reference. They are never executed by the extension.
 
-OpenAI OAuth, legacy OpenAI Codex OAuth (`openai-codex`), and OpenCode Go API keys are configured initially. The two OpenAI providers use separate vault items because their credentials are not interchangeable. To add an API
+OpenAI OAuth, legacy OpenAI Codex OAuth (`openai-codex`), xAI OAuth (`xai`, used by Grok), and OpenCode Go API keys are configured initially. The two OpenAI providers use separate vault items because their credentials are not interchangeable. To add an API
 key provider, create its concealed credential in 1Password and add a binding:
 
 ```ts

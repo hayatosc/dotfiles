@@ -56,4 +56,9 @@ export const providerBindings: readonly ProviderBinding[] = [
 		secret: { vault: "se3eb3uxlsudn7iaovhnd5rhme", item: "els2royogfchhan5dtsygmt7l4", field: "credential" },
 		migrateFrom: ['!op read "op://dev/OpenCode/credential"'],
 	},
+	{
+		providerId: "xai",
+		type: "oauth",
+		secret: { vault: "se3eb3uxlsudn7iaovhnd5rhme", item: "wclswr2ozothciquqo4inlmj3q", field: "credential" },
+	},
 ];
