@@ -11,10 +11,10 @@ main() (
     # The official APM and rtk releases are pinned to the repository's mise lock.
     case $(uname -m) in
         x86_64)
-            arch=x86_64 checksum=e6374402c74318f7c8bef97a90d8572d049fdab0dc3871492c6b0647ae9e881f
+            arch=x86_64 checksum=e6ee846e6625d2ed6e29a73273550e65b8482e6598d2ab3c24a9a68dc6678c17
             rtk_target=x86_64-unknown-linux-musl rtk_checksum=5028d3b19a8f0990d30fec9fbb07e32782bc5698e618fb1861aad8a9ccba4eb5 ;;
         aarch64)
-            arch=arm64 checksum=ac40dd0efd1af35a56847beedde96854530d2f54851e026728da017d3af827f8
+            arch=arm64 checksum=06e142d76368aa4d8b1e933979b8260b16eaa41abbccbb6173d34be51754f429
             rtk_target=aarch64-unknown-linux-gnu rtk_checksum=8d6d1aad9e69b42481eda7039507d1f7ee93698f87713cecd873d287c1931632 ;;
         *) die 'supported architectures: x86_64 and aarch64' ;;
     esac
@@ -79,7 +79,7 @@ main() (
     repo=$work/source
     mkdir "$repo"
     tar -xzf "$work/source.tar.gz" -C "$repo" --strip-components=1
-    fetch "https://github.com/microsoft/apm/releases/download/v0.33.0/apm-linux-$arch.tar.gz" "$work/apm.tar.gz"
+    fetch "https://github.com/microsoft/apm/releases/download/v0.39.1/apm-linux-$arch.tar.gz" "$work/apm.tar.gz"
     printf '%s  %s\n' "$checksum" "$work/apm.tar.gz" | sha256sum -c -
     tar -xzf "$work/apm.tar.gz" -C "$work"
     fetch "https://github.com/rtk-ai/rtk/releases/download/v0.51.0/rtk-$rtk_target.tar.gz" "$work/rtk.tar.gz"
