@@ -9966,67 +9966,67 @@ url = "https://github.com/steipete/gogcli/releases/download/v0.48.2/gogcli_0.48.
 url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/806092641"
 
 [[tools."github:zenbu-labs/terminal-browser"]]
-version = "0.16.3"
+version = "0.16.4"
 backend = "github:zenbu-labs/terminal-browser"
-specifiers = ["v0.16.3"]
+specifiers = ["v0.16.4"]
 unsupported_platforms = [
     "windows-x64",
     "windows-x64-baseline",
 ]
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-arm64"]
-checksum = "sha256:805201d715a6c684c8c1d5187d90639f077f8ffae68934e1197bcd0d13682037"
+checksum = "sha256:fe6b8f056aeb864822e4946ac1b6941fba8bf17cdb001ef5ad19127bc4772d30"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/790102421"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490632"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-arm64-musl"]
-checksum = "sha256:805201d715a6c684c8c1d5187d90639f077f8ffae68934e1197bcd0d13682037"
+checksum = "sha256:fe6b8f056aeb864822e4946ac1b6941fba8bf17cdb001ef5ad19127bc4772d30"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/790102421"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490632"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64"]
-checksum = "sha256:b66199f47ec18b00a47423cc8095dc06898eaed0c4f247a252cfce76388ea151"
+checksum = "sha256:8a2e6618e389c9f7de0c8712b3bfc4aede679fab95c7e80bb6f3ffea49413b96"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/790102419"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490630"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64-baseline"]
-checksum = "sha256:b66199f47ec18b00a47423cc8095dc06898eaed0c4f247a252cfce76388ea151"
+checksum = "sha256:8a2e6618e389c9f7de0c8712b3bfc4aede679fab95c7e80bb6f3ffea49413b96"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/790102419"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490630"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64-musl"]
-checksum = "sha256:b66199f47ec18b00a47423cc8095dc06898eaed0c4f247a252cfce76388ea151"
+checksum = "sha256:8a2e6618e389c9f7de0c8712b3bfc4aede679fab95c7e80bb6f3ffea49413b96"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/790102419"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490630"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:b66199f47ec18b00a47423cc8095dc06898eaed0c4f247a252cfce76388ea151"
+checksum = "sha256:8a2e6618e389c9f7de0c8712b3bfc4aede679fab95c7e80bb6f3ffea49413b96"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/790102419"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490630"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.macos-arm64"]
-checksum = "sha256:42e894a411f54ca9a55237f6c654c9c7a90f45966ff74d4d9b36ae0d608dbe87"
+checksum = "sha256:b556db95ed26307abeea8eaedd5f36e6b0bb015a43d7c17442fec295dd69d595"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/790102411"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490633"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.macos-x64"]
-checksum = "sha256:e867238ff3c4717ea129a2af996dfbbf8d2783bb593d72779b158feac68bfb24"
+checksum = "sha256:d606a84bfa1eb942db6a3a30f40de6cb531b53eca13ca3ad386cfd91e9755e84"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/790102420"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490631"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.macos-x64-baseline"]
-checksum = "sha256:e867238ff3c4717ea129a2af996dfbbf8d2783bb593d72779b158feac68bfb24"
+checksum = "sha256:d606a84bfa1eb942db6a3a30f40de6cb531b53eca13ca3ad386cfd91e9755e84"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.3/terminal-browser-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/790102420"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490631"
 
 [[tools.go]]
 version = "1.27.4"
@@ -11688,16 +11688,16 @@ checksum = "sha256:158f7685b44de51f6c0df1d153526cbcd3e1bc739a8dfc607721cef75de9e
 url = "https://nodejs.org/dist/v24.21.0/node-v24.21.0-win-x64.zip"
 
 [[tools."npm:@opencode/cli"]]
-version = "2.4.2"
-aube = { path = ".mise/locks/npm-opencode-cli/2.4.2", digest = "sha256:e2c041c208838433713c3f73ff7c42a6447e32b5f2d0cefdc7aee3697b8804ff" }
+version = "2.4.3"
+aube = { path = ".mise/locks/npm-opencode-cli/2.4.2", digest = "sha256:5da9f96e12887bd64fae07f2740d8f28a8dc1d469eff6d9bdb81f05afe3a7634" }
 backend = "npm:@opencode/cli"
-specifiers = ["2.4.2"]
+specifiers = ["2.4.3"]
 
 [[tools."npm:@xai-official/grok"]]
-version = "1.0.94"
-aube = { path = ".mise/locks/npm-xai-official-grok/1.0.94", digest = "sha256:de3e4fe61371b9e1020a5faf5b7862203194bc9e0c24e384d9a5a6214c264542" }
+version = "1.0.95"
+aube = { path = ".mise/locks/npm-xai-official-grok/1.0.95", digest = "sha256:ee484ada764469d548a01a9d849373130d6dba5584c0a2ac4dce1bb8bd07454c" }
 backend = "npm:@xai-official/grok"
-specifiers = ["1.0.94"]
+specifiers = ["1.0.95"]
 
 [[tools."npm:acpx"]]
 version = "0.23.0"
