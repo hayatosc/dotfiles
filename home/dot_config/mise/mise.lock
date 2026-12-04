@@ -11689,7 +11689,7 @@ url = "https://nodejs.org/dist/v24.21.0/node-v24.21.0-win-x64.zip"
 
 [[tools."npm:@opencode/cli"]]
 version = "2.4.3"
-aube = { path = ".mise/locks/npm-opencode-cli/2.4.2", digest = "sha256:5da9f96e12887bd64fae07f2740d8f28a8dc1d469eff6d9bdb81f05afe3a7634" }
+aube = { path = ".mise/locks/npm-opencode-cli/2.4.3", digest = "sha256:5da9f96e12887bd64fae07f2740d8f28a8dc1d469eff6d9bdb81f05afe3a7634" }
 backend = "npm:@opencode/cli"
 specifiers = ["2.4.3"]
 
