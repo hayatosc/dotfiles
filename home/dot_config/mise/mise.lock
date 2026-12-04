@@ -11694,10 +11694,10 @@ backend = "npm:@opencode/cli"
 specifiers = ["2.4.3"]
 
 [[tools."npm:@xai-official/grok"]]
-version = "1.0.97"
-aube = { path = ".mise/locks/npm-xai-official-grok/1.0.97", digest = "sha256:3c649612ee91a5cd39a7744c939df223116f885c53bfa89d2ddfd459e25ae369" }
+version = "1.0.98"
+aube = { path = ".mise/locks/npm-xai-official-grok/1.0.98", digest = "sha256:3bf436bbcfae7da65df8901c40b99292e40b840039979a5d1cbd93cf77eac7c5" }
 backend = "npm:@xai-official/grok"
-specifiers = ["1.0.97"]
+specifiers = ["1.0.98"]
 
 [[tools."npm:acpx"]]
 version = "0.23.0"
