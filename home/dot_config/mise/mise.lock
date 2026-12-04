@@ -7168,9 +7168,9 @@ url = "https://github.com/k1LoW/git-wt/releases/download/v0.30.0/git-wt_v0.30.0_
 url_api = "https://api.github.com/repos/k1LoW/git-wt/releases/assets/622546222"
 
 [[tools."aqua:rossmacarthur/sheldon"]]
-version = "0.8.5"
+version = "0.8.6"
 backend = "aqua:rossmacarthur/sheldon"
-specifiers = ["0.8.5"]
+specifiers = ["0.8.6"]
 unsupported_platforms = [
     "macos-x64",
     "macos-x64-baseline",
@@ -7179,39 +7179,46 @@ unsupported_platforms = [
 ]
 
 [tools."aqua:rossmacarthur/sheldon"."platforms.linux-arm64"]
-checksum = "sha256:1f6b792e49e259f7c313e9921c8d4ad638d827abc2c023efe0588a55678f9a3e"
-url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.5/sheldon-0.8.5-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/275183538"
+checksum = "sha256:166a334defa72bef306ca95a61eb2f2cf766beb55c8bb837be3188b21e401582"
+checksum_source = "mise-versions"
+url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.6/sheldon-0.8.6-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/816181317"
 
 [tools."aqua:rossmacarthur/sheldon"."platforms.linux-arm64-musl"]
-checksum = "sha256:1f6b792e49e259f7c313e9921c8d4ad638d827abc2c023efe0588a55678f9a3e"
-url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.5/sheldon-0.8.5-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/275183538"
+checksum = "sha256:166a334defa72bef306ca95a61eb2f2cf766beb55c8bb837be3188b21e401582"
+checksum_source = "mise-versions"
+url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.6/sheldon-0.8.6-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/816181317"
 
 [tools."aqua:rossmacarthur/sheldon"."platforms.linux-x64"]
-checksum = "sha256:80aa0be617072c278d67fd6c5fbce4903d3801d78b6abf8f058f0648d2242c78"
-url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.5/sheldon-0.8.5-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/275183514"
+checksum = "sha256:1903adbede5fbcac3037e21c8a0cee203f71192419408a44900028136e1b96e5"
+checksum_source = "mise-versions"
+url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.6/sheldon-0.8.6-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/816183221"
 
 [tools."aqua:rossmacarthur/sheldon"."platforms.linux-x64-baseline"]
-checksum = "sha256:80aa0be617072c278d67fd6c5fbce4903d3801d78b6abf8f058f0648d2242c78"
-url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.5/sheldon-0.8.5-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/275183514"
+checksum = "sha256:1903adbede5fbcac3037e21c8a0cee203f71192419408a44900028136e1b96e5"
+checksum_source = "mise-versions"
+url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.6/sheldon-0.8.6-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/816183221"
 
 [tools."aqua:rossmacarthur/sheldon"."platforms.linux-x64-musl"]
-checksum = "sha256:80aa0be617072c278d67fd6c5fbce4903d3801d78b6abf8f058f0648d2242c78"
-url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.5/sheldon-0.8.5-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/275183514"
+checksum = "sha256:1903adbede5fbcac3037e21c8a0cee203f71192419408a44900028136e1b96e5"
+checksum_source = "mise-versions"
+url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.6/sheldon-0.8.6-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/816183221"
 
 [tools."aqua:rossmacarthur/sheldon"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:80aa0be617072c278d67fd6c5fbce4903d3801d78b6abf8f058f0648d2242c78"
-url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.5/sheldon-0.8.5-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/275183514"
+checksum = "sha256:1903adbede5fbcac3037e21c8a0cee203f71192419408a44900028136e1b96e5"
+checksum_source = "mise-versions"
+url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.6/sheldon-0.8.6-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/816183221"
 
 [tools."aqua:rossmacarthur/sheldon"."platforms.macos-arm64"]
-checksum = "sha256:6e47f10a25f165b095eb2bde1ab617d4d34ad6f3ff2ca984167ca94fadd52730"
-url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.5/sheldon-0.8.5-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/275183435"
+checksum = "sha256:81ea2bbbebcd97418a88a1420512d145730888709c3672262a7db940ee3738f3"
+checksum_source = "mise-versions"
+url = "https://github.com/rossmacarthur/sheldon/releases/download/0.8.6/sheldon-0.8.6-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rossmacarthur/sheldon/releases/assets/816182264"
 
 [[tools.ast-grep]]
 version = "0.51.3"
