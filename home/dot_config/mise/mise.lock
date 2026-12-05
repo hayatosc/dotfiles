@@ -6977,75 +6977,75 @@ url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza.exe_x8
 url_api = "https://api.github.com/repos/eza-community/eza/releases/assets/471228877"
 
 [[tools."aqua:google-antigravity/antigravity-cli"]]
-version = "1.5.21"
+version = "1.5.22"
 backend = "aqua:google-antigravity/antigravity-cli"
-specifiers = ["1.5.21"]
+specifiers = ["1.5.22"]
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-arm64"]
-checksum = "sha256:e12d1b26e0da0010b0fe1a83f5934e3a335be287cd909128f81d91ecb0473400"
+checksum = "sha256:e30a9c3967d83cbd133db82270f2f594cecf2d69b015d233687c0b9554478df1"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376388"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821054954"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:e12d1b26e0da0010b0fe1a83f5934e3a335be287cd909128f81d91ecb0473400"
+checksum = "sha256:e30a9c3967d83cbd133db82270f2f594cecf2d69b015d233687c0b9554478df1"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376388"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821054954"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64"]
-checksum = "sha256:45c992ac7a08475fe895a4fc7cbb865f62d8454027f2f5174a5902c4621b426b"
+checksum = "sha256:20bb40340b92eaa59adac40b4b7afa02da0d10eed87faeac46d89bea009c648b"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376378"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821054945"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64-baseline"]
-checksum = "sha256:45c992ac7a08475fe895a4fc7cbb865f62d8454027f2f5174a5902c4621b426b"
+checksum = "sha256:20bb40340b92eaa59adac40b4b7afa02da0d10eed87faeac46d89bea009c648b"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376378"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821054945"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64-musl"]
-checksum = "sha256:45c992ac7a08475fe895a4fc7cbb865f62d8454027f2f5174a5902c4621b426b"
+checksum = "sha256:20bb40340b92eaa59adac40b4b7afa02da0d10eed87faeac46d89bea009c648b"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376378"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821054945"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:45c992ac7a08475fe895a4fc7cbb865f62d8454027f2f5174a5902c4621b426b"
+checksum = "sha256:20bb40340b92eaa59adac40b4b7afa02da0d10eed87faeac46d89bea009c648b"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376378"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821054945"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.macos-arm64"]
-checksum = "sha256:e16448a245531879074e2959eb03b181defa25f5b8e70dfb5b2d7a0e9fac1342"
+checksum = "sha256:41c133a87705e7ac33c5cb79f180c57ab1749468874fc11d1517f4e2b5f7e3ef"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_mac_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376778"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_mac_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821055398"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.macos-x64"]
-checksum = "sha256:ca6cfe6b56f4a151da33772b29df55b17c634df5a417463f78aaac9c29bf2be1"
+checksum = "sha256:f370a68c102cc68f315c460b7e88770323e252787f20719c783d8ee954bc07de"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_mac_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376372"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_mac_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821054951"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.macos-x64-baseline"]
-checksum = "sha256:ca6cfe6b56f4a151da33772b29df55b17c634df5a417463f78aaac9c29bf2be1"
+checksum = "sha256:f370a68c102cc68f315c460b7e88770323e252787f20719c783d8ee954bc07de"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_mac_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376372"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_mac_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821054951"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.windows-x64"]
-checksum = "sha256:02623086aac6cfd77df9e8e1570ce703cc55508e3210b2111a415c1bb22bb3a0"
+checksum = "sha256:0cf0b4e1fe23341d55aee23cd8df46120b88c37dc7cef340e7debfe3764262af"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_windows_x64.zip"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376793"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_windows_x64.zip"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821055411"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.windows-x64-baseline"]
-checksum = "sha256:02623086aac6cfd77df9e8e1570ce703cc55508e3210b2111a415c1bb22bb3a0"
+checksum = "sha256:0cf0b4e1fe23341d55aee23cd8df46120b88c37dc7cef340e7debfe3764262af"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.21/agy_cli_windows_x64.zip"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/816376793"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.22/agy_cli_windows_x64.zip"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/821055411"
 
 [[tools."aqua:helix-editor/helix"]]
 version = "25.07.1"
@@ -9984,67 +9984,67 @@ url = "https://github.com/steipete/gogcli/releases/download/v0.48.2/gogcli_0.48.
 url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/806092641"
 
 [[tools."github:zenbu-labs/terminal-browser"]]
-version = "0.16.4"
+version = "0.16.6"
 backend = "github:zenbu-labs/terminal-browser"
-specifiers = ["v0.16.4"]
+specifiers = ["v0.16.6"]
 unsupported_platforms = [
     "windows-x64",
     "windows-x64-baseline",
 ]
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-arm64"]
-checksum = "sha256:fe6b8f056aeb864822e4946ac1b6941fba8bf17cdb001ef5ad19127bc4772d30"
+checksum = "sha256:74be1c7aa06def439e314fae6b340423b9f65183c79f9ad264da071e11abf184"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490632"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865949"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-arm64-musl"]
-checksum = "sha256:fe6b8f056aeb864822e4946ac1b6941fba8bf17cdb001ef5ad19127bc4772d30"
+checksum = "sha256:74be1c7aa06def439e314fae6b340423b9f65183c79f9ad264da071e11abf184"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490632"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865949"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64"]
-checksum = "sha256:8a2e6618e389c9f7de0c8712b3bfc4aede679fab95c7e80bb6f3ffea49413b96"
+checksum = "sha256:24481d5b5ce0961396a680b8640e6aa8251544ee0831fb2afb21e76bead8d0d5"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490630"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865954"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64-baseline"]
-checksum = "sha256:8a2e6618e389c9f7de0c8712b3bfc4aede679fab95c7e80bb6f3ffea49413b96"
+checksum = "sha256:24481d5b5ce0961396a680b8640e6aa8251544ee0831fb2afb21e76bead8d0d5"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490630"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865954"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64-musl"]
-checksum = "sha256:8a2e6618e389c9f7de0c8712b3bfc4aede679fab95c7e80bb6f3ffea49413b96"
+checksum = "sha256:24481d5b5ce0961396a680b8640e6aa8251544ee0831fb2afb21e76bead8d0d5"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490630"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865954"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:8a2e6618e389c9f7de0c8712b3bfc4aede679fab95c7e80bb6f3ffea49413b96"
+checksum = "sha256:24481d5b5ce0961396a680b8640e6aa8251544ee0831fb2afb21e76bead8d0d5"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490630"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865954"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.macos-arm64"]
-checksum = "sha256:b556db95ed26307abeea8eaedd5f36e6b0bb015a43d7c17442fec295dd69d595"
+checksum = "sha256:84c3d1ec8dfdc2fac60b76756ec0fadb545b56cc1664b98dea8318b7e970f122"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490633"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865950"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.macos-x64"]
-checksum = "sha256:d606a84bfa1eb942db6a3a30f40de6cb531b53eca13ca3ad386cfd91e9755e84"
+checksum = "sha256:99dfc111f9e248ce998e409085b8d166900f7b3d56e5d4dcaf3572e1571de0fa"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490631"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865948"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.macos-x64-baseline"]
-checksum = "sha256:d606a84bfa1eb942db6a3a30f40de6cb531b53eca13ca3ad386cfd91e9755e84"
+checksum = "sha256:99dfc111f9e248ce998e409085b8d166900f7b3d56e5d4dcaf3572e1571de0fa"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.4/terminal-browser-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/809490631"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865948"
 
 [[tools.go]]
 version = "1.27.4"
@@ -11712,10 +11712,10 @@ backend = "npm:@opencode/cli"
 specifiers = ["2.4.3"]
 
 [[tools."npm:@xai-official/grok"]]
-version = "1.0.99"
-aube = { path = ".mise/locks/npm-xai-official-grok/1.0.99", digest = "sha256:05a9b97534f607378aba23a48d9f0ac26826300ad56cd43801f6a66c9c317b53" }
+version = "1.0.100"
+aube = { path = ".mise/locks/npm-xai-official-grok/1.0.100", digest = "sha256:b13f58a8da9f23235eccf1b939d39f75d0eb8ac888d4912410434db924aa3998" }
 backend = "npm:@xai-official/grok"
-specifiers = ["1.0.99"]
+specifiers = ["1.0.100"]
 
 [[tools."npm:acpx"]]
 version = "0.23.0"
