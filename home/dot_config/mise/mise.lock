@@ -11717,10 +11717,10 @@ checksum = "sha256:158f7685b44de51f6c0df1d153526cbcd3e1bc739a8dfc607721cef75de9e
 url = "https://nodejs.org/dist/v24.21.0/node-v24.21.0-win-x64.zip"
 
 [[tools."npm:@opencode/cli"]]
-version = "2.4.3"
-aube = { path = ".mise/locks/npm-opencode-cli/2.4.3", digest = "sha256:5da9f96e12887bd64fae07f2740d8f28a8dc1d469eff6d9bdb81f05afe3a7634" }
+version = "2.4.4"
+aube = { path = ".mise/locks/npm-opencode-cli/2.4.4", digest = "sha256:3ef149a94f29f2000fb949ceb87887e2dae1e67b219128d47e8f39c060209860" }
 backend = "npm:@opencode/cli"
-specifiers = ["2.4.3"]
+specifiers = ["2.4.4"]
 
 [[tools."npm:@xai-official/grok"]]
 version = "1.0.102"
