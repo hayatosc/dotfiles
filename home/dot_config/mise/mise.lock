@@ -9853,64 +9853,75 @@ url = "https://github.com/microsoft/apm/releases/download/v0.39.4/apm-windows-x8
 url_api = "https://api.github.com/repos/microsoft/apm/releases/assets/824032024"
 
 [[tools."github:mizchi/actrun"]]
-version = "0.32.0"
+version = "0.32.1"
 backend = "github:mizchi/actrun"
-specifiers = ["v0.32.0"]
+specifiers = ["v0.32.1"]
 
 [tools."github:mizchi/actrun"."platforms.linux-arm64"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:04423428c174192b3f3c5e42bd299b65e67b07acab133b814147066a93741b61"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/mizchi-actrun-0.32.1.tgz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821488567"
 
 [tools."github:mizchi/actrun"."platforms.linux-arm64-musl"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:04423428c174192b3f3c5e42bd299b65e67b07acab133b814147066a93741b61"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/mizchi-actrun-0.32.1.tgz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821488567"
 
 [tools."github:mizchi/actrun"."platforms.linux-x64"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:5d27c7db3b17cbdc878dca9bc76b6a23203d0a1f68702c45378db7e65df58ee6"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/actrun-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821500116"
 
 [tools."github:mizchi/actrun"."platforms.linux-x64-baseline"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:5d27c7db3b17cbdc878dca9bc76b6a23203d0a1f68702c45378db7e65df58ee6"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/actrun-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821500116"
 
 [tools."github:mizchi/actrun"."platforms.linux-x64-musl"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:5d27c7db3b17cbdc878dca9bc76b6a23203d0a1f68702c45378db7e65df58ee6"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/actrun-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821500116"
 
 [tools."github:mizchi/actrun"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:5d27c7db3b17cbdc878dca9bc76b6a23203d0a1f68702c45378db7e65df58ee6"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/actrun-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821500116"
 
 [tools."github:mizchi/actrun"."platforms.macos-arm64"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:faf4e7fe0b85a1278bb4365e60e4efa0461109e9f1e98619d622d519e383872f"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/actrun-macos-arm64.tar.gz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821500115"
 
 [tools."github:mizchi/actrun"."platforms.macos-x64"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:04423428c174192b3f3c5e42bd299b65e67b07acab133b814147066a93741b61"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/mizchi-actrun-0.32.1.tgz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821488567"
 
 [tools."github:mizchi/actrun"."platforms.macos-x64-baseline"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:04423428c174192b3f3c5e42bd299b65e67b07acab133b814147066a93741b61"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/mizchi-actrun-0.32.1.tgz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821488567"
 
 [tools."github:mizchi/actrun"."platforms.windows-x64"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:04423428c174192b3f3c5e42bd299b65e67b07acab133b814147066a93741b61"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/mizchi-actrun-0.32.1.tgz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821488567"
 
 [tools."github:mizchi/actrun"."platforms.windows-x64-baseline"]
-checksum = "sha256:7f69390dad86c442bc8bf1cec94865ada34459779f82b9c615d0a12fd8efdbcb"
-url = "https://github.com/mizchi/actrun/releases/download/v0.32.0/mizchi-actrun-0.32.0.tgz"
-url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/571794636"
+checksum = "sha256:04423428c174192b3f3c5e42bd299b65e67b07acab133b814147066a93741b61"
+checksum_source = "mise-versions"
+url = "https://github.com/mizchi/actrun/releases/download/v0.32.1/mizchi-actrun-0.32.1.tgz"
+url_api = "https://api.github.com/repos/mizchi/actrun/releases/assets/821488567"
 
 [[tools."github:steipete/gogcli"]]
 version = "0.48.2"
