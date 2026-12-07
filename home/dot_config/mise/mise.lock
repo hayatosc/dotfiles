@@ -6977,75 +6977,75 @@ url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza.exe_x8
 url_api = "https://api.github.com/repos/eza-community/eza/releases/assets/471228877"
 
 [[tools."aqua:google-antigravity/antigravity-cli"]]
-version = "1.5.23"
+version = "1.5.24"
 backend = "aqua:google-antigravity/antigravity-cli"
-specifiers = ["1.5.23"]
+specifiers = ["1.5.24"]
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-arm64"]
-checksum = "sha256:ddfafac9ff4370d5d47b62ce941c54489c2baa3d9dfce941807abe98102e9bd9"
+checksum = "sha256:f52384af98841b81c8ed47748301688a3df011e47da67c5f0592c525a64f2a36"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826078671"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736823"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:ddfafac9ff4370d5d47b62ce941c54489c2baa3d9dfce941807abe98102e9bd9"
+checksum = "sha256:f52384af98841b81c8ed47748301688a3df011e47da67c5f0592c525a64f2a36"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826078671"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736823"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64"]
-checksum = "sha256:c393f8dbcfc97c1b240b7475500ae18779e84036169b388fabd13f19e29f955c"
+checksum = "sha256:65bbc9ed7e880eece4a7ff8a81c16fd7f469010384080708a531cf3f1fe1520e"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826078676"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736828"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64-baseline"]
-checksum = "sha256:c393f8dbcfc97c1b240b7475500ae18779e84036169b388fabd13f19e29f955c"
+checksum = "sha256:65bbc9ed7e880eece4a7ff8a81c16fd7f469010384080708a531cf3f1fe1520e"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826078676"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736828"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64-musl"]
-checksum = "sha256:c393f8dbcfc97c1b240b7475500ae18779e84036169b388fabd13f19e29f955c"
+checksum = "sha256:65bbc9ed7e880eece4a7ff8a81c16fd7f469010384080708a531cf3f1fe1520e"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826078676"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736828"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:c393f8dbcfc97c1b240b7475500ae18779e84036169b388fabd13f19e29f955c"
+checksum = "sha256:65bbc9ed7e880eece4a7ff8a81c16fd7f469010384080708a531cf3f1fe1520e"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826078676"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736828"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.macos-arm64"]
-checksum = "sha256:98bd322ad95bb05f874082d401d6948ccc1cf653333b4c3e9e0235f4f51da407"
+checksum = "sha256:a0b8efcf888738fb0abc9d6f011a9c105e8b301d45f9132717e712741414b0ab"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_mac_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826079084"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_mac_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830737297"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.macos-x64"]
-checksum = "sha256:c71caa59a73d76a3fe06062dfed8ed3772366f76716d70f3933aadc109a7650f"
+checksum = "sha256:0ae614d6af70ae34e240d3dc28d408c8a2bada7e6f093d10062bf4334de177d0"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_mac_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826078675"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_mac_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736826"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.macos-x64-baseline"]
-checksum = "sha256:c71caa59a73d76a3fe06062dfed8ed3772366f76716d70f3933aadc109a7650f"
+checksum = "sha256:0ae614d6af70ae34e240d3dc28d408c8a2bada7e6f093d10062bf4334de177d0"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_mac_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826078675"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_mac_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830736826"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.windows-x64"]
-checksum = "sha256:f5980634f1ffcc7aa34866be57464ba2e5541a3540320b24d45175f869957b15"
+checksum = "sha256:320724849138e08ab7dbb4686f2c1a21eb0fe9607658eb668851e16e16c428b2"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_windows_x64.zip"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826079100"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_windows_x64.zip"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830737345"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.windows-x64-baseline"]
-checksum = "sha256:f5980634f1ffcc7aa34866be57464ba2e5541a3540320b24d45175f869957b15"
+checksum = "sha256:320724849138e08ab7dbb4686f2c1a21eb0fe9607658eb668851e16e16c428b2"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.23/agy_cli_windows_x64.zip"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/826079100"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.24/agy_cli_windows_x64.zip"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/830737345"
 
 [[tools."aqua:helix-editor/helix"]]
 version = "25.07.1"
@@ -7466,75 +7466,75 @@ checksum = "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
 
 [[tools.claude]]
-version = "2.1.336"
+version = "2.1.337"
 backend = "aqua:anthropics/claude-code"
-specifiers = ["2.1.336"]
+specifiers = ["2.1.337"]
 
 [tools.claude."platforms.linux-arm64"]
-checksum = "sha256:0ed046476e107e47d1464330c4ab51d0e7337da99b53aa03592cad99c329887e"
+checksum = "sha256:498350d386ee30eeb623544f96ea35f3a887c61e22c482868c4fe05e2ea20f52"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828428827"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128435"
 
 [tools.claude."platforms.linux-arm64-musl"]
-checksum = "sha256:998d31e2202fd3bc66a6b4a317766a8d82b65af46d71d7b9f35e1fac8cbe97bb"
+checksum = "sha256:28eefcc55bb6d77d2174799c61ad6cd0063b253a7fae2c9fc1bfcc81a3d24a34"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828428823"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128446"
 
 [tools.claude."platforms.linux-x64"]
-checksum = "sha256:e317697c3f95db4c980335a467a6947604951e977ac623691e4cb8845c37b86c"
+checksum = "sha256:9aabbc5c3ee3c6e3bc2af573ee547ce209f6d5d763cf27096693d6da6b9bd978"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828429532"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128892"
 
 [tools.claude."platforms.linux-x64-baseline"]
-checksum = "sha256:e317697c3f95db4c980335a467a6947604951e977ac623691e4cb8845c37b86c"
+checksum = "sha256:9aabbc5c3ee3c6e3bc2af573ee547ce209f6d5d763cf27096693d6da6b9bd978"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828429532"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128892"
 
 [tools.claude."platforms.linux-x64-musl"]
-checksum = "sha256:89b752576d1e38a4a4bd4e775cda605bc848629843faffa7c9bc9519008278b2"
+checksum = "sha256:bf480f740122e4cadba2e5fac7e5ccd56db029ddb89449a99b00f99b1bab3a7b"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828428816"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128439"
 
 [tools.claude."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:89b752576d1e38a4a4bd4e775cda605bc848629843faffa7c9bc9519008278b2"
+checksum = "sha256:bf480f740122e4cadba2e5fac7e5ccd56db029ddb89449a99b00f99b1bab3a7b"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828428816"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128439"
 
 [tools.claude."platforms.macos-arm64"]
-checksum = "sha256:ded3d65bb6fd52e9c42099a50792abb4ad6b59b8a04737920c5296963df7ed72"
+checksum = "sha256:707bc55bcef0f89d7d91e1c8c70184154f626d75b1a35927b434d2e551bc5af8"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828428830"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128443"
 
 [tools.claude."platforms.macos-x64"]
-checksum = "sha256:a814650796128192c45444c2b2e3a60ef739ce21d48df5ebf0ebe5a8c933eb0f"
+checksum = "sha256:80f058b035680512a491b2934ddfba5785a476d8d0d0d48f5d83c8f9329db795"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828428820"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128438"
 
 [tools.claude."platforms.macos-x64-baseline"]
-checksum = "sha256:a814650796128192c45444c2b2e3a60ef739ce21d48df5ebf0ebe5a8c933eb0f"
+checksum = "sha256:80f058b035680512a491b2934ddfba5785a476d8d0d0d48f5d83c8f9329db795"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828428820"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128438"
 
 [tools.claude."platforms.windows-x64"]
-checksum = "sha256:d2ca784c621944c5cf25f56658863d6b2332c6ed1af5e0b21add85e3da4332c6"
+checksum = "sha256:b153e5b55be19df57485f9a905975fbd62f2f4710b10d33d003e192389e7e692"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828429594"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128940"
 
 [tools.claude."platforms.windows-x64-baseline"]
-checksum = "sha256:d2ca784c621944c5cf25f56658863d6b2332c6ed1af5e0b21add85e3da4332c6"
+checksum = "sha256:b153e5b55be19df57485f9a905975fbd62f2f4710b10d33d003e192389e7e692"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.336/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/828429594"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.337/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/833128940"
 
 [[tools.cloudflared]]
 version = "2026.11.2"
@@ -8993,75 +8993,75 @@ conda_deps = [
 ]
 
 [[tools.copilot]]
-version = "v1.0.120"
+version = "v1.0.121"
 backend = "aqua:github/copilot-cli"
-specifiers = ["v1.0.120"]
+specifiers = ["v1.0.121"]
 
 [tools.copilot."platforms.linux-arm64"]
-checksum = "sha256:27e4f000935178f7e1fe5ac0fd226ff6000c307a427d3d66a933dd49e1ceb886"
+checksum = "sha256:26644de7527063a2d422bd9aa32c6c48f9f5d2df27f1eac9921eab8929c7d383"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828354693"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833166667"
 
 [tools.copilot."platforms.linux-arm64-musl"]
-checksum = "sha256:27e4f000935178f7e1fe5ac0fd226ff6000c307a427d3d66a933dd49e1ceb886"
+checksum = "sha256:26644de7527063a2d422bd9aa32c6c48f9f5d2df27f1eac9921eab8929c7d383"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828354693"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833166667"
 
 [tools.copilot."platforms.linux-x64"]
-checksum = "sha256:f23515e7dca3b8c7f7a19836e24f73621b359eff0cb18218d998a07b6fceb96f"
+checksum = "sha256:27a269d41bd5436a1cca1f8763cedc957c52e5cf185999374a9f679114a0f267"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828355435"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833167221"
 
 [tools.copilot."platforms.linux-x64-baseline"]
-checksum = "sha256:f23515e7dca3b8c7f7a19836e24f73621b359eff0cb18218d998a07b6fceb96f"
+checksum = "sha256:27a269d41bd5436a1cca1f8763cedc957c52e5cf185999374a9f679114a0f267"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828355435"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833167221"
 
 [tools.copilot."platforms.linux-x64-musl"]
-checksum = "sha256:f23515e7dca3b8c7f7a19836e24f73621b359eff0cb18218d998a07b6fceb96f"
+checksum = "sha256:27a269d41bd5436a1cca1f8763cedc957c52e5cf185999374a9f679114a0f267"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828355435"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833167221"
 
 [tools.copilot."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:f23515e7dca3b8c7f7a19836e24f73621b359eff0cb18218d998a07b6fceb96f"
+checksum = "sha256:27a269d41bd5436a1cca1f8763cedc957c52e5cf185999374a9f679114a0f267"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828355435"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833167221"
 
 [tools.copilot."platforms.macos-arm64"]
-checksum = "sha256:8e50fb20a0007b4a07267c1971a04e8823ee34d6074f4935c2489eb99a2e712e"
+checksum = "sha256:3f11e22c5a5e6d47e094d2ae472f3883885a2932736d85932bba26728af2d381"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828354702"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833166670"
 
 [tools.copilot."platforms.macos-x64"]
-checksum = "sha256:fcaf3ff6683799c319ddbd7ab654d393ef8fe074c324aeecbc9be181de210f20"
+checksum = "sha256:1c8dd441e59f312461cdcb4b3ec1dece36eb705a766212d0ce9270445ff6f6c7"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828354697"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833166664"
 
 [tools.copilot."platforms.macos-x64-baseline"]
-checksum = "sha256:fcaf3ff6683799c319ddbd7ab654d393ef8fe074c324aeecbc9be181de210f20"
+checksum = "sha256:1c8dd441e59f312461cdcb4b3ec1dece36eb705a766212d0ce9270445ff6f6c7"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828354697"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833166664"
 
 [tools.copilot."platforms.windows-x64"]
-checksum = "sha256:fd14f744843ef871b0e6cf4f8aed57b50d7a6fcead6ec35ce8394e4930f2dc53"
+checksum = "sha256:04cb1eaab708679cc5e5668b3e1f91f5a087091237ec00b0813fd8bbdb60553c"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-win32-x64.zip"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828354694"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-win32-x64.zip"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833166674"
 
 [tools.copilot."platforms.windows-x64-baseline"]
-checksum = "sha256:fd14f744843ef871b0e6cf4f8aed57b50d7a6fcead6ec35ce8394e4930f2dc53"
+checksum = "sha256:04cb1eaab708679cc5e5668b3e1f91f5a087091237ec00b0813fd8bbdb60553c"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.120/copilot-win32-x64.zip"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/828354694"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.121/copilot-win32-x64.zip"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/833166674"
 
 [[tools.delta]]
 version = "0.22.0"
@@ -9995,67 +9995,67 @@ url = "https://github.com/steipete/gogcli/releases/download/v0.48.2/gogcli_0.48.
 url_api = "https://api.github.com/repos/steipete/gogcli/releases/assets/806092641"
 
 [[tools."github:zenbu-labs/terminal-browser"]]
-version = "0.16.6"
+version = "0.16.7"
 backend = "github:zenbu-labs/terminal-browser"
-specifiers = ["v0.16.6"]
+specifiers = ["v0.16.7"]
 unsupported_platforms = [
     "windows-x64",
     "windows-x64-baseline",
 ]
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-arm64"]
-checksum = "sha256:74be1c7aa06def439e314fae6b340423b9f65183c79f9ad264da071e11abf184"
+checksum = "sha256:25270775e7af08cbee2f1024fdfa85f6520a04a3ecd55754eae6439a39cfc0ae"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865949"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/830853883"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-arm64-musl"]
-checksum = "sha256:74be1c7aa06def439e314fae6b340423b9f65183c79f9ad264da071e11abf184"
+checksum = "sha256:25270775e7af08cbee2f1024fdfa85f6520a04a3ecd55754eae6439a39cfc0ae"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865949"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/830853883"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64"]
-checksum = "sha256:24481d5b5ce0961396a680b8640e6aa8251544ee0831fb2afb21e76bead8d0d5"
+checksum = "sha256:393d17fdaaab2f257fb865f3f3d33e8223772af503a69567903039da131e25b2"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865954"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/830853882"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64-baseline"]
-checksum = "sha256:24481d5b5ce0961396a680b8640e6aa8251544ee0831fb2afb21e76bead8d0d5"
+checksum = "sha256:393d17fdaaab2f257fb865f3f3d33e8223772af503a69567903039da131e25b2"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865954"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/830853882"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64-musl"]
-checksum = "sha256:24481d5b5ce0961396a680b8640e6aa8251544ee0831fb2afb21e76bead8d0d5"
+checksum = "sha256:393d17fdaaab2f257fb865f3f3d33e8223772af503a69567903039da131e25b2"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865954"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/830853882"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:24481d5b5ce0961396a680b8640e6aa8251544ee0831fb2afb21e76bead8d0d5"
+checksum = "sha256:393d17fdaaab2f257fb865f3f3d33e8223772af503a69567903039da131e25b2"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865954"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/830853882"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.macos-arm64"]
-checksum = "sha256:84c3d1ec8dfdc2fac60b76756ec0fadb545b56cc1664b98dea8318b7e970f122"
+checksum = "sha256:63d95190833af3d0a6e57f82643ce5bcf6dbddb152afa74d6f288ad6ba80f547"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865950"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/830853879"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.macos-x64"]
-checksum = "sha256:99dfc111f9e248ce998e409085b8d166900f7b3d56e5d4dcaf3572e1571de0fa"
+checksum = "sha256:2cc8460ac3ae7daa81f014663f89b9f0752da015d06c4f93961b378db07f3451"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865948"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/830853884"
 
 [tools."github:zenbu-labs/terminal-browser"."platforms.macos-x64-baseline"]
-checksum = "sha256:99dfc111f9e248ce998e409085b8d166900f7b3d56e5d4dcaf3572e1571de0fa"
+checksum = "sha256:2cc8460ac3ae7daa81f014663f89b9f0752da015d06c4f93961b378db07f3451"
 checksum_source = "mise-versions"
-url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.6/terminal-browser-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/820865948"
+url = "https://github.com/zenbu-labs/terminal-browser/releases/download/v0.16.7/terminal-browser-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/zenbu-labs/terminal-browser/releases/assets/830853884"
 
 [[tools.go]]
 version = "1.27.4"
@@ -11723,10 +11723,10 @@ backend = "npm:@opencode/cli"
 specifiers = ["2.4.4"]
 
 [[tools."npm:@xai-official/grok"]]
-version = "1.0.103"
-aube = { path = ".mise/locks/npm-xai-official-grok/1.0.103", digest = "sha256:103d9e1ec418308ea33efd3435a889d2d85d2e3532ccf3be6214fb1369a225a1" }
+version = "1.0.104"
+aube = { path = ".mise/locks/npm-xai-official-grok/1.0.104", digest = "sha256:b88d8489073d7c2f58d300672bb287e19f795958b536d44e82680f70c2513873" }
 backend = "npm:@xai-official/grok"
-specifiers = ["1.0.103"]
+specifiers = ["1.0.104"]
 
 [[tools."npm:acpx"]]
 version = "0.23.0"
