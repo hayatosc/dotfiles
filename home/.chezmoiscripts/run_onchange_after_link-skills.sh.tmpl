@@ -1,25 +1,6 @@
 #!/bin/bash
-# Re-run when the set of self-authored skills changes. skill names: {{ output "sh" "-c" (printf "ls -d '%s'/*/ | xargs -n1 basename | tr '\\n' ' '" (joinPath .chezmoi.sourceDir ".." "skills")) }}
+# Re-run when mise skill declarations change. config.toml sha256: {{ include "dot_config/mise/config.toml" | sha256sum }}
 set -euo pipefail
-
-SKILLS_DIR="{{ joinPath .chezmoi.sourceDir ".." "skills" }}"
-DEST="${HOME}/.agents/skills"
-mkdir -p "${DEST}"
-
-# mise leaves user-owned links alone, so self-authored skills coexist with mise-managed ones.
-for dir in "${SKILLS_DIR}"/*/; do
-    name=$(basename "${dir}")
-    ln -sfn "${dir%/}" "${DEST}/${name}"
-done
-
-# Drop links to self-authored skills that no longer exist in the source.
-for link in "${DEST}"/*; do
-    [ -L "${link}" ] || continue
-    target=$(readlink "${link}")
-    case "${target}" in
-        "${SKILLS_DIR}"/*) [ -e "${target}" ] || rm "${link}" ;;
-    esac
-done
 
 if command -v mise >/dev/null 2>&1; then
     mise skills sync --global --prune

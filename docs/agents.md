@@ -9,7 +9,7 @@
 | Agent role prompts and descriptions | `home/.chezmoitemplates/agent_*` | Shared by Codex, Claude Code, and OpenCode wrappers |
 | rtk rewrite hooks | `home/.chezmoitemplates/rtk_hook_*.json` | Included by the Claude Code and Codex hook templates and by the [cloud installer](agent-cloud.md#rtk-hooks) |
 | Harness role configuration | `home/dot_codex/agents/`, `home/dot_claude/agents/`, `home/dot_config/opencode/agents/` | Models, effort, sandbox/context flags, and tool permissions |
-| Self-authored skills | `skills/<name>/SKILL.md` | Task-specific routing and completion contracts |
+| Self-authored skills | `skills/<name>/SKILL.md` (declared via `path:` in `home/dot_config/mise/config.toml`) | Task-specific routing and completion contracts |
 | Supporting knowledge | `skills/<name>/references/` and `assets/` | Examples and details loaded on demand for the selected task |
 | External skills | `[skills.*]` in `home/dot_config/mise/config.toml`, locked in `mise.lock` | Pinned to full commit SHAs; mise fetches them, installed copies are not source files |
 
@@ -19,7 +19,7 @@ Chezmoi's `symlink_*` templates link `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`
 
 `home/` is chezmoi's source root; `skills/` is outside it. After source edits, inspect `chezmoi status` and run `chezmoi apply --force`. If unrelated destination drift exists, pass the affected target paths to apply rather than overwriting it.
 
-mise (`skills.auto_sync`, `skills.prune`) links external skills into `~/.agents/skills/` on `mise install`. [The link script](../home/.chezmoiscripts/run_onchange_after_link-skills.sh.tmpl) symlinks each self-authored `skills/<name>/` there as well; mise leaves those user-owned links alone. Update external skills with `mise skills upgrade` and keep SHA pins in `config.toml`.
+mise (`skills.auto_sync`, `skills.prune`) links both external skills and self-authored `path:` skills into `~/.agents/skills/` on `mise install` and `mise skills sync --global --prune`. [The sync script](../home/.chezmoiscripts/run_onchange_after_link-skills.sh.tmpl) triggers `mise skills sync --global --prune` when `config.toml` changes. Update external skills with `mise skills upgrade` and keep SHA pins in `config.toml`.
 
 ## Pi
 

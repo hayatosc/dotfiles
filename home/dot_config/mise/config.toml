@@ -1,4 +1,4 @@
-min_version = "2026.12.3"
+min_version = "2026.12.4"
 
 [tools]
 "aqua:eza-community/eza" = "0.23.5"
@@ -113,7 +113,7 @@ dir = "~/.agents/skills"
 auto_sync = true
 prune = true
 
-# External agent skills pinned to full commit SHAs; self-authored ones live in skills/ and are linked by chezmoi.
+# External agent skills pinned to full commit SHAs (locked in mise.lock).
 [skills.frontend-design]
 source = "github:anthropics/skills"
 path = "skills/frontend-design"
@@ -183,6 +183,52 @@ ref = "5a37a6329fbad3666c3207392a6a7c0110e92efb"
 source = "github:vuejs-ai/skills"
 path = "skills/vue-best-practices"
 ref = "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78"
+
+# Self-authored agent skills linked directly from the chezmoi source tree (not locked).
+[skills.anything-else]
+source = "path:~/.local/share/chezmoi/skills/anything-else"
+
+[skills.ast-grep]
+source = "path:~/.local/share/chezmoi/skills/ast-grep"
+
+[skills.blast-radius]
+source = "path:~/.local/share/chezmoi/skills/blast-radius"
+
+[skills.cognitive-rhythm-writing]
+source = "path:~/.local/share/chezmoi/skills/cognitive-rhythm-writing"
+
+[skills.golang-best-practices]
+source = "path:~/.local/share/chezmoi/skills/golang-best-practices"
+
+[skills.hono-best-practices]
+source = "path:~/.local/share/chezmoi/skills/hono-best-practices"
+
+[skills.how]
+source = "path:~/.local/share/chezmoi/skills/how"
+
+[skills.html-artifacts]
+source = "path:~/.local/share/chezmoi/skills/html-artifacts"
+
+[skills.japanese-tech-writing]
+source = "path:~/.local/share/chezmoi/skills/japanese-tech-writing"
+
+[skills.refactoring-code]
+source = "path:~/.local/share/chezmoi/skills/refactoring-code"
+
+[skills.rust-best-practices]
+source = "path:~/.local/share/chezmoi/skills/rust-best-practices"
+
+[skills.typescript-best-practices]
+source = "path:~/.local/share/chezmoi/skills/typescript-best-practices"
+
+[skills.verification]
+source = "path:~/.local/share/chezmoi/skills/verification"
+
+[skills.why]
+source = "path:~/.local/share/chezmoi/skills/why"
+
+[skills.workflow]
+source = "path:~/.local/share/chezmoi/skills/workflow"
 
 [env]
 AUBE_ALLOWED_UNPOPULAR_PACKAGES = "acpx,portless"

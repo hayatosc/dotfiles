@@ -147,7 +147,22 @@ main() (
         printf '[settings]\nexperimental = true\nlockfile = true\n\n'
         [ -z "$rtk_inline" ] || printf '[tools]\n%s\n\n' "$rtk_inline"
         [ -z "$rtk_tables" ] || printf '%s\n\n' "$rtk_tables"
-        awk '/^\[/{s=$0; sub(/[[:space:]]*(#.*)?$/, "", s); p=(s ~ /^\[skills\./)} p' "$mise_config"
+        awk '
+            function flush() {
+                if (in_skill && !is_local) printf "%s", buf
+                buf = ""; is_local = 0
+            }
+            /^\[/ {
+                flush()
+                s = $0; sub(/[[:space:]]*(#.*)?$/, "", s)
+                in_skill = (s ~ /^\[skills\./)
+            }
+            in_skill {
+                buf = buf $0 "\n"
+                if ($0 ~ /^[[:space:]]*source[[:space:]]*=[[:space:]]*"path:/) is_local = 1
+            }
+            END { flush() }
+        ' "$mise_config"
     } > "$work/project/mise.toml"
     {
         printf 'lockfile_version = 6\n\n'

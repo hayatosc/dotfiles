@@ -53,6 +53,8 @@ class InstallerTests(unittest.TestCase):
                 'rtk = "v0.99.0"\n\n'
                 '[skills.yomiyasu]\n'
                 'source = "github:o/r"\n\n'
+                '[skills.local]\n'
+                'source = "path:~/.local/share/chezmoi/skills/local"\n\n'
                 '[env]\n'
                 'A = "1"\n'
             ),
@@ -532,8 +534,20 @@ esac
 
         skills_cfg = config["skills"]
         skills_lock = lock["skills"]
-        self.assertEqual(set(skills_cfg), set(skills_lock))
-        for name, spec in skills_cfg.items():
+        local_skills_cfg = {
+            name: spec for name, spec in skills_cfg.items()
+            if isinstance(spec, dict) and str(spec.get("source", "")).startswith("path:")
+        }
+        external_skills_cfg = {
+            name: spec for name, spec in skills_cfg.items()
+            if name not in local_skills_cfg
+        }
+        repo_local_skills = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
+        self.assertEqual(set(local_skills_cfg), repo_local_skills)
+        for name, spec in local_skills_cfg.items():
+            self.assertEqual(spec, {"source": f"path:~/.local/share/chezmoi/skills/{name}"})
+        self.assertEqual(set(external_skills_cfg), set(skills_lock))
+        for name, spec in external_skills_cfg.items():
             locked = skills_lock[name][0]
             self.assertRegex(locked["commit"], r"^[0-9a-f]{40}$")
             self.assertRegex(locked["checksum"], r"^blake3:[0-9a-f]{64}$")
