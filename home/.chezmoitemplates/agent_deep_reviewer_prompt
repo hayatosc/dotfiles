@@ -1,3 +1,0 @@
-{{ template "agent_reviewer_prompt" . }}
-
-Challenge cross-module assumptions: public API/wire compatibility, ordering and partial failure, migration/rollback safety, resource lifecycles, and adversarial inputs. Distinguish reasoned scenarios from executed checks, and end with a merge verdict (`safe to merge`, `merge with fixes`, or `do not merge`).

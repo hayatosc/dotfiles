@@ -6,9 +6,7 @@
 |---|---|---|
 | Repository instructions | `AGENTS.md` | Edit locations and chezmoi deployment |
 | Shared preferences | `home/dot_agents/AGENTS.md` | Language, local tools, authorization, and completion |
-| Agent role prompts and descriptions | `home/.chezmoitemplates/agent_*` | Shared by Codex, Claude Code, and OpenCode wrappers |
 | rtk rewrite hooks | `home/.chezmoitemplates/rtk_hook_*.json` | Included by the Claude Code and Codex hook templates and by the [cloud installer](agent-cloud.md#rtk-hooks) |
-| Harness role configuration | `home/dot_codex/agents/`, `home/dot_claude/agents/`, `home/dot_config/opencode/agents/` | Models, effort, sandbox/context flags, and tool permissions |
 | Self-authored skills | `skills/<name>/SKILL.md` (declared via `path:` in `home/dot_config/mise/config.toml`) | Task-specific routing and completion contracts |
 | Supporting knowledge | `skills/<name>/references/` and `assets/` | Examples and details loaded on demand for the selected task |
 | External skills | `[skills.*]` in `home/dot_config/mise/config.toml`, locked in `mise.lock` | Pinned to full commit SHAs; mise fetches them, installed copies are not source files |
@@ -51,14 +49,6 @@ Empirical evaluations of agent context files ([Gloaguen et al., 2026](https://ar
 - **Write clear, trigger-rich skill `description` fields (progressive disclosure)**: metadata loads at session start, so include both what the skill does and concrete trigger phrases/contexts to prevent undertriggering; keep `SKILL.md` focused (<500 lines) and move deep domain patterns into `references/` loaded on demand.
 - **Omit 101 tutorials in skills and references**: encode only post-cutoff APIs (e.g., Go 1.24–1.27, `tsrs` / TypeScript 7.1), opinionated project conventions (Google Rust Style, `oxlint` + `tsrs` rules, DADS offline contract), and non-obvious failure traps.
 - **Never request chain-of-thought dumps in prose**: triggers `reasoning_extraction` safeguard refusals on Claude Fable 5.2; control reasoning depth via `effort` / `model_reasoning_effort`.
-
-### Cross-Model Role Baseline
-
-Shared subagent templates (`explorer`, `coder`, `reviewer`, `deep-reviewer`) specify only role boundaries and return contracts across Codex (`gpt-6-luna`, `gpt-6.2-sol`, `gpt-6.2-astra`), Claude Code (`claude-sonnet-5-5`, `fable`), and OpenCode:
-
-- `explorer` handles bounded or parallelizable read-only lookups (`omitClaudeMd: true` in Claude Code).
-- `coder` implements scoped changes and reports `Changes`, `Verification`, and `Limitations`.
-- `reviewer` and `deep-reviewer` trigger only when requested (preventing high-effort models from spawning unrequested self-review loops) and require `path:line` evidence plus concrete failure scenarios.
 
 ## Maintaining Skills
 
