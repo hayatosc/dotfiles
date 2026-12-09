@@ -9,6 +9,27 @@ ref = "5e837c34b155d745e8d21b3e16726b53feded2b9"
 commit = "5e837c34b155d745e8d21b3e16726b53feded2b9"
 checksum = "blake3:52d40ef7e13c9c1715bc4d05b20f859628ab4f62aa86d2612e48167a608f45cd"
 
+[[skills.architect]]
+source = "github:cursor/plugins"
+path = "pstack/skills/architect"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+commit = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+checksum = "blake3:8d67ab09fbf9c8477c158a9b2b9f09e83dec70af6362349755815940dcaf48d0"
+
+[[skills.correct]]
+source = "github:cursor/plugins"
+path = "pstack/skills/correct"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+commit = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+checksum = "blake3:af129efebefe34f316c3e762c9233ca0f45e51aa3c475971e76c9f353252fb3b"
+
+[[skills.create-formal-verification-skill]]
+source = "github:cursor/plugins"
+path = "pstack/skills/create-formal-verification-skill"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+commit = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+checksum = "blake3:b56cad4f01cc8c3d30c7d91e0df2751cd8195712547a6ce636fd4873f8590709"
+
 [[skills.frontend-design]]
 source = "github:anthropics/skills"
 path = "skills/frontend-design"
@@ -44,6 +65,13 @@ ref = "d33a9d8b261293b6051ec74f135f6b726d58b1be"
 commit = "d33a9d8b261293b6051ec74f135f6b726d58b1be"
 checksum = "blake3:af6010dde44717d9f97f85082f91bb2533c5aad249044ddf0a307a52019ad8b9"
 
+[[skills.maintain-formal-verification-skill]]
+source = "github:cursor/plugins"
+path = "pstack/skills/maintain-formal-verification-skill"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+commit = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+checksum = "blake3:9bf63f8479f24cc87b2a79a09f717b81f6b92ce3c96ca7d60fe45c9fabf9fcf0"
+
 [[skills.modern-web-guidance]]
 source = "github:GoogleChrome/modern-web-guidance"
 path = "skills/modern-web-guidance"
@@ -57,6 +85,13 @@ path = "skills/pptx"
 ref = "c82f95bc9d46711013adb11f692bcd915f559ce0"
 commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
 checksum = "blake3:117fd610a54e9a4f4fe28a709c162b879fab237e9b55bb4377e3fcd21d96864f"
+
+[[skills.reflect]]
+source = "github:cursor/plugins"
+path = "pstack/skills/reflect"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+commit = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+checksum = "blake3:57c3554355094e4a5cf1fe1492ea14a8b758e87c74d8c6e4c01aaf4126c2c119"
 
 [[skills.security-audit]]
 source = "github:cloudflare/security-audit-skill"
@@ -72,12 +107,26 @@ ref = "c82f95bc9d46711013adb11f692bcd915f559ce0"
 commit = "c82f95bc9d46711013adb11f692bcd915f559ce0"
 checksum = "blake3:93c80776f40b649df9abcecb62bc928cbb022cff6ca1ebc2f1c61bbe82536ec9"
 
+[[skills.statechart]]
+source = "github:cursor/plugins"
+path = "pstack/skills/statechart"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+commit = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+checksum = "blake3:792b0bbf9d071059cf1c080beb2fbaf8db263e6020fc449078de9fc2307f4aba"
+
 [[skills.svelte-core-bestpractices]]
 source = "github:sveltejs/ai-tools"
 path = "tools/skills/svelte-core-bestpractices"
 ref = "5c3ad9bac30f332e3e539d0a36a2c7822c44def2"
 commit = "5c3ad9bac30f332e3e539d0a36a2c7822c44def2"
 checksum = "blake3:916848669111c666d552585cb3c77c27e4a974c3d9561ff59b3e70cc70be95ed"
+
+[[skills.tdd]]
+source = "github:cursor/plugins"
+path = "pstack/skills/tdd"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+commit = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+checksum = "blake3:6ff9e2ab6fce64dcb3a37de062a0cbda560f527a0a2a775fbb12841067c754dc"
 
 [[skills.vue-best-practices]]
 source = "github:vuejs-ai/skills"

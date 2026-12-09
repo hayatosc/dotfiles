@@ -133,6 +133,41 @@ source = "github:cloudflare/security-audit-skill"
 path = "skills/security-audit"
 ref = "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
 
+[skills.architect]
+source = "github:cursor/plugins"
+path = "pstack/skills/architect"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.correct]
+source = "github:cursor/plugins"
+path = "pstack/skills/correct"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.create-formal-verification-skill]
+source = "github:cursor/plugins"
+path = "pstack/skills/create-formal-verification-skill"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.maintain-formal-verification-skill]
+source = "github:cursor/plugins"
+path = "pstack/skills/maintain-formal-verification-skill"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.reflect]
+source = "github:cursor/plugins"
+path = "pstack/skills/reflect"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.statechart]
+source = "github:cursor/plugins"
+path = "pstack/skills/statechart"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.tdd]
+source = "github:cursor/plugins"
+path = "pstack/skills/tdd"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
 [skills.gh-stack]
 source = "github:github/gh-stack"
 path = "skills/gh-stack"

@@ -13,7 +13,7 @@ Verification proves behavior by driving the real system the way a user does. A p
 - A bug fix needs a reproduction that the current tests miss.
 - The repository has no scripted end-to-end check.
 
-Do not use this for type-only changes or edits already covered by a trustworthy end-to-end check.
+Do not use this for type-only changes or edits already covered by a trustworthy end-to-end check. For invariant-heavy concurrency, protocol, or state-machine logic, complement runtime verification with formal verification (`create-formal-verification-skill` / `maintain-formal-verification-skill` / `statechart`).
 
 ## Ownership and behavior changes
 
