@@ -1,16 +1,36 @@
 ---
 name: hono-best-practices
-description: Hono routing, validation, middleware, and RPC type-inference rules. Use for Hono apps, not generic TypeScript.
+description: Implement or review Hono routes, middleware, validation, and RPC typing. Use for Hono-specific behavior or inference issues, not generic TypeScript work.
 ---
 
 # Hono Best Practices
 
-- **Preserve RPC inference**: Capture chained route definitions (`const routes = app.get(...).post(...)`), mount sub-apps via `app.route()`, and `export type AppType = typeof routes` for `hc<AppType>()`. Do not detach handlers without `createFactory().createHandlers(...)`.
-- **Context & Validation**: Type bindings/variables via `Hono<Env>`; consume `c.req.valid(...)` from validator middleware (`@hono/standard-validator` / project validator). In `app.request()` JSON or form tests, always set the matching `Content-Type` header or the parsed body will be empty.
+Preserve the inference chain from route definitions to the RPC client and validate external input at runtime. Follow the repository's runtime, validator, and test setup.
 
-## References (Load Only When Needed)
+## Required Baseline
 
-- Route composition, handler extraction, missing `hc` routes: [routing.md](references/routing.md)
-- `Env` bindings/variables, `createFactory`, middleware scope/order: [context-and-middleware.md](references/context-and-middleware.md)
-- Multi-target validation, shared schemas, OpenAPI: [validation-patterns.md](references/validation-patterns.md)
-- Status-code RPC unions, custom `fetch`, monorepo project references: [rpc-patterns.md](references/rpc-patterns.md)
+- Keep the typed result of chained route definitions (`const routes = app.get(...).post(...)`) and export `type AppType = typeof routes` for `hc<AppType>()`. Mount feature routers with `app.route()` rather than losing their inferred route types.
+- Prefer inline route handlers. Before extracting handlers, read [routing.md](references/routing.md) and preserve path, validator, and middleware inference (`createFactory().createHandlers(...)`).
+- Type bindings and context variables with `Hono<Env>`; ensure middleware initializes variables before handlers use them.
+- Validate external input with the project's validator (`@hono/standard-validator` / project validator) and consume `c.req.valid(...)`. Set the matching `Content-Type` header in JSON/form `app.request()` tests or the parsed body will be empty.
+- Register middleware in the intended scope and order. Keep authentication and error handling intact when reorganizing routes.
+
+## Select the Relevant Reference
+
+| Task | Reference |
+|---|---|
+| Route composition, handler extraction, or missing client routes | [routing.md](references/routing.md) |
+| Bindings, context variables, `createFactory`, middleware scope or ordering | [context-and-middleware.md](references/context-and-middleware.md) |
+| Multi-target validation, schema reuse, Content-Type pitfalls, or OpenAPI | [validation-patterns.md](references/validation-patterns.md) |
+| Status-code RPC unions, custom `fetch`, or monorepo project references | [rpc-patterns.md](references/rpc-patterns.md) |
+
+Read only the reference that resolves the current question. Check the installed version and [official Hono docs](https://hono.dev/) when an API or runtime detail is uncertain.
+
+## Common Failure Signals
+
+- Missing RPC routes: check whether the exported value retains the chained route type.
+- Unknown context variables: check the `Env` generic and the middleware that initializes them.
+- Empty JSON or form bodies: check the request's `Content-Type` header.
+- Weakened path parameter inference: check detached handlers and factory boundaries.
+
+For RPC changes, verify both server behavior and client type inference; do not introduce a new dependency or reshape unrelated routes merely to match an example.

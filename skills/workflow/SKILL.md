@@ -1,17 +1,58 @@
 ---
 name: workflow
-description: Plan-implement-review-verify loop with explicit surgical vs. maintainer ownership. Use for multi-module features, non-trivial bug fixes, or runtime-sensitive changes that need structured planning, review, and verification.
+description: Run a multi-step feature, bug fix, or refactor through plan, implement, review, and verification with recorded evidence. Use when a change spans several files or needs runtime verification; skip single-file edits and quick fixes.
 ---
 
 # Workflow
 
-Use **plan → implement → review → verify** for multi-module or runtime-sensitive changes (failed checks loop back to implementation).
+Use this for work that needs more than a local edit. The loop is plan -> implement -> review -> verify. A failed check returns to implementation.
 
-1. **Plan & Ownership Mode** (decide and state before editing):
-   - **Surgical** (default for bug fixes and scoped edits): minimal diff; no adjacent renames or consolidation; do not adopt the maintainer sentence.
-   - **Maintainer** (for features or structural work): adopt `"You are the owner and long-term maintainer of this codebase, and its design is up to you."` Touching related duplication is in scope, provided every behavior change is reviewed and verified (a generic "no refactors" rule does not cancel maintainer mode).
-2. **Implement**: Reproduce bugs first; keep parallel writers on strictly disjoint files.
-3. **Review**: Audit the full `git diff` (via `reviewer` subagent when appropriate) for bugs, contract breaks, and unrequested behavior changes (`path:line`, trigger, fix).
-4. **Verify**: Run real runtime `verification` (not mocks alone), clean up started processes/temp files, and report evidence + remaining gaps.
+## 1. Plan
+
+- State the outcome, affected scope, constraints, and the evidence that will prove it.
+- For a bug, reproduce it first.
+- For a refactor, define the behavior that must not change.
+- Choose the smallest change that satisfies the outcome.
+
+## Ownership mode
+
+Decide before editing and state it.
+
+- **Maintainer**: the codebase is the agent's own long-term responsibility. Put this in the working context: "You are the owner and long-term maintainer of this codebase, and its design is up to you." Consolidating duplication and related fixes are in scope, but every behavior change must be reviewed and verified.
+- **Surgical**: the user owns the code and wants the smallest change. Do not use the ownership sentence. Fix only the requested behavior; do not consolidate, rename, or clean up unrelated code.
+
+A "no refactors" rule does not override maintainer mode. Choose surgical for bug fixes and small edits; choose maintainer for feature work where structure is part of the task.
+
+## 2. Implement
+
+- Work in small verifiable units; keep unrelated changes out.
+- Run the project's existing checks as you go.
+
+## 3. Review
+
+- Review the diff independently of implementation: defects, contract changes, trust boundaries, missing tests.
+- Review the reported diff and final files, not only the summary. List behavior changes and changes that were not requested; remove them or report them explicitly.
+- Use the harness reviewer role or subagent when available; otherwise review explicitly.
+- Each finding needs a file reference, a triggering case, the wrong behavior, and a fix.
+
+## 4. Verify
+
+- Use the `verification` skill and drive the real app, not only tests.
+- Record command, expected, actual, and artifact path.
+- If maintainer mode changed existing behavior, verify the previous behavior too or revert the extra change.
+- If verification fails, return to implementation; do not report success.
+
+## 5. Ship
+
+- Run the relevant checks and report anything unverified.
+- Commit, push, or open a PR only when requested.
+
+## Rules
+
+- Ownership mode is explicit. Never silently enter maintainer mode for a bug fix or small edit.
+- Maintainer mode raises output and unrequested changes; review the diff, not just the summary.
+- Separate review from verification; runtime changes need both.
+- Do not parallelize agents until one agent can complete and verify the loop.
+- Keep project commands in the project AGENTS.md or verification skill, not here.
 
 Playbooks: [feature](references/feature.md), [bugfix](references/bugfix.md), [refactor](references/refactor.md).
