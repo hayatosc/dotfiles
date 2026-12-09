@@ -8,9 +8,15 @@ main() (
     for tool in curl tar sha256sum git mktemp readlink awk; do
         command -v "$tool" >/dev/null 2>&1 || die "required tool missing: $tool"
     done
+    # Bootstrap mise directly with checksum verification; keep mise_version synced with config.toml min_version.
+    mise_version=2026.12.4
     case $(uname -m) in
-        x86_64) mise_platform=linux-x64 ;;
-        aarch64) mise_platform=linux-arm64 ;;
+        x86_64)
+            mise_target=linux-x64-musl
+            mise_checksum=d4134d27d37c3d8dff6a366a4ddb0eabe0e1528c4426dd8158e23153aff88467 ;;
+        aarch64)
+            mise_target=linux-arm64-musl
+            mise_checksum=8154706d830c133a71375fafa69b59ff688604d32106ad4aa1a1882f02ce99a1 ;;
         *) die 'supported architectures: x86_64 and aarch64' ;;
     esac
     codex=${CODEX_HOME:-$HOME/.codex}
@@ -76,56 +82,7 @@ main() (
     tar -xzf "$work/source.tar.gz" -C "$repo" --strip-components=1
     mise_config=$repo/home/dot_config/mise/config.toml
     mise_lock=$repo/home/dot_config/mise/mise.lock
-    # Resolve mise and rtk versions and checksums from the repository's mise config/lock.
-    mise_cfg_ver=$(awk '
-        /^\[/ { sec = $0; sub(/[[:space:]]*(#.*)?$/, "", sec); next }
-        sec == "[tools]" && /^[[:space:]]*"aqua:jdx\/mise"[[:space:]]*=/ {
-            val = $0
-            sub(/^[[:space:]]*"aqua:jdx\/mise"[[:space:]]*=[[:space:]]*/, "", val)
-            if (val ~ /^"/) {
-                sub(/^"/, "", val); sub(/".*$/, "", val); print val; exit
-            } else if (match(val, /version[[:space:]]*=[[:space:]]*"[^"]*"/)) {
-                v = substr(val, RSTART, RLENGTH)
-                sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
-            }
-        }
-        sec == "[tools.\"aqua:jdx/mise\"]" && /^[[:space:]]*version[[:space:]]*=/ {
-            v = $0; sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
-        }
-    ' "$mise_config")
-    mise_cfg_ver=${mise_cfg_ver#v}
-    [ -n "$mise_cfg_ver" ] || die 'missing "aqua:jdx/mise" in mise config'
-    mise_lock_ver=$(awk '
-        /^\[/ { sec = $0; sub(/[[:space:]]*$/, "", sec); next }
-        sec == "[[tools.\"aqua:jdx/mise\"]]" && /^[[:space:]]*version[[:space:]]*=/ {
-            v = $0; sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
-        }
-    ' "$mise_lock")
-    mise_lock_ver=${mise_lock_ver#v}
-    [ -n "$mise_lock_ver" ] || die 'missing "aqua:jdx/mise" in mise lock'
-    [ "$mise_cfg_ver" = "$mise_lock_ver" ] || \
-        die "mise version mismatch between config ($mise_cfg_ver) and lock ($mise_lock_ver)"
-    mise_lock_field() {
-        awk -v target="[tools.\"aqua:jdx/mise\".\"platforms.$mise_platform\"]" -v key="$1" '
-            /^\[/ { sec = $0; sub(/[[:space:]]*$/, "", sec); next }
-            sec == target && $0 ~ ("^[[:space:]]*" key "[[:space:]]*=") {
-                v = $0; sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
-            }
-        ' "$mise_lock"
-    }
-    mise_url=$(mise_lock_field url)
-    mise_checksum=$(mise_lock_field checksum)
-    case $mise_url in
-        https://github.com/jdx/mise/releases/download/*/*.tar.gz)
-            case $mise_url in *[[:space:]]*) die "unexpected mise download URL: $mise_url" ;; esac ;;
-        *) die "unexpected mise download URL: $mise_url" ;;
-    esac
-    case $mise_checksum in
-        sha256:*) mise_checksum=${mise_checksum#sha256:} ;;
-        *) die "expected sha256 mise checksum, got: $mise_checksum" ;;
-    esac
-    case $mise_checksum in *[!0-9a-f]*) die "invalid mise checksum: $mise_checksum" ;; esac
-    [ "${#mise_checksum}" -eq 64 ] || die "invalid mise checksum: $mise_checksum"
+    mise_url="https://github.com/jdx/mise/releases/download/v${mise_version}/mise-v${mise_version}-${mise_target}.tar.gz"
     fetch "$mise_url" "$work/mise.tar.gz"
     printf '%s  %s\n' "$mise_checksum" "$work/mise.tar.gz" | sha256sum -c -
     tar -xzf "$work/mise.tar.gz" -C "$work"

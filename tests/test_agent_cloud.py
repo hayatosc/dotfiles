@@ -15,17 +15,18 @@ ROOT = Path(__file__).resolve().parents[1]
 REAL_GIT = shutil.which("git")
 SCRIPT = ROOT / "scripts/install-agent-cloud.sh"
 REF = "0123456789abcdef0123456789abcdef01234567"
-MISE_FIXTURE_VER = "2099.1.2"
+_SCRIPT_TEXT = SCRIPT.read_text()
+MISE_PINNED_VER = re.search(r"^\s*mise_version=([^\s]+)$", _SCRIPT_TEXT, re.M).group(1)
 MISE_X64_URL = (
-    f"https://github.com/jdx/mise/releases/download/v{MISE_FIXTURE_VER}/"
-    f"mise-v{MISE_FIXTURE_VER}-linux-x64-musl.tar.gz"
+    f"https://github.com/jdx/mise/releases/download/v{MISE_PINNED_VER}/"
+    f"mise-v{MISE_PINNED_VER}-linux-x64-musl.tar.gz"
 )
 MISE_ARM64_URL = (
-    f"https://github.com/jdx/mise/releases/download/v{MISE_FIXTURE_VER}/"
-    f"mise-v{MISE_FIXTURE_VER}-linux-arm64-musl.tar.gz"
+    f"https://github.com/jdx/mise/releases/download/v{MISE_PINNED_VER}/"
+    f"mise-v{MISE_PINNED_VER}-linux-arm64-musl.tar.gz"
 )
-MISE_X64_HEX = "1" * 64
-MISE_ARM64_HEX = "2" * 64
+MISE_X64_HEX = re.search(r"linux-x64-musl\s+mise_checksum=([0-9a-f]{64})", _SCRIPT_TEXT).group(1)
+MISE_ARM64_HEX = re.search(r"linux-arm64-musl\s+mise_checksum=([0-9a-f]{64})", _SCRIPT_TEXT).group(1)
 
 
 class InstallerTests(unittest.TestCase):
@@ -49,7 +50,6 @@ class InstallerTests(unittest.TestCase):
             "home/dot_config/mise/config.toml": (
                 '[tools]\n'
                 'bat = "1"\n'
-                f'"aqua:jdx/mise" = "{MISE_FIXTURE_VER}"\n'
                 'rtk = "v0.99.0"\n\n'
                 '[skills.yomiyasu]\n'
                 'source = "github:o/r"\n\n'
@@ -62,16 +62,6 @@ class InstallerTests(unittest.TestCase):
                 'lockfile_version = 6\n\n'
                 '[[skills.yomiyasu]]\n'
                 'commit = "abc"\n\n'
-                '[[tools."aqua:jdx/mise"]]\n'
-                f'version = "{MISE_FIXTURE_VER}"\n'
-                'backend = "aqua:jdx/mise"\n'
-                f'specifiers = ["{MISE_FIXTURE_VER}"]\n\n'
-                '[tools."aqua:jdx/mise"."platforms.linux-x64"]\n'
-                f'checksum = "sha256:{MISE_X64_HEX}"\n'
-                f'url = "{MISE_X64_URL}"\n\n'
-                '[tools."aqua:jdx/mise"."platforms.linux-arm64"]\n'
-                f'checksum = "sha256:{MISE_ARM64_HEX}"\n'
-                f'url = "{MISE_ARM64_URL}"\n\n'
                 '[[tools.bat]]\n'
                 'version = "1"\n\n'
                 '[[tools.rtk]]\n'
@@ -455,15 +445,6 @@ esac
         self.run_install(False)
         self.assertEqual(list(elsewhere.iterdir()), [])
 
-    def test_mismatched_mise_lock_version_is_rejected(self):
-        self.source_files["home/dot_config/mise/mise.lock"] = self.source_files[
-            "home/dot_config/mise/mise.lock"
-        ].replace(f'version = "{MISE_FIXTURE_VER}"', 'version = "2099.9.9"', 1)
-        self.bundle_source()
-        result = self.run_install(False)
-        self.assertIn("mise version mismatch", result.stderr)
-        self.assertFalse((self.data / "current").exists())
-
     def test_missing_rtk_in_config_is_rejected(self):
         self.source_files["home/dot_config/mise/config.toml"] = self.source_files[
             "home/dot_config/mise/config.toml"
@@ -473,30 +454,9 @@ esac
         self.assertIn("missing rtk in mise config", result.stderr)
         self.assertFalse((self.data / "current").exists())
 
-    def test_invalid_mise_url_or_checksum_is_rejected(self):
-        url_target = MISE_ARM64_URL if os.uname().machine == "aarch64" else MISE_X64_URL
-        hex_target = MISE_ARM64_HEX if os.uname().machine == "aarch64" else MISE_X64_HEX
-        base_lock = self.source_files["home/dot_config/mise/mise.lock"]
-        cases = [
-            (url_target, "https://evil.example.com/mise.tar.gz", "unexpected mise download URL"),
-            (url_target, url_target.removesuffix(".tar.gz") + ".tar.zst", "unexpected mise download URL"),
-            (f"sha256:{hex_target}", "sha512:abc", "expected sha256 mise checksum"),
-            (f"sha256:{hex_target}", "sha256:bad", "invalid mise checksum"),
-        ]
-        for old, new, message in cases:
-            with self.subTest(new=new):
-                self.source_files["home/dot_config/mise/mise.lock"] = base_lock.replace(old, new)
-                self.bundle_source()
-                result = self.run_install(False)
-                self.assertIn(message, result.stderr)
-                self.assertFalse((self.data / "current").exists())
-
     def test_no_hardcoded_versions_in_cloud_installer_or_workflows(self):
         installer = SCRIPT.read_text()
-        self.assertIsNone(re.search(r"https://github\.com/jdx/mise/releases/download/v?\d", installer))
         self.assertNotIn("https://github.com/rtk-ai/rtk/releases/download/", installer)
-        self.assertIsNone(re.search(r"\b[0-9a-f]{64}\b", installer))
-        self.assertIsNone(re.search(r"\bv?20\d{2}\.\d+\.\d+\b", installer))
         self.assertIsNone(re.search(r"\bv?0\.52\.0\b", installer))
         for wf in (".github/workflows/mise-lock.yml", ".github/workflows/mise-check.yml"):
             text = (ROOT / wf).read_text()
@@ -514,14 +474,11 @@ esac
         tools_cfg = config["tools"]
         tools_lock = lock["tools"]
 
-        mise_req = tools_cfg["aqua:jdx/mise"]
-        mise_ver = (mise_req["version"] if isinstance(mise_req, dict) else mise_req).lstrip("v")
-        mise_entry = tools_lock["aqua:jdx/mise"][0]
-        self.assertEqual(mise_entry["version"].lstrip("v"), mise_ver)
-        for plat in ("platforms.linux-x64", "platforms.linux-arm64"):
-            info = mise_entry[plat]
-            self.assertRegex(info["url"], r"^https://github\.com/jdx/mise/releases/download/.+\.tar\.gz$")
-            self.assertRegex(info["checksum"], r"^sha256:[0-9a-f]{64}$")
+        self.assertNotIn("aqua:jdx/mise", tools_cfg)
+        self.assertNotIn("aqua:jdx/mise", tools_lock)
+        self.assertEqual(config["min_version"].lstrip("v"), MISE_PINNED_VER)
+        self.assertRegex(MISE_X64_HEX, r"^[0-9a-f]{64}$")
+        self.assertRegex(MISE_ARM64_HEX, r"^[0-9a-f]{64}$")
 
         rtk_req = tools_cfg["rtk"]
         rtk_ver = (rtk_req["version"] if isinstance(rtk_req, dict) else rtk_req).lstrip("v")
