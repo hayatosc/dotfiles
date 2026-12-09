@@ -9509,75 +9509,75 @@ url_api = "https://api.github.com/repos/x-motemen/ghq/releases/assets/706006431"
 provenance = "github-attestations"
 
 [[tools."github:babarot/gomi"]]
-version = "1.13.0"
+version = "1.14.0"
 backend = "github:babarot/gomi"
-specifiers = ["v1.13.0"]
+specifiers = ["v1.14.0"]
 
 [tools."github:babarot/gomi"."platforms.linux-arm64"]
-checksum = "sha256:d00869fca1fdcd23745a4306abf2b2c9285a6e31eac899b85ddf2a1d09c67853"
+checksum = "sha256:0b62bd021f1630215c71540b26d53b59fb5a32245e46951a89758abf7d1048d1"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279845"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691459"
 
 [tools."github:babarot/gomi"."platforms.linux-arm64-musl"]
-checksum = "sha256:d00869fca1fdcd23745a4306abf2b2c9285a6e31eac899b85ddf2a1d09c67853"
+checksum = "sha256:0b62bd021f1630215c71540b26d53b59fb5a32245e46951a89758abf7d1048d1"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279845"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691459"
 
 [tools."github:babarot/gomi"."platforms.linux-x64"]
-checksum = "sha256:89e484f5583f9acdf580a3f90e862fd03a1b71abc0f3cc9296fbe2fa3fb069f4"
+checksum = "sha256:5a26a60471c6bae14189d3299aa1c816d282165bffdf8945a3f69890079e3c22"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279856"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691456"
 
 [tools."github:babarot/gomi"."platforms.linux-x64-baseline"]
-checksum = "sha256:89e484f5583f9acdf580a3f90e862fd03a1b71abc0f3cc9296fbe2fa3fb069f4"
+checksum = "sha256:5a26a60471c6bae14189d3299aa1c816d282165bffdf8945a3f69890079e3c22"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279856"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691456"
 
 [tools."github:babarot/gomi"."platforms.linux-x64-musl"]
-checksum = "sha256:89e484f5583f9acdf580a3f90e862fd03a1b71abc0f3cc9296fbe2fa3fb069f4"
+checksum = "sha256:5a26a60471c6bae14189d3299aa1c816d282165bffdf8945a3f69890079e3c22"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279856"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691456"
 
 [tools."github:babarot/gomi"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:89e484f5583f9acdf580a3f90e862fd03a1b71abc0f3cc9296fbe2fa3fb069f4"
+checksum = "sha256:5a26a60471c6bae14189d3299aa1c816d282165bffdf8945a3f69890079e3c22"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279856"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691456"
 
 [tools."github:babarot/gomi"."platforms.macos-arm64"]
-checksum = "sha256:a544509257671db985bf91d674b619b41e00c18f2aacf1dd1bc87c5a335640c1"
+checksum = "sha256:d8205bd65af4ed89e11dc5b072ed76895f2264873099d139d0c9a881476c85f0"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Darwin_arm64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279750"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Darwin_arm64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691499"
 
 [tools."github:babarot/gomi"."platforms.macos-x64"]
-checksum = "sha256:10bb3909872ed1f610010412b37b72f12995ba5377fe8109f34dac34b31fc58e"
+checksum = "sha256:d5cb46d2c34311c8c4be7bdc105f435883fd20d1cfe25f6002969d0dbd3de793"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Darwin_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279754"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691496"
 
 [tools."github:babarot/gomi"."platforms.macos-x64-baseline"]
-checksum = "sha256:10bb3909872ed1f610010412b37b72f12995ba5377fe8109f34dac34b31fc58e"
+checksum = "sha256:d5cb46d2c34311c8c4be7bdc105f435883fd20d1cfe25f6002969d0dbd3de793"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Darwin_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279754"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Darwin_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691496"
 
 [tools."github:babarot/gomi"."platforms.windows-x64"]
-checksum = "sha256:d9adf1e09c1599c901a27bcc64b6f3f635127a8d8d5c499de36d85d7de0d0cb5"
+checksum = "sha256:c763f75e4d8f306b3ff4a7071d3131d4477339dd80ee4b4373d2b55dfc79ca90"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Windows_x86_64.zip"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279757"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691495"
 
 [tools."github:babarot/gomi"."platforms.windows-x64-baseline"]
-checksum = "sha256:d9adf1e09c1599c901a27bcc64b6f3f635127a8d8d5c499de36d85d7de0d0cb5"
+checksum = "sha256:c763f75e4d8f306b3ff4a7071d3131d4477339dd80ee4b4373d2b55dfc79ca90"
 checksum_source = "mise-versions"
-url = "https://github.com/babarot/gomi/releases/download/v1.13.0/gomi_Windows_x86_64.zip"
-url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/813279757"
+url = "https://github.com/babarot/gomi/releases/download/v1.14.0/gomi_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/835691495"
 
 [[tools."github:gfazioli/octoscope"]]
 version = "0.41.3"
