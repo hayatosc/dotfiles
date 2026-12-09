@@ -83,6 +83,18 @@
       groupName: "language-servers",
       automerge: true,
     },
+    {
+      // git-refs はリリース日時を持たず minimumReleaseAge が効かないうえ、
+      // 外部エージェントスキルはプロンプト/スクリプトを含むため 1 PR にまとめて
+      // 週次で人間レビューする (mise.lock は mise-lock.yml が自動で追従する)。
+      description: "Group external mise agent skills (weekly, manual review)",
+      matchManagers: ["custom.regex"],
+      matchDatasources: ["git-refs"],
+      matchFileNames: ["home/dot_config/mise/config.toml"],
+      groupName: "mise-skills",
+      schedule: ["before 9am on monday"],
+      automerge: false,
+    },
   ],
   customManagers: [
     {
@@ -106,6 +118,17 @@
       datasourceTemplate: "github-releases",
       packageNameTemplate: "rjyo/homebrew-moshi",
       extractVersionTemplate: "^v?(?<version>.+)$",
+    },
+    {
+      customType: "regex",
+      description: "Update mise external agent skills pinned to full GitHub commit SHAs",
+      managerFilePatterns: ["^home/dot_config/mise/config\\.toml$"],
+      matchStrings: [
+        '\\[skills\\.[^\\]]+\\]\\s*\\n\\s*source\\s*=\\s*"github:(?<depName>[^"]+)"\\s*\\n(?:\\s*path\\s*=\\s*"[^"]+"\\s*\\n)?\\s*ref\\s*=\\s*"(?<currentDigest>[a-f0-9]{40})"',
+      ],
+      datasourceTemplate: "git-refs",
+      packageNameTemplate: "https://github.com/{{{depName}}}",
+      currentValueTemplate: "HEAD",
     },
   ],
 }
