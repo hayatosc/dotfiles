@@ -1,6 +1,6 @@
 ---
 name: anything-else
-description: Session wrap-up check for related issue updates, untracked follow-ups, and small tasks to finish before stopping.
+description: Session wrap-up check for related issue updates, untracked follow-ups, uncommitted changes, and cleanup before stopping. Use when the user asks "anything else?", "what is left?", or before wrapping up a session.
 ---
 
 # Anything Else

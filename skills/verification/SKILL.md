@@ -1,6 +1,6 @@
 ---
 name: verification
-description: Verifies runtime behavior by driving the real app or creating a project verify-<app> skill when unit tests aren't enough.
+description: Verifies runtime behavior by driving the real app (CLI, server, UI, worker) or creating a reusable verify-<app> skill. Use whenever unit tests alone do not prove end-to-end behavior or after runtime-sensitive changes.
 ---
 
 # Verification

@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: Plan-implement-review-verify loop with explicit surgical vs. maintainer ownership for multi-module changes.
+description: Plan-implement-review-verify loop with explicit surgical vs. maintainer ownership. Use for multi-module features, non-trivial bug fixes, or runtime-sensitive changes that need structured planning, review, and verification.
 ---
 
 # Workflow
