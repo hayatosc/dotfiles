@@ -8,14 +8,9 @@ main() (
     for tool in curl tar sha256sum git mktemp readlink awk; do
         command -v "$tool" >/dev/null 2>&1 || die "required tool missing: $tool"
     done
-    # rtk is pinned to the repository's mise lock; the mise binary is pinned here.
     case $(uname -m) in
-        x86_64)
-            mise_arch=x64 mise_checksum=6f3fd79e95ef42069f7e4b0508a2d41d4f881ed5249b4d8dd9e26330310c828b
-            rtk_target=x86_64-unknown-linux-musl rtk_checksum=46765d4e570ccb3d759e95bcec11feb42fceed5ab2453eac8d787f81d4a0cdab ;;
-        aarch64)
-            mise_arch=arm64 mise_checksum=53ba2d5404d24c1550c00c6d86efee3e584cdf8290cbd0457047444e140ed03a
-            rtk_target=aarch64-unknown-linux-gnu rtk_checksum=b1de881a0381f1f059ce9dbb0cfb97e0f94f22460965f39aaff77b2956024fa9 ;;
+        x86_64) mise_platform=linux-x64 ;;
+        aarch64) mise_platform=linux-arm64 ;;
         *) die 'supported architectures: x86_64 and aarch64' ;;
     esac
     codex=${CODEX_HOME:-$HOME/.codex}
@@ -79,20 +74,90 @@ main() (
     repo=$work/source
     mkdir "$repo"
     tar -xzf "$work/source.tar.gz" -C "$repo" --strip-components=1
-    fetch "https://github.com/jdx/mise/releases/download/v2026.12.4/mise-v2026.12.4-linux-$mise_arch.tar.gz" "$work/mise.tar.gz"
+    mise_config=$repo/home/dot_config/mise/config.toml
+    mise_lock=$repo/home/dot_config/mise/mise.lock
+    # Resolve mise and rtk versions and checksums from the repository's mise config/lock.
+    mise_cfg_ver=$(awk '
+        /^\[/ { sec = $0; sub(/[[:space:]]*(#.*)?$/, "", sec); next }
+        sec == "[tools]" && /^[[:space:]]*"aqua:jdx\/mise"[[:space:]]*=/ {
+            val = $0
+            sub(/^[[:space:]]*"aqua:jdx\/mise"[[:space:]]*=[[:space:]]*/, "", val)
+            if (val ~ /^"/) {
+                sub(/^"/, "", val); sub(/".*$/, "", val); print val; exit
+            } else if (match(val, /version[[:space:]]*=[[:space:]]*"[^"]*"/)) {
+                v = substr(val, RSTART, RLENGTH)
+                sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
+            }
+        }
+        sec == "[tools.\"aqua:jdx/mise\"]" && /^[[:space:]]*version[[:space:]]*=/ {
+            v = $0; sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
+        }
+    ' "$mise_config")
+    mise_cfg_ver=${mise_cfg_ver#v}
+    [ -n "$mise_cfg_ver" ] || die 'missing "aqua:jdx/mise" in mise config'
+    mise_lock_ver=$(awk '
+        /^\[/ { sec = $0; sub(/[[:space:]]*$/, "", sec); next }
+        sec == "[[tools.\"aqua:jdx/mise\"]]" && /^[[:space:]]*version[[:space:]]*=/ {
+            v = $0; sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
+        }
+    ' "$mise_lock")
+    mise_lock_ver=${mise_lock_ver#v}
+    [ -n "$mise_lock_ver" ] || die 'missing "aqua:jdx/mise" in mise lock'
+    [ "$mise_cfg_ver" = "$mise_lock_ver" ] || \
+        die "mise version mismatch between config ($mise_cfg_ver) and lock ($mise_lock_ver)"
+    mise_lock_field() {
+        awk -v target="[tools.\"aqua:jdx/mise\".\"platforms.$mise_platform\"]" -v key="$1" '
+            /^\[/ { sec = $0; sub(/[[:space:]]*$/, "", sec); next }
+            sec == target && $0 ~ ("^[[:space:]]*" key "[[:space:]]*=") {
+                v = $0; sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
+            }
+        ' "$mise_lock"
+    }
+    mise_url=$(mise_lock_field url)
+    mise_checksum=$(mise_lock_field checksum)
+    case $mise_url in
+        https://github.com/jdx/mise/releases/download/*/*.tar.gz)
+            case $mise_url in *[[:space:]]*) die "unexpected mise download URL: $mise_url" ;; esac ;;
+        *) die "unexpected mise download URL: $mise_url" ;;
+    esac
+    case $mise_checksum in
+        sha256:*) mise_checksum=${mise_checksum#sha256:} ;;
+        *) die "expected sha256 mise checksum, got: $mise_checksum" ;;
+    esac
+    case $mise_checksum in *[!0-9a-f]*) die "invalid mise checksum: $mise_checksum" ;; esac
+    [ "${#mise_checksum}" -eq 64 ] || die "invalid mise checksum: $mise_checksum"
+    fetch "$mise_url" "$work/mise.tar.gz"
     printf '%s  %s\n' "$mise_checksum" "$work/mise.tar.gz" | sha256sum -c -
     tar -xzf "$work/mise.tar.gz" -C "$work"
-    fetch "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-$rtk_target.tar.gz" "$work/rtk.tar.gz"
-    printf '%s  %s\n' "$rtk_checksum" "$work/rtk.tar.gz" | sha256sum -c -
-    mkdir -p "$work/home" "$work/project" "$work/linked" "$stage/.agents/skills"
-    # Only the [skills] declarations and their lock entries are staged; tools stay out of scope.
+    rtk_inline=$(awk '
+        /^\[/ { s = $0; sub(/[[:space:]]*(#.*)?$/, "", s); in_tools = (s == "[tools]"); next }
+        in_tools && /^[[:space:]]*("rtk"|rtk)[[:space:]]*=/ { print }
+    ' "$mise_config")
+    rtk_tables=$(awk '
+        /^\[/ {
+            s = $0; sub(/[[:space:]]*(#.*)?$/, "", s)
+            p = (s == "[tools.rtk]" || s ~ /^\[tools\.rtk\./ || s == "[tools.\"rtk\"]" || s ~ /^\[tools\."rtk"\./)
+        }
+        p
+    ' "$mise_config")
+    [ -n "$rtk_inline$rtk_tables" ] || die 'missing rtk in mise config'
+    mkdir -p "$work/home" "$work/project" "$work/linked" "$stage/.agents/skills" "$stage/bin"
+    # Only rtk and [skills] declarations and their lock entries are staged; other tools stay out of scope.
     {
-        printf '[settings]\nexperimental = true\nlockfile = true\n'
-        awk '/^\[/{p=($0 ~ /^\[skills\./)} p' "$repo/home/dot_config/mise/config.toml"
+        printf '[settings]\nexperimental = true\nlockfile = true\n\n'
+        [ -z "$rtk_inline" ] || printf '[tools]\n%s\n\n' "$rtk_inline"
+        [ -z "$rtk_tables" ] || printf '%s\n\n' "$rtk_tables"
+        awk '/^\[/{s=$0; sub(/[[:space:]]*(#.*)?$/, "", s); p=(s ~ /^\[skills\./)} p' "$mise_config"
     } > "$work/project/mise.toml"
     {
         printf 'lockfile_version = 6\n\n'
-        awk '/^\[/{p=($0 ~ /^\[\[skills\./)} p' "$repo/home/dot_config/mise/mise.lock"
+        awk '
+            /^\[/{
+                s = $0; sub(/[[:space:]]*$/, "", s)
+                p = (s ~ /^\[\[skills\./ || s == "[[tools.rtk]]" || s ~ /^\[tools\.rtk\./ || s == "[[tools.\"rtk\"]]" || s ~ /^\[tools\."rtk"\./)
+            }
+            p
+        ' "$mise_lock"
     } > "$work/project/mise.lock"
     # Forward only set proxy/CA variables; an empty value can disable a default.
     set --
@@ -101,15 +166,22 @@ main() (
         eval "value=\${$var-}"
         [ -z "$value" ] || set -- "$@" "$var=$value"
     done
-    # A disposable HOME keeps user config and credentials out; locked mode fails on any unpinned skill.
-    mise_run() {
+    # A disposable HOME keeps user config and credentials out; locked mode fails on any unpinned entry.
+    mise_exec() {
+        cmd=$1
+        shift
         (cd "$work/project" && env -i PATH="$PATH" HOME="$work/home" "$@" \
             MISE_DATA_DIR="$work/mise-data" MISE_CACHE_DIR="$work/mise-cache" MISE_CONFIG_DIR="$work/mise-config" \
             MISE_YES=1 MISE_LOCKED=1 MISE_TRUSTED_CONFIG_PATHS="$work/project" \
-            "$work/mise/bin/mise" ${MISE_ARGS})
+            MISE_DISABLE_UPDATE_WARNING=1 \
+            GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 \
+            MISE_BIN="$work/mise/bin/mise" MISE_LINKED="$work/linked" \
+            sh -eu -c "$cmd")
     }
-    MISE_ARGS=install mise_run "$@"
-    MISE_ARGS="skills sync --dir $work/linked" mise_run "$@"
+    mise_exec '"$MISE_BIN" install && "$MISE_BIN" skills sync --dir "$MISE_LINKED"' "$@"
+    rtk_bin=$(mise_exec '"$MISE_BIN" which rtk' "$@")
+    [ -f "$rtk_bin" ] && [ -x "$rtk_bin" ] || die "missing rtk binary: $rtk_bin"
+    cp "$rtk_bin" "$stage/bin/rtk"
     # Deployed skills are copies: resolve links into mise's data directory, which is discarded.
     for skill in "$work"/linked/*/; do
         [ -f "$skill/SKILL.md" ] || continue
@@ -120,8 +192,6 @@ main() (
         [ ! -e "$stage/.agents/skills/$name" ] || die "skill name collision: $name"
         cp -R "$(dirname "$skill")" "$stage/.agents/skills/"
     done
-    mkdir "$stage/bin"
-    tar -xzf "$work/rtk.tar.gz" -C "$stage/bin" rtk
     printf '%s\n' "$ref" > "$stage/SOURCE_REF"
     # Shared preferences without the workstation-only section, plus cloud notes.
     awk '/^## /{skip=($0 == "## Local Environment")} !skip' \

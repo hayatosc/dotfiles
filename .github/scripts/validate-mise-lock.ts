@@ -23,24 +23,38 @@ type Block = { header: string; body: string[] };
 // Split into top-level sections keyed by their TOML table/array-of-tables header.
 const blocks: Block[] = [];
 for (const line of lines) {
-  const m = line.match(/^\[+\s*tools[^\]]*\]+/);
-  if (m) blocks.push({ header: line.trim(), body: [] });
+  const trimmed = line.trim();
+  if (/^\[/.test(trimmed)) blocks.push({ header: trimmed, body: [] });
   else if (blocks.length > 0) blocks.at(-1)!.body.push(line);
 }
 
 const ASSET_BACKEND = /^(github|aqua|https?):/;
-const isToolBlock = (b: Block) => b.header.startsWith("[[");
+const isToolBlock = (b: Block) => b.header.startsWith("[[tools.");
+const isSkillBlock = (b: Block) => b.header.startsWith("[[skills.");
 const backendOf = (b: Block) =>
   b.body.find((l) => l.startsWith("backend"))?.split("=")[1]?.trim().replaceAll('"', "") ?? "";
 
 let failed = false;
 for (let i = 0; i < blocks.length; i++) {
   const b = blocks[i];
+  if (isSkillBlock(b)) {
+    const hasCommit = b.body.some((l) => /^commit\s*=/.test(l.trim()));
+    const hasChecksum = b.body.some((l) => /^checksum\s*=/.test(l.trim()));
+    if (!hasCommit || !hasChecksum) {
+      console.error(`incomplete skill lock entry (missing commit or checksum): ${b.header}`);
+      failed = true;
+    }
+    continue;
+  }
   if (!isToolBlock(b) || !ASSET_BACKEND.test(backendOf(b))) continue;
 
-  // Collect platform sub-tables belonging to this tool block (until the next [[tools.*]]).
+  // Collect platform sub-tables belonging to this tool block (until the next top-level block).
   const platformBlocks = [];
-  for (let j = i + 1; j < blocks.length && !isToolBlock(blocks[j]); j++) {
+  for (
+    let j = i + 1;
+    j < blocks.length && !blocks[j].header.startsWith("[[") && blocks[j].header.startsWith("[tools.");
+    j++
+  ) {
     if (/platforms\./.test(blocks[j].header)) platformBlocks.push(blocks[j]);
   }
 

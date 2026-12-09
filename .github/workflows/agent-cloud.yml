@@ -9,6 +9,8 @@ on:
       - cloud/**
       - skills/**
       - home/dot_agents/AGENTS.md
+      - home/dot_config/mise/config.toml
+      - home/dot_config/mise/mise.lock
       - .github/workflows/agent-cloud.yml
   workflow_dispatch:
 
@@ -55,7 +57,25 @@ jobs:
           test -f "$CODEX_HOME/config.toml"
           test -f "$CODEX_HOME/AGENTS.md"
           test -f "$CLAUDE_CONFIG_DIR/CLAUDE.md"
-          test "$("$HOME/.local/bin/rtk" --version)" = "rtk 0.52.0"
+          expected_rtk=$(awk '
+            /^\[/ { sec = $0; sub(/[[:space:]]*(#.*)?$/, "", sec); next }
+            sec == "[tools]" && /^[[:space:]]*("rtk"|rtk)[[:space:]]*=/ {
+              val = $0
+              sub(/^[[:space:]]*("rtk"|rtk)[[:space:]]*=[[:space:]]*/, "", val)
+              if (val ~ /^"/) {
+                sub(/^"/, "", val); sub(/".*$/, "", val); print val; exit
+              } else if (match(val, /version[[:space:]]*=[[:space:]]*"[^"]*"/)) {
+                v = substr(val, RSTART, RLENGTH)
+                sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
+              }
+            }
+            (sec == "[tools.rtk]" || sec == "[tools.\"rtk\"]") && /^[[:space:]]*version[[:space:]]*=/ {
+              v = $0; sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
+            }
+          ' home/dot_config/mise/config.toml)
+          expected_rtk=${expected_rtk#v}
+          test -n "$expected_rtk"
+          test "$("$HOME/.local/bin/rtk" --version)" = "rtk $expected_rtk"
           # The installer runs in this checkout, so it sets the local identity here.
           test "$(git config --local user.email)" = "145091553+hayatosc@users.noreply.github.com"
           test -f "$CODEX_HOME/hooks/rtk-codex.sh"

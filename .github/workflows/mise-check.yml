@@ -32,11 +32,34 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Read mise version
+        id: mise-version
+        run: |
+          version=$(awk '
+            /^\[/ { sec = $0; sub(/[[:space:]]*(#.*)?$/, "", sec); next }
+            sec == "[tools]" && /^[[:space:]]*"aqua:jdx\/mise"[[:space:]]*=/ {
+              val = $0
+              sub(/^[[:space:]]*"aqua:jdx\/mise"[[:space:]]*=[[:space:]]*/, "", val)
+              if (val ~ /^"/) {
+                sub(/^"/, "", val); sub(/".*$/, "", val); print val; exit
+              } else if (match(val, /version[[:space:]]*=[[:space:]]*"[^"]*"/)) {
+                v = substr(val, RSTART, RLENGTH)
+                sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
+              }
+            }
+            sec == "[tools.\"aqua:jdx/mise\"]" && /^[[:space:]]*version[[:space:]]*=/ {
+              v = $0; sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
+            }
+          ' home/dot_config/mise/config.toml)
+          version=${version#v}
+          test -n "$version" || { echo 'missing "aqua:jdx/mise" in home/dot_config/mise/config.toml' >&2; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           install: false
-          # lockfile を生成する mise-lock.yml と同じ版を使い、挙動を一致させる。
-          version: 2026.11.14
+          # Match mise-lock.yml and "aqua:jdx/mise" in home/dot_config/mise/config.toml.
+          version: ${{ steps.mise-version.outputs.version }}
 
       - name: Copy dot_mise to .mise
         run: |

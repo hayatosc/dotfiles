@@ -2,17 +2,30 @@
 import io
 import json
 import os
-import shutil
+import re
 from pathlib import Path
+import shutil
 import subprocess
 import tarfile
 import tempfile
+import tomllib
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 REAL_GIT = shutil.which("git")
 SCRIPT = ROOT / "scripts/install-agent-cloud.sh"
 REF = "0123456789abcdef0123456789abcdef01234567"
+MISE_FIXTURE_VER = "2099.1.2"
+MISE_X64_URL = (
+    f"https://github.com/jdx/mise/releases/download/v{MISE_FIXTURE_VER}/"
+    f"mise-v{MISE_FIXTURE_VER}-linux-x64-musl.tar.gz"
+)
+MISE_ARM64_URL = (
+    f"https://github.com/jdx/mise/releases/download/v{MISE_FIXTURE_VER}/"
+    f"mise-v{MISE_FIXTURE_VER}-linux-arm64-musl.tar.gz"
+)
+MISE_X64_HEX = "1" * 64
+MISE_ARM64_HEX = "2" * 64
 
 
 class InstallerTests(unittest.TestCase):
@@ -32,45 +45,76 @@ class InstallerTests(unittest.TestCase):
         for key in ("CODEX_HOME", "CLAUDE_CONFIG_DIR", "XDG_DATA_HOME", "XDG_STATE_HOME",
                     "DOTFILES_REF", "REQUESTS_CA_BUNDLE"):
             self.env.pop(key, None)
-        with tarfile.open(self.root / "source.tar.gz", "w:gz") as tar:
-            for name, value in {
-                "home/dot_config/mise/config.toml": '[tools]\nbat = "1"\n\n[skills.yomiyasu]\nsource = "github:o/r"\n\n[env]\nA = "1"\n',
-                "home/dot_config/mise/mise.lock": 'lockfile_version = 6\n\n[[skills.yomiyasu]]\ncommit = "abc"\n\n[[tools.bat]]\nversion = "1"\n',
-                "skills/local/SKILL.md": "local skill\n",
-                "home/dot_agents/AGENTS.md": "# Prefs\n\nshared\n\n## Local Environment\n\n- alias\n",
-                "cloud/session-notes.md": "## Cloud Session\n",
-                "cloud/codex/config.toml": "model_reasoning_effort = 'high'\n",
-                "home/.chezmoitemplates/rtk_hook_claude.json": '{"matcher": "Bash"}\n',
-                "home/.chezmoitemplates/rtk_hook_codex.json": '{"matcher": "exec"}\n',
-                "home/dot_codex/hooks/executable_rtk-codex.sh": "rtk codex fixture\n",
-                "home/dot_agents/private_RTK.md": "rtk notes\n",
-            }.items():
-                info = tarfile.TarInfo(f"hayatosc-dotfiles-{REF[:7]}/{name}")
-                info.size = len(value.encode())
-                tar.addfile(info, io.BytesIO(value.encode()))
+        self.source_files = {
+            "home/dot_config/mise/config.toml": (
+                '[tools]\n'
+                'bat = "1"\n'
+                f'"aqua:jdx/mise" = "{MISE_FIXTURE_VER}"\n'
+                'rtk = "v0.99.0"\n\n'
+                '[skills.yomiyasu]\n'
+                'source = "github:o/r"\n\n'
+                '[env]\n'
+                'A = "1"\n'
+            ),
+            "home/dot_config/mise/mise.lock": (
+                'lockfile_version = 6\n\n'
+                '[[skills.yomiyasu]]\n'
+                'commit = "abc"\n\n'
+                '[[tools."aqua:jdx/mise"]]\n'
+                f'version = "{MISE_FIXTURE_VER}"\n'
+                'backend = "aqua:jdx/mise"\n'
+                f'specifiers = ["{MISE_FIXTURE_VER}"]\n\n'
+                '[tools."aqua:jdx/mise"."platforms.linux-x64"]\n'
+                f'checksum = "sha256:{MISE_X64_HEX}"\n'
+                f'url = "{MISE_X64_URL}"\n\n'
+                '[tools."aqua:jdx/mise"."platforms.linux-arm64"]\n'
+                f'checksum = "sha256:{MISE_ARM64_HEX}"\n'
+                f'url = "{MISE_ARM64_URL}"\n\n'
+                '[[tools.bat]]\n'
+                'version = "1"\n\n'
+                '[[tools.rtk]]\n'
+                'version = "v0.99.0"\n'
+                '[tools.rtk."platforms.linux-x64"]\n'
+                'url = "https://example.com/rtk.tar.gz"\n'
+            ),
+            "skills/local/SKILL.md": "local skill\n",
+            "home/dot_agents/AGENTS.md": "# Prefs\n\nshared\n\n## Local Environment\n\n- alias\n",
+            "cloud/session-notes.md": "## Cloud Session\n",
+            "cloud/codex/config.toml": "model_reasoning_effort = 'high'\n",
+            "home/.chezmoitemplates/rtk_hook_claude.json": '{"matcher": "Bash"}\n',
+            "home/.chezmoitemplates/rtk_hook_codex.json": '{"matcher": "exec"}\n',
+            "home/dot_codex/hooks/executable_rtk-codex.sh": "rtk codex fixture\n",
+            "home/dot_agents/private_RTK.md": "rtk notes\n",
+        }
+        self.bundle_source()
         self.mise = '''#!/bin/sh
 set -eu
 [ "$MISE_LOCKED" = 1 ]
 [ -z "${GITHUB_TOKEN:-}" ]
-grep -q '^\\[skills.yomiyasu\\]' mise.toml
-! grep -q 'tools' mise.toml
-! grep -q 'tools' mise.lock
+grep -q '^\\[skills\\.yomiyasu\\]$' mise.toml
+grep -q '^rtk = ' mise.toml
+grep -q '^\\[\\[skills\\.yomiyasu\\]\\]$' mise.lock
+grep -q '^\\[\\[tools\\.rtk\\]\\]$' mise.lock
+! grep -q 'bat' mise.toml
+! grep -q 'bat' mise.lock
+! grep -q 'aqua:jdx/mise' mise.toml
+! grep -q 'aqua:jdx/mise' mise.lock
 case "$*" in
-install) printf '%s' "${REQUESTS_CA_BUNDLE-unset}" > '@ROOT@/ca' ;;
+install)
+    printf '%s' "${REQUESTS_CA_BUNDLE-unset}" > '@ROOT@/ca'
+    mkdir -p "$MISE_DATA_DIR/rtk"
+    printf '#!/bin/sh\\necho rtk fixture\\n' > "$MISE_DATA_DIR/rtk/rtk"
+    chmod 755 "$MISE_DATA_DIR/rtk/rtk" ;;
 "skills sync --dir "*)
     mkdir -p "$4/yomiyasu" "$MISE_DATA_DIR/skills"
     printf 'external skill\\n' > "$MISE_DATA_DIR/skills/SKILL.md"
     ln -s "$MISE_DATA_DIR/skills/SKILL.md" "$4/yomiyasu/SKILL.md" ;;
+"which rtk")
+    printf '%s\\n' "$MISE_DATA_DIR/rtk/rtk" ;;
 *) exit 2 ;;
 esac
 '''
         self.bundle_mise()
-        with tarfile.open(self.root / "rtk.tar.gz", "w:gz") as tar:
-            body = b"#!/bin/sh\necho rtk fixture\n"
-            info = tarfile.TarInfo("rtk")
-            info.mode = 0o755
-            info.size = len(body)
-            tar.addfile(info, io.BytesIO(body))
         self.command("git", f"""if [ "$*" = 'ls-remote https://github.com/hayatosc/dotfiles refs/heads/main' ]; then
 printf '%s\\trefs/heads/main\\n' {REF}
 else
@@ -80,23 +124,36 @@ fi
         # The installer configures repositories under its working directory.
         self.cwd = self.root / "work"
         self.cwd.mkdir()
-        self.command("curl", f'''for arg do
+        expected_mise_url = MISE_ARM64_URL if os.uname().machine == "aarch64" else MISE_X64_URL
+        expected_mise_hex = MISE_ARM64_HEX if os.uname().machine == "aarch64" else MISE_X64_HEX
+        self.command("curl", f'''src=
+for arg do
 case "$arg" in
 https://codeload.github.com/hayatosc/dotfiles/tar.gz/{REF}) src='{self.root}/source.tar.gz';;
-https://github.com/jdx/mise/*) src='{self.root}/mise.tar.gz';;
-https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-*-unknown-linux-*.tar.gz) src='{self.root}/rtk.tar.gz';;
+{expected_mise_url}) src='{self.root}/mise.tar.gz';;
 esac
 done
+[ -n "$src" ] || exit 22
 for last do :; done
 cp "$src" "$last"
 ''')
-        # Real checksum verification is exercised by the integration run.
-        self.command("sha256sum", "cat >/dev/null\n")
+        # Real checksum verification is exercised by the integration run; still assert the resolved digest matches mise.lock.
+        self.command("sha256sum", f'''read -r line
+[ "${{line%% *}}" = "{expected_mise_hex}" ]
+''')
 
     def command(self, name, body):
         path = self.bin / name
         path.write_text("#!/bin/sh\nset -eu\n" + body)
         path.chmod(0o755)
+
+    def bundle_source(self):
+        with tarfile.open(self.root / "source.tar.gz", "w:gz") as tar:
+            for name, value in self.source_files.items():
+                info = tarfile.TarInfo(f"hayatosc-dotfiles-{REF[:7]}/{name}")
+                data = value.encode()
+                info.size = len(data)
+                tar.addfile(info, io.BytesIO(data))
 
     def bundle_mise(self):
         body = self.mise.replace("@ROOT@", str(self.root)).encode()
@@ -395,6 +452,93 @@ esac
         (self.home / ".agents").symlink_to(elsewhere)
         self.run_install(False)
         self.assertEqual(list(elsewhere.iterdir()), [])
+
+    def test_mismatched_mise_lock_version_is_rejected(self):
+        self.source_files["home/dot_config/mise/mise.lock"] = self.source_files[
+            "home/dot_config/mise/mise.lock"
+        ].replace(f'version = "{MISE_FIXTURE_VER}"', 'version = "2099.9.9"', 1)
+        self.bundle_source()
+        result = self.run_install(False)
+        self.assertIn("mise version mismatch", result.stderr)
+        self.assertFalse((self.data / "current").exists())
+
+    def test_missing_rtk_in_config_is_rejected(self):
+        self.source_files["home/dot_config/mise/config.toml"] = self.source_files[
+            "home/dot_config/mise/config.toml"
+        ].replace('rtk = "v0.99.0"\n', "", 1)
+        self.bundle_source()
+        result = self.run_install(False)
+        self.assertIn("missing rtk in mise config", result.stderr)
+        self.assertFalse((self.data / "current").exists())
+
+    def test_invalid_mise_url_or_checksum_is_rejected(self):
+        url_target = MISE_ARM64_URL if os.uname().machine == "aarch64" else MISE_X64_URL
+        hex_target = MISE_ARM64_HEX if os.uname().machine == "aarch64" else MISE_X64_HEX
+        base_lock = self.source_files["home/dot_config/mise/mise.lock"]
+        cases = [
+            (url_target, "https://evil.example.com/mise.tar.gz", "unexpected mise download URL"),
+            (url_target, url_target.removesuffix(".tar.gz") + ".tar.zst", "unexpected mise download URL"),
+            (f"sha256:{hex_target}", "sha512:abc", "expected sha256 mise checksum"),
+            (f"sha256:{hex_target}", "sha256:bad", "invalid mise checksum"),
+        ]
+        for old, new, message in cases:
+            with self.subTest(new=new):
+                self.source_files["home/dot_config/mise/mise.lock"] = base_lock.replace(old, new)
+                self.bundle_source()
+                result = self.run_install(False)
+                self.assertIn(message, result.stderr)
+                self.assertFalse((self.data / "current").exists())
+
+    def test_no_hardcoded_versions_in_cloud_installer_or_workflows(self):
+        installer = SCRIPT.read_text()
+        self.assertIsNone(re.search(r"https://github\.com/jdx/mise/releases/download/v?\d", installer))
+        self.assertNotIn("https://github.com/rtk-ai/rtk/releases/download/", installer)
+        self.assertIsNone(re.search(r"\b[0-9a-f]{64}\b", installer))
+        self.assertIsNone(re.search(r"\bv?20\d{2}\.\d+\.\d+\b", installer))
+        self.assertIsNone(re.search(r"\bv?0\.52\.0\b", installer))
+        for wf in (".github/workflows/mise-lock.yml", ".github/workflows/mise-check.yml"):
+            text = (ROOT / wf).read_text()
+            self.assertIsNone(re.search(r"(?m)^\s*version:\s*[\"']?20\d{2}\.", text), wf)
+        cloud_wf = (ROOT / ".github/workflows/agent-cloud.yml").read_text()
+        self.assertNotIn("rtk 0.", cloud_wf)
+
+    def test_repo_mise_config_and_lock_provide_cloud_tools(self):
+        with (ROOT / "home/dot_config/mise/config.toml").open("rb") as f:
+            config = tomllib.load(f)
+        with (ROOT / "home/dot_config/mise/mise.lock").open("rb") as f:
+            lock = tomllib.load(f)
+
+        self.assertEqual(lock.get("lockfile_version"), 6)
+        tools_cfg = config["tools"]
+        tools_lock = lock["tools"]
+
+        mise_req = tools_cfg["aqua:jdx/mise"]
+        mise_ver = (mise_req["version"] if isinstance(mise_req, dict) else mise_req).lstrip("v")
+        mise_entry = tools_lock["aqua:jdx/mise"][0]
+        self.assertEqual(mise_entry["version"].lstrip("v"), mise_ver)
+        for plat in ("platforms.linux-x64", "platforms.linux-arm64"):
+            info = mise_entry[plat]
+            self.assertRegex(info["url"], r"^https://github\.com/jdx/mise/releases/download/.+\.tar\.gz$")
+            self.assertRegex(info["checksum"], r"^sha256:[0-9a-f]{64}$")
+
+        rtk_req = tools_cfg["rtk"]
+        rtk_ver = (rtk_req["version"] if isinstance(rtk_req, dict) else rtk_req).lstrip("v")
+        rtk_entry = tools_lock["rtk"][0]
+        self.assertEqual(rtk_entry["version"].lstrip("v"), rtk_ver)
+        for plat in ("platforms.linux-x64", "platforms.linux-arm64"):
+            info = rtk_entry[plat]
+            self.assertTrue(info["url"].startswith("https://"))
+            self.assertRegex(info["checksum"], r"^sha256:[0-9a-f]{64}$")
+
+        skills_cfg = config["skills"]
+        skills_lock = lock["skills"]
+        self.assertEqual(set(skills_cfg), set(skills_lock))
+        for name, spec in skills_cfg.items():
+            locked = skills_lock[name][0]
+            self.assertRegex(locked["commit"], r"^[0-9a-f]{40}$")
+            self.assertRegex(locked["checksum"], r"^blake3:[0-9a-f]{64}$")
+            if "ref" in spec and re.fullmatch(r"[0-9a-f]{40}", spec["ref"]):
+                self.assertEqual(locked["commit"], spec["ref"])
 
 
 if __name__ == "__main__":
