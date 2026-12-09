@@ -60,6 +60,27 @@ Shared subagent templates (`explorer`, `coder`, `reviewer`, `deep-reviewer`) spe
 - `coder` implements scoped changes and reports `Changes`, `Verification`, and `Limitations`.
 - `reviewer` and `deep-reviewer` trigger only when requested (preventing high-effort models from spawning unrequested self-review loops) and require `path:line` evidence plus concrete failure scenarios.
 
+## Maintaining Skills
+
+Follow the [Agent Skills specification & best practices](https://agentskills.io/skill-creation/best-practices), Anthropic's [Skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) / `skill-creator`, and OpenAI's [Codex skill guide](https://developers.openai.com/codex/build-skills). Do not apply the ultra-minimal `AGENTS.md` rule blindly to on-demand skills: `AGENTS.md` pays a token tax on every turn, whereas a skill body only loads when triggered.
+
+### 1. Progressive Disclosure & Budgets
+
+- **Level 1 — Metadata (`name`, `description`)**: Always in context (~100 words). State *what* the skill does, *when* to use it (concrete user phrases/contexts), and *when to skip* it. Make descriptions slightly pushy to counter undertriggering, and never leave a thin, generic skill installed whose metadata eats context without adding real leverage.
+- **Level 2 — `SKILL.md` body**: Keep focused on core workflow, invariants, and routing (**<500 lines / <5,000 tokens**). One clear job per skill; prefer imperative steps with explicit inputs, outputs, and completion criteria.
+- **Level 3 — `references/`, `scripts/`, `assets/`**: Move deep domain patterns, long checklists, and edge cases into `references/` loaded on demand. Tell the agent *when* to read each file (e.g., `"Read references/concurrency.md when touching goroutines or channels"`), and include a TOC for reference files over 300 lines.
+
+### 2. Authoring & Calibration
+
+- **Explain *why* and match degrees of freedom**: Explain why an invariant matters instead of stacking rigid `MUST`s. Use high freedom (principles/heuristics) for open-ended design, and low freedom (explicit templates, Good/Bad examples, or deterministic `scripts/`) for fragile or repeatable steps (`html-artifacts/scripts/check.py`, verification drivers).
+- **Keep real substance, cut only 101 fluff**: Encode post-cutoff APIs, opinionated local conventions, non-obvious failure traps, and concrete output contracts. If a skill shrinks to 3 lines of generic advice a frontier model already follows, either restore its concrete patterns/examples or remove the skill.
+- **Preserve canonical upstream prose**: For curated third-party or gist-authored norms kept locally (e.g., `japanese-tech-writing`, `cognitive-rhythm-writing`), keep the canonical text verbatim rather than compressing it into a lossy summary.
+
+### 3. Lifecycle, Evaluation & Hygiene
+
+- **Test trigger accuracy and output delta**: When creating or substantially editing a skill, test realistic prompts against `description` (should trigger / should not trigger) and compare with-skill vs. baseline outputs on real tasks before pruning rules.
+- **External vs. local registration**: Pin external skills to full commit SHAs in `home/dot_config/mise/config.toml` (locked in `mise.lock` with `blake3` checksums) and audit any bundled scripts, network calls, or prompt overrides before adding. Declare every self-authored `skills/<name>/SKILL.md` via `source = "path:~/.local/share/chezmoi/skills/<name>"` in `config.toml`; `tests/test_agent_cloud.py` guards 1-to-1 parity.
+
 ## RTK
 
 RTK hooks filter supported command output. Use `rtk gain` for usage information or `rtk proxy <command>` when unfiltered output is needed. See [the local RTK reference](../home/dot_agents/private_RTK.md) for hook troubleshooting.
