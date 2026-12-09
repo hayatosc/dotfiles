@@ -23,7 +23,6 @@ ghq = "1.12.0"
 "github:babarot/gomi" = "v1.13.0"
 "github:gfazioli/octoscope" = "v0.41.3"
 "github:hayatosc/git-cx" = "0.2.0"
-"github:microsoft/apm" = "v0.39.4"
 "github:mizchi/actrun" = "v0.32.1"
 "github:steipete/gogcli" = "v0.48.2"
 "github:zenbu-labs/terminal-browser" = "v0.16.7"
@@ -105,6 +104,82 @@ lockfile = true
 minimum_release_age = "3d"
 aqua.registry_cache_ttl = "1d"
 fetch_remote_versions_timeout = "30s"
+
+[settings.skills]
+dir = "~/.agents/skills"
+auto_sync = true
+prune = true
+
+# External agent skills pinned to full commit SHAs; self-authored ones live in skills/ and are linked by chezmoi.
+[skills.frontend-design]
+source = "github:anthropics/skills"
+path = "skills/frontend-design"
+ref = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+
+[skills.pptx]
+source = "github:anthropics/skills"
+path = "skills/pptx"
+ref = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+
+[skills.skill-creator]
+source = "github:anthropics/skills"
+path = "skills/skill-creator"
+ref = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+
+[skills.security-audit]
+source = "github:cloudflare/security-audit-skill"
+path = "skills/security-audit"
+ref = "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
+
+[skills.gh-stack]
+source = "github:github/gh-stack"
+path = "skills/gh-stack"
+ref = "80b6d6e910cc1b7eaa26b961d7721ade21084fed"
+
+[skills.modern-web-guidance]
+source = "github:GoogleChrome/modern-web-guidance"
+path = "skills/modern-web-guidance"
+ref = "583b65a74d801452949eee62242c1e432b804b1e"
+
+[skills.imozuru]
+source = "github:MaryCache/imozuru"
+path = "skills/imozuru"
+ref = "d33a9d8b261293b6051ec74f135f6b726d58b1be"
+
+[skills.yomiyasu]
+source = "github:nanaism/yomiyasu"
+path = "skills/yomiyasu"
+ref = "5477b4b9da5a08efce256abb1bb64174315fe78e"
+
+[skills.gh-address-comments]
+source = "github:openai/skills"
+path = "skills/.curated/gh-address-comments"
+ref = "49f948faa9258a0c61caceaf225e179651397431"
+
+[skills.gh-fix-ci]
+source = "github:openai/skills"
+path = "skills/.curated/gh-fix-ci"
+ref = "49f948faa9258a0c61caceaf225e179651397431"
+
+[skills.svelte-core-bestpractices]
+source = "github:sveltejs/ai-tools"
+path = "tools/skills/svelte-core-bestpractices"
+ref = "5c3ad9bac30f332e3e539d0a36a2c7822c44def2"
+
+[skills.agent-browser]
+source = "github:vercel-labs/agent-browser"
+path = "skills/agent-browser"
+ref = "5e837c34b155d745e8d21b3e16726b53feded2b9"
+
+[skills.web-design-guidelines]
+source = "github:vercel-labs/agent-skills"
+path = "skills/web-design-guidelines"
+ref = "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+
+[skills.vue-best-practices]
+source = "github:vuejs-ai/skills"
+path = "skills/vue-best-practices"
+ref = "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78"
 
 [env]
 AUBE_ALLOWED_UNPOPULAR_PACKAGES = "acpx,portless"

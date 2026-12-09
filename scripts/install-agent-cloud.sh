@@ -8,14 +8,14 @@ main() (
     for tool in curl tar sha256sum git mktemp readlink awk; do
         command -v "$tool" >/dev/null 2>&1 || die "required tool missing: $tool"
     done
-    # The official APM and rtk releases are pinned to the repository's mise lock.
+    # rtk is pinned to the repository's mise lock; the mise binary is pinned here.
     case $(uname -m) in
         x86_64)
-            arch=x86_64 checksum=e6ee846e6625d2ed6e29a73273550e65b8482e6598d2ab3c24a9a68dc6678c17
-            rtk_target=x86_64-unknown-linux-musl rtk_checksum=5028d3b19a8f0990d30fec9fbb07e32782bc5698e618fb1861aad8a9ccba4eb5 ;;
+            mise_arch=x64 mise_checksum=6f3fd79e95ef42069f7e4b0508a2d41d4f881ed5249b4d8dd9e26330310c828b
+            rtk_target=x86_64-unknown-linux-musl rtk_checksum=46765d4e570ccb3d759e95bcec11feb42fceed5ab2453eac8d787f81d4a0cdab ;;
         aarch64)
-            arch=arm64 checksum=06e142d76368aa4d8b1e933979b8260b16eaa41abbccbb6173d34be51754f429
-            rtk_target=aarch64-unknown-linux-gnu rtk_checksum=8d6d1aad9e69b42481eda7039507d1f7ee93698f87713cecd873d287c1931632 ;;
+            mise_arch=arm64 mise_checksum=53ba2d5404d24c1550c00c6d86efee3e584cdf8290cbd0457047444e140ed03a
+            rtk_target=aarch64-unknown-linux-gnu rtk_checksum=b1de881a0381f1f059ce9dbb0cfb97e0f94f22460965f39aaff77b2956024fa9 ;;
         *) die 'supported architectures: x86_64 and aarch64' ;;
     esac
     codex=${CODEX_HOME:-$HOME/.codex}
@@ -79,16 +79,21 @@ main() (
     repo=$work/source
     mkdir "$repo"
     tar -xzf "$work/source.tar.gz" -C "$repo" --strip-components=1
-    fetch "https://github.com/microsoft/apm/releases/download/v0.39.1/apm-linux-$arch.tar.gz" "$work/apm.tar.gz"
-    printf '%s  %s\n' "$checksum" "$work/apm.tar.gz" | sha256sum -c -
-    tar -xzf "$work/apm.tar.gz" -C "$work"
-    fetch "https://github.com/rtk-ai/rtk/releases/download/v0.51.0/rtk-$rtk_target.tar.gz" "$work/rtk.tar.gz"
+    fetch "https://github.com/jdx/mise/releases/download/v2026.12.4/mise-v2026.12.4-linux-$mise_arch.tar.gz" "$work/mise.tar.gz"
+    printf '%s  %s\n' "$mise_checksum" "$work/mise.tar.gz" | sha256sum -c -
+    tar -xzf "$work/mise.tar.gz" -C "$work"
+    fetch "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-$rtk_target.tar.gz" "$work/rtk.tar.gz"
     printf '%s  %s\n' "$rtk_checksum" "$work/rtk.tar.gz" | sha256sum -c -
-    mkdir -p "$stage/.apm/skills" "$work/home"
-    cp "$repo/skills/apm.yml" "$repo/skills/apm.lock.yaml" "$stage/"
-    for skill in "$repo"/skills/*/SKILL.md; do
-        cp -R "$(dirname "$skill")" "$stage/.apm/skills/"
-    done
+    mkdir -p "$work/home" "$work/project" "$work/linked" "$stage/.agents/skills"
+    # Only the [skills] declarations and their lock entries are staged; tools stay out of scope.
+    {
+        printf '[settings]\nexperimental = true\nlockfile = true\n'
+        awk '/^\[/{p=($0 ~ /^\[skills\./)} p' "$repo/home/dot_config/mise/config.toml"
+    } > "$work/project/mise.toml"
+    {
+        printf 'lockfile_version = 6\n\n'
+        awk '/^\[/{p=($0 ~ /^\[\[skills\./)} p' "$repo/home/dot_config/mise/mise.lock"
+    } > "$work/project/mise.lock"
     # Forward only set proxy/CA variables; an empty value can disable a default.
     set --
     for var in HTTPS_PROXY HTTP_PROXY NO_PROXY https_proxy http_proxy no_proxy \
@@ -96,15 +101,25 @@ main() (
         eval "value=\${$var-}"
         [ -z "$value" ] || set -- "$@" "$var=$value"
     done
-    # Native APM owns dependency resolution, frozen-lock validation, and staging.
-    # Use a disposable HOME; don't load user Git credentials or lifecycle scripts.
-    (cd "$stage" && env -i PATH="$PATH" HOME="$work/home" "$@" \
-        GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 \
-        APM_NO_SCRIPTS=1 "$work/apm-linux-$arch/apm" \
-        install --frozen --target agent-skills --only apm)
-    cp "$repo/skills/.licenses/yomiyasu.LICENSE" "$stage/.agents/skills/yomiyasu/LICENSE"
-    # Deployed skills are copies; drop the dependency cache and staged sources.
-    rm -rf -- "$stage/apm_modules" "$stage/.apm"
+    # A disposable HOME keeps user config and credentials out; locked mode fails on any unpinned skill.
+    mise_run() {
+        (cd "$work/project" && env -i PATH="$PATH" HOME="$work/home" "$@" \
+            MISE_DATA_DIR="$work/mise-data" MISE_CACHE_DIR="$work/mise-cache" MISE_CONFIG_DIR="$work/mise-config" \
+            MISE_YES=1 MISE_LOCKED=1 MISE_TRUSTED_CONFIG_PATHS="$work/project" \
+            "$work/mise/bin/mise" ${MISE_ARGS})
+    }
+    MISE_ARGS=install mise_run "$@"
+    MISE_ARGS="skills sync --dir $work/linked" mise_run "$@"
+    # Deployed skills are copies: resolve links into mise's data directory, which is discarded.
+    for skill in "$work"/linked/*/; do
+        [ -f "$skill/SKILL.md" ] || continue
+        cp -RL "$skill" "$stage/.agents/skills/"
+    done
+    for skill in "$repo"/skills/*/SKILL.md; do
+        name=$(basename "$(dirname "$skill")")
+        [ ! -e "$stage/.agents/skills/$name" ] || die "skill name collision: $name"
+        cp -R "$(dirname "$skill")" "$stage/.agents/skills/"
+    done
     mkdir "$stage/bin"
     tar -xzf "$work/rtk.tar.gz" -C "$stage/bin" rtk
     printf '%s\n' "$ref" > "$stage/SOURCE_REF"

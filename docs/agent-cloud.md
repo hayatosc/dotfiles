@@ -20,7 +20,7 @@ Keep `pipefail`: a plain POSIX pipeline reports only the receiving shell's statu
 | `$CODEX_HOME/config.toml` | [Codex reasoning defaults](../cloud/codex/config.toml), written only if absent |
 | `$CODEX_HOME/hooks/rtk-codex.sh` | [rtk hook script for Codex](../home/dot_codex/hooks/executable_rtk-codex.sh), written only if absent |
 | `~/.agents/RTK.md` | [rtk troubleshooting notes](../home/dot_agents/private_RTK.md), written only if absent |
-| `~/.local/bin/rtk` | Link to [rtk](https://github.com/rtk-ai/rtk) 0.51.0, the version pinned in mise |
+| `~/.local/bin/rtk` | Link to [rtk](https://github.com/rtk-ai/rtk) 0.52.0, the version pinned in mise |
 | `$XDG_DATA_HOME/dotfiles-agent-cloud` | The installed generation and its `current` link |
 | `<repository>/.claude/settings.local.json`, `<repository>/.codex/hooks.json` | rtk rewrite hooks for Claude Code and Codex, written only if absent and excluded from Git; see [Per-repository setup](#per-repository-setup) |
 
@@ -57,7 +57,7 @@ Because of that cache, tracking `main` takes effect only when the snapshot is re
 
 **Trusted** (the default) already allows every host the installer needs: `github.com`, `codeload.github.com`, `raw.githubusercontent.com`, and `release-assets.githubusercontent.com`. With **Custom**, add those hosts or check **Also include default list of common package managers**. With **None**, the install fails.
 
-Traffic passes through an HTTPS-intercepting proxy. The installer forwards the proxy and CA variables (`SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `GIT_SSL_CAINFO`, and so on) to APM when they are set.
+Traffic passes through an HTTPS-intercepting proxy. The installer forwards the proxy and CA variables (`SSL_CERT_FILE`, `REQUESTS_CA_BUNDLE`, `GIT_SSL_CAINFO`, and so on) to mise when they are set.
 
 ### What Claude Code reads
 
@@ -93,7 +93,7 @@ Start a new session and check:
 - The setup step shows `Agent cloud skills installed from <sha>`.
 - `/context` lists `/root/.claude/CLAUDE.md`.
 - Asking Claude which skills are available lists the repository skills, for example `typescript-best-practices`.
-- `rtk --version` prints `rtk 0.51.0`.
+- `rtk --version` prints `rtk 0.52.0`.
 - `git config --local user.email` in the repository prints `145091553+hayatosc@users.noreply.github.com`.
 - A plain `git status` run by Claude prints rtk's compact output, such as `* <branch>` followed by `clean — nothing to commit`.
 
@@ -120,7 +120,7 @@ If initial setup fails, **Try again** retries it. Use **Personal vault** (**Sett
 
 ### Network access
 
-Internet access is off until **Allow Codex to access internet** is on, and it applies during setup and tasks. The **Package managers** preset includes `github.com`, `codeload.github.com`, and `release-assets.githubusercontent.com`, which cover `git ls-remote`, the source archive, and the APM and rtk release downloads. It does **not** include `raw.githubusercontent.com`, from which the block above downloads the installer, so add it under **Additional allowed domains**. With **Custom domains only**, allow all four hosts. Traffic passes through an HTTP/HTTPS proxy.
+Internet access is off until **Allow Codex to access internet** is on, and it applies during setup and tasks. The **Package managers** preset includes `github.com`, `codeload.github.com`, and `release-assets.githubusercontent.com`, which cover `git ls-remote`, the source archive, and the mise and rtk release downloads. Skill files are fetched from `raw.githubusercontent.com` as well. It does **not** include `raw.githubusercontent.com`, from which the block above downloads the installer, so add it under **Additional allowed domains**. With **Custom domains only**, allow all four hosts. Traffic passes through an HTTP/HTTPS proxy.
 
 ### What Codex reads
 
@@ -174,17 +174,11 @@ The rtk `PreToolUse` entries live in [`home/.chezmoitemplates/rtk_hook_claude.js
 
 ## How it works
 
-One POSIX shell script resolves `main` to a commit with `git ls-remote`, downloads that commit's source, and downloads the official APM 0.33.0 and rtk 0.51.0 Linux binaries. Both are verified against the SHA-256 values in the repository's mise lock. Set `DOTFILES_REF` to a full commit SHA to install a specific reviewed commit instead; CI uses this to test a pull request's own skills and lock. To freeze an environment, replace `main` in the URL with a reviewed commit SHA on `main` and run the script with `DOTFILES_REF` set to the same SHA.
+One POSIX shell script resolves `main` to a commit with `git ls-remote`, downloads that commit's source, and downloads the official mise 2026.12.4 and rtk 0.52.0 Linux binaries. Both are verified against pinned SHA-256 values; rtk's match the repository's mise lock. Set `DOTFILES_REF` to a full commit SHA to install a specific reviewed commit instead; CI uses this to test a pull request's own skills and lock. To freeze an environment, replace `main` in the URL with a reviewed commit SHA on `main` and run the script with `DOTFILES_REF` set to the same SHA.
 
-The script copies `skills/apm.yml`, `skills/apm.lock.yaml`, and local skills into a staged APM project, then runs:
+The script extracts only the `[skills.*]` declarations and their `mise.lock` entries into a throwaway project, then runs `mise install` and `mise skills sync` with `MISE_LOCKED=1`, so an unpinned skill fails the install. Linked skills are copied out of mise's data directory, local skills are added beside them, and the installed commit is recorded in `SOURCE_REF`.
 
-```sh
-APM_NO_SCRIPTS=1 apm install --frozen --target agent-skills --only apm
-```
-
-APM handles frozen dependency installation and skill deployment into `.agents/skills`. The dependency cache and staged sources are removed afterwards, and the installed commit is recorded in `SOURCE_REF`. The upstream yomiyasu MIT notice is preserved alongside its skill; the optional yomiyasu executable is not installed.
-
-APM runs with a disposable HOME, no inherited tokens or user/system Git configuration, lifecycle scripts disabled, and its normal security scanning enabled. Proxy variables (upper and lower case) and the `SSL_CERT_FILE`, `SSL_CERT_DIR`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE`, and `GIT_SSL_CAINFO` CA variables are forwarded only when set. Public dependency access must work without interactive authentication.
+mise runs with a disposable HOME and data/cache directories and no inherited user config. Proxy variables (upper and lower case) and the `SSL_CERT_FILE`, `SSL_CERT_DIR`, `REQUESTS_CA_BUNDLE`, `CURL_CA_BUNDLE`, and `GIT_SSL_CAINFO` CA variables are forwarded only when set. Public dependency access must work without interactive authentication.
 
 Requirements: Linux x86_64 or aarch64, POSIX sh, curl, tar, sha256sum, Git, mktemp, awk, and GNU coreutils; absolute `HOME`, `CODEX_HOME`, `CLAUDE_CONFIG_DIR`, and `XDG_DATA_HOME` (paths with spaces work). Symlinked destination directories are rejected.
 
@@ -192,11 +186,11 @@ Requirements: Linux x86_64 or aarch64, POSIX sh, curl, tar, sha256sum, Git, mkte
 
 Each run installs into a fresh generation. All skill-name collisions in both skill directories are checked before publication. Existing skills are preserved unless their symlink points to this installer's exact `current/.agents/skills/<name>` path. There is no force/adopt option.
 
-Once installation succeeds, the `current` symlink switches atomically, missing skill and rtk links are created, retired links belonging to this installer are removed, and superseded generations are deleted. Failed resolution, downloads, checksum checks, APM runs, or collision checks leave the previous deployment active.
+Once installation succeeds, the `current` symlink switches atomically, missing skill and rtk links are created, retired links belonging to this installer are removed, and superseded generations are deleted. Failed resolution, downloads, checksum checks, mise runs, or collision checks leave the previous deployment active.
 
 This deliberately does not provide a transactional multi-file publisher, a custom ownership database, or tamper detection for locally edited generations. Do not edit installed generations; change the source instead. A disk error or hard interruption during final publication can leave partially created links/config; rerun after fixing the error. A stale `dotfiles-agent-cloud/lock` directory after SIGKILL must be removed only after confirming no installation is running.
 
-APM and rtk versions and checksums must be updated together with the repository's mise configuration.
+The rtk version and checksums must be updated together with the repository's mise configuration; the mise version and checksums are pinned only in the installer.
 
 ## Verification
 

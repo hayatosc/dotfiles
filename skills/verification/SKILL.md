@@ -1,59 +1,15 @@
 ---
 name: verification
-description: Prove runtime behavior by driving the real app and recording evidence. Use when a change affects a CLI, service, browser UI, desktop app, queue, migration, or generated output, or when tests alone cannot show the result.
+description: Verifies runtime behavior by driving the real app or creating a project verify-<app> skill when unit tests aren't enough.
 ---
 
 # Verification
 
-Verification proves behavior by driving the real system the way a user does. A passing unit test is not verification unless it exercises that behavior.
+Exercise the real runtime boundary (CLI binary, ephemeral HTTP server, browser UI, or worker)—unit mocks do not count. Skip for type-only edits or changes already covered by an end-to-end suite. If an edit alters existing behavior, verify the prior contract too or report the change explicitly.
 
-## When to use
+When creating a reusable project verifier (`verify-<app>/SKILL.md` under `.agents/skills/` or `.claude/skills/`):
 
-- A change affects runtime behavior: CLI, HTTP service, browser UI, desktop app, queue, migration, or generated output.
-- A bug fix needs a reproduction that the current tests miss.
-- The repository has no scripted end-to-end check.
+1. Commit a deterministic, non-interactive driver script (`doctor`, `start`, `exercise`, `capture`, `stop`) that prints expected vs. actual on failure, exits non-zero, tears down started processes in a `trap`, and writes logs/screenshots to an ignored `tmp/verify-<app>/` path without secrets.
+2. Prove the driver passes on known-good state and fails non-zero on a small intentional break.
 
-Do not use this for type-only changes or edits already covered by a trustworthy end-to-end check.
-
-## Ownership and behavior changes
-
-If an implementation changes existing behavior, including an unrequested refactor or cleanup, verify the previous behavior as well or report the change and its evidence. A passing new test does not excuse an unreported behavior change.
-
-## Create the project-local skill
-
-1. Find how the project runs: README, package scripts, mise tasks, Makefile, Cargo, Docker, or CI.
-2. Choose the smallest driver that exercises the behavior:
-   - CLI/TUI: a shell script invoking the built binary with fixtures.
-   - HTTP/service: start it, send requests, assert status and body.
-   - Browser UI: the harness browser tool or a project Playwright script.
-   - Desktop: the harness computer/browser tools where available.
-3. Commit the driver as a project script with subcommands: `doctor`, `start`, `exercise`, `capture`, `stop`.
-4. Write `verify-<app>/SKILL.md` in the project skill folder:
-   - `.agents/skills/` for DSH, Codex, OpenCode, and Pi
-   - `.claude/skills/` for Claude Code
-   - `.pi/skills/` for Pi
-   - `.cursor/skills/` for Cursor
-5. Include run commands, expected observations, a feature map, failure handling, and evidence paths.
-6. Prove the verifier: run it on a known-good state, then introduce one small break and confirm it fails.
-
-## Driver rules
-
-- Deterministic and fast; no network unless the feature needs it.
-- Print expected vs actual on failure and exit non-zero.
-- Write evidence under an ignored path such as `tmp/verify-<app>/`.
-- Never print secrets or full environment dumps.
-- Prefer the project's own commands over reimplemented setup.
-
-## Evidence
-
-Evidence is a command, expected result, actual result, and artifact path. Do not report success without running the driver. If the driver cannot run, report the blocker and the unverified behavior.
-
-## Maintenance
-
-Update the skill when a feature or invariant changes. Stale verification is worse than none. Remove checks that no longer describe the product.
-
-## Output contract
-
-Report what was driven, evidence paths, pass/fail, and remaining gaps.
-
-See [skill-template.md](references/skill-template.md) and [driver-patterns.md](references/driver-patterns.md).
+Report exact command run, expected vs. actual result, artifact paths, and any unverified gaps. Templates: [skill-template.md](references/skill-template.md), [driver-patterns.md](references/driver-patterns.md).

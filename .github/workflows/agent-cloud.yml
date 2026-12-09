@@ -26,7 +26,7 @@ jobs:
         run: |
           sh -n scripts/install-agent-cloud.sh
           python3 -m unittest discover -s tests -v
-      - name: Real APM install and rerun of this commit in a disposable HOME
+      - name: Real mise skills install and rerun of this commit in a disposable HOME
         shell: bash
         env:
           # Install the skills and lock under test, not the current main.
@@ -55,7 +55,7 @@ jobs:
           test -f "$CODEX_HOME/config.toml"
           test -f "$CODEX_HOME/AGENTS.md"
           test -f "$CLAUDE_CONFIG_DIR/CLAUDE.md"
-          test "$("$HOME/.local/bin/rtk" --version)" = "rtk 0.51.0"
+          test "$("$HOME/.local/bin/rtk" --version)" = "rtk 0.52.0"
           # The installer runs in this checkout, so it sets the local identity here.
           test "$(git config --local user.email)" = "145091553+hayatosc@users.noreply.github.com"
           test -f "$CODEX_HOME/hooks/rtk-codex.sh"

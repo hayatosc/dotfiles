@@ -34,10 +34,9 @@ class InstallerTests(unittest.TestCase):
             self.env.pop(key, None)
         with tarfile.open(self.root / "source.tar.gz", "w:gz") as tar:
             for name, value in {
-                "skills/apm.yml": "name: fixture\n",
-                "skills/apm.lock.yaml": "lockfile_version: '1'\n",
+                "home/dot_config/mise/config.toml": '[tools]\nbat = "1"\n\n[skills.yomiyasu]\nsource = "github:o/r"\n\n[env]\nA = "1"\n',
+                "home/dot_config/mise/mise.lock": 'lockfile_version = 6\n\n[[skills.yomiyasu]]\ncommit = "abc"\n\n[[tools.bat]]\nversion = "1"\n',
                 "skills/local/SKILL.md": "local skill\n",
-                "skills/.licenses/yomiyasu.LICENSE": "MIT fixture\n",
                 "home/dot_agents/AGENTS.md": "# Prefs\n\nshared\n\n## Local Environment\n\n- alias\n",
                 "cloud/session-notes.md": "## Cloud Session\n",
                 "cloud/codex/config.toml": "model_reasoning_effort = 'high'\n",
@@ -49,18 +48,23 @@ class InstallerTests(unittest.TestCase):
                 info = tarfile.TarInfo(f"hayatosc-dotfiles-{REF[:7]}/{name}")
                 info.size = len(value.encode())
                 tar.addfile(info, io.BytesIO(value.encode()))
-        self.apm = '''#!/bin/sh
+        self.mise = '''#!/bin/sh
 set -eu
-[ "$*" = 'install --frozen --target agent-skills --only apm' ]
-[ "$APM_NO_SCRIPTS" = 1 ]
-[ "$GIT_CONFIG_GLOBAL" = /dev/null ]
+[ "$MISE_LOCKED" = 1 ]
 [ -z "${GITHUB_TOKEN:-}" ]
-printf '%s' "${REQUESTS_CA_BUNDLE-unset}" > '@ROOT@/ca'
-mkdir -p .agents/skills/yomiyasu apm_modules/cache
-cp -R .apm/skills/local .agents/skills/
-printf 'external skill\\n' > .agents/skills/yomiyasu/SKILL.md
+grep -q '^\\[skills.yomiyasu\\]' mise.toml
+! grep -q 'tools' mise.toml
+! grep -q 'tools' mise.lock
+case "$*" in
+install) printf '%s' "${REQUESTS_CA_BUNDLE-unset}" > '@ROOT@/ca' ;;
+"skills sync --dir "*)
+    mkdir -p "$4/yomiyasu" "$MISE_DATA_DIR/skills"
+    printf 'external skill\\n' > "$MISE_DATA_DIR/skills/SKILL.md"
+    ln -s "$MISE_DATA_DIR/skills/SKILL.md" "$4/yomiyasu/SKILL.md" ;;
+*) exit 2 ;;
+esac
 '''
-        self.bundle_apm()
+        self.bundle_mise()
         with tarfile.open(self.root / "rtk.tar.gz", "w:gz") as tar:
             body = b"#!/bin/sh\necho rtk fixture\n"
             info = tarfile.TarInfo("rtk")
@@ -79,8 +83,8 @@ fi
         self.command("curl", f'''for arg do
 case "$arg" in
 https://codeload.github.com/hayatosc/dotfiles/tar.gz/{REF}) src='{self.root}/source.tar.gz';;
-https://github.com/microsoft/apm/*) src='{self.root}/apm.tar.gz';;
-https://github.com/rtk-ai/rtk/releases/download/v0.51.0/rtk-*-unknown-linux-*.tar.gz) src='{self.root}/rtk.tar.gz';;
+https://github.com/jdx/mise/*) src='{self.root}/mise.tar.gz';;
+https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-*-unknown-linux-*.tar.gz) src='{self.root}/rtk.tar.gz';;
 esac
 done
 for last do :; done
@@ -94,14 +98,13 @@ cp "$src" "$last"
         path.write_text("#!/bin/sh\nset -eu\n" + body)
         path.chmod(0o755)
 
-    def bundle_apm(self):
-        body = self.apm.replace("@ROOT@", str(self.root)).encode()
-        with tarfile.open(self.root / "apm.tar.gz", "w:gz") as tar:
-            for arch in ("x86_64", "arm64"):
-                info = tarfile.TarInfo(f"apm-linux-{arch}/apm")
-                info.mode = 0o755
-                info.size = len(body)
-                tar.addfile(info, io.BytesIO(body))
+    def bundle_mise(self):
+        body = self.mise.replace("@ROOT@", str(self.root)).encode()
+        with tarfile.open(self.root / "mise.tar.gz", "w:gz") as tar:
+            info = tarfile.TarInfo("mise/bin/mise")
+            info.mode = 0o755
+            info.size = len(body)
+            tar.addfile(info, io.BytesIO(body))
 
     def run_install(self, success=True):
         result = subprocess.run(["sh"], input=SCRIPT.read_text(), text=True,
@@ -121,7 +124,7 @@ cp "$src" "$last"
         self.assertEqual((self.root / "ca").read_text(), "unset")
         self.run_install()
         self.assertEqual((self.skills / "local/SKILL.md").read_text(), "local skill\n")
-        self.assertEqual((self.skills / "yomiyasu/LICENSE").read_text(), "MIT fixture\n")
+        self.assertEqual((self.skills / "yomiyasu/SKILL.md").read_text(), "external skill\n")
         self.assertEqual((self.codex / "config.toml").read_text(), "user config")
         self.assertEqual(os.readlink(self.codex / "AGENTS.md"), "absent-user-file")
         self.assertTrue((self.skills / "unrelated").is_dir())
@@ -159,7 +162,7 @@ cp "$src" "$last"
         generations = list(self.data.glob("install.*"))
         self.assertEqual(generations, [Path(os.readlink(self.data / "current"))])
         self.assertEqual(sorted(p.name for p in generations[0].iterdir()),
-                         [".agents", "SOURCE_REF", "apm.lock.yaml", "apm.yml", "bin"])
+                         [".agents", "SOURCE_REF", "bin"])
         self.assertEqual((generations[0] / "SOURCE_REF").read_text(), REF + "\n")
 
     def test_rtk_link_follows_current(self):
@@ -305,11 +308,11 @@ cp "$src" "$last"
         self.assertFalse(self.claude.exists())
         self.assertTrue((self.skills / "local").is_dir())
 
-    def test_failed_apm_preserves_previous_install(self):
+    def test_failed_mise_preserves_previous_install(self):
         self.run_install()
         current = os.readlink(self.data / "current")
-        self.apm = "#!/bin/sh\nexit 23\n"
-        self.bundle_apm()
+        self.mise = "#!/bin/sh\nexit 23\n"
+        self.bundle_mise()
         self.run_install(False)
         self.assertEqual(os.readlink(self.data / "current"), current)
         self.assertEqual((self.skills / "local/SKILL.md").read_text(), "local skill\n")

@@ -8,18 +8,18 @@
 | Shared preferences | `home/dot_agents/AGENTS.md` | Language, local tools, authorization, and completion |
 | Agent role prompts and descriptions | `home/.chezmoitemplates/agent_*` | Shared by Codex, Claude Code, and OpenCode wrappers |
 | rtk rewrite hooks | `home/.chezmoitemplates/rtk_hook_*.json` | Included by the Claude Code and Codex hook templates and by the [cloud installer](agent-cloud.md#rtk-hooks) |
-| Harness role configuration | `home/dot_codex/agents/`, `home/dot_claude/agents/`, `home/dot_config/opencode/agents/` | Models, effort, and tool permissions |
+| Harness role configuration | `home/dot_codex/agents/`, `home/dot_claude/agents/`, `home/dot_config/opencode/agents/` | Models, effort, sandbox/context flags, and tool permissions |
 | Self-authored skills | `skills/<name>/SKILL.md` | Task-specific routing and completion contracts |
-| Supporting knowledge | `skills/<name>/references/` and `assets/` | Examples and details loaded for the selected task |
-| External skills | `skills/apm.yml` and `skills/apm.lock.yaml` | APM dependencies; installed copies are not source files |
+| Supporting knowledge | `skills/<name>/references/` and `assets/` | Examples and details loaded on demand for the selected task |
+| External skills | `[skills.*]` in `home/dot_config/mise/config.toml`, locked in `mise.lock` | Pinned to full commit SHAs; mise fetches them, installed copies are not source files |
 
-Chezmoi's `symlink_*` templates link `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, and `~/.gemini/GEMINI.md` to `~/.agents/AGENTS.md`. The corresponding skill links point to `~/.agents/skills/`.
+Chezmoi's `symlink_*` templates link `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, and `~/.pi/agent/AGENTS.md` to `~/.agents/AGENTS.md`. The corresponding skill links point to `~/.agents/skills/`.
 
 ## Deployment
 
 `home/` is chezmoi's source root; `skills/` is outside it. After source edits, inspect `chezmoi status` and run `chezmoi apply --force`. If unrelated destination drift exists, pass the affected target paths to apply rather than overwriting it.
 
-[The APM script](../home/.chezmoiscripts/run_onchange_after_apm-install.sh.tmpl) reruns when the skill sources or manifest change. It stages local skills with temporary symlinks under `skills/.apm/skills/`, runs `apm install --target agent-skills` into `skills/.agents/skills/`, syncs the result to `~/.agents/skills/`, and removes staging directories. Self-authored skills live directly under `skills/`, not in those temporary directories.
+mise (`skills.auto_sync`, `skills.prune`) links external skills into `~/.agents/skills/` on `mise install`. [The link script](../home/.chezmoiscripts/run_onchange_after_link-skills.sh.tmpl) symlinks each self-authored `skills/<name>/` there as well; mise leaves those user-owned links alone. Update external skills with `mise skills upgrade` and keep SHA pins in `config.toml`.
 
 ## Pi
 
@@ -45,30 +45,20 @@ Do not add `auth.json`, `sessions/`, installed packages (`npm/`), provider cache
 
 ## Maintaining Prompts
 
-Use [OpenAI's skill and prompt guidance](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra) as the rationale for concise routing and task-specific detail. Preserve guidance useful to the other configured models as well.
+Empirical evaluations of agent context files ([Gloaguen et al., 2026](https://arxiv.org/abs/2602.11988)), OpenAI's [GPT-6.2 / GPT-6 Astra skill and prompt guidance](https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra), and Anthropic's [Claude 5.5 / Fable 5.2 prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) show that redundant or self-evident instructions increase reasoning tokens and tool steps by ~15–20% while hurting task focus. Apply one filter to every line: *would a current frontier agent get this wrong without being told?*
 
-- Keep shared instructions about this environment; place domain examples in the relevant skill.
-- Descriptions identify the work that needs a skill. Avoid keyword lists that activate it for unrelated tasks.
-- State the required outcome, evidence, and real authorization boundary. Let the agent choose routine steps.
-- Use relevant existing checks; do not require extra reviews or repeated passing tests for every edit.
+- **`AGENTS.md` holds only non-inferable facts**: language split, comment policy, commit authorization, and non-standard local wrappers (`ni`, `PYTHON_WITH`, `rtk proxy`), or repository-specific deploy/sync invariants. Omit directory overviews, generic testing pep talks, and rules the harness already enforces.
+- **Keep skill `description` fields around ~100 characters**: every skill's metadata loads at session start; state what it does and when to use/skip it in one crisp line.
+- **Omit 101 tutorials in skills and references**: encode only post-cutoff APIs (e.g., Go 1.24–1.27, `tsrs` / TypeScript 7.1), opinionated project conventions (Google Rust Style, `oxlint` + `tsrs` rules, DADS offline contract), and non-obvious failure traps.
+- **Never request chain-of-thought dumps in prose**: triggers `reasoning_extraction` safeguard refusals on Claude Fable 5.2; control reasoning depth via `effort` / `model_reasoning_effort`.
 
-### Cross-Model Baseline
+### Cross-Model Role Baseline
 
-Keep the short inspect → implement → check → report workflow explicit in shared instructions. Preserve role-specific skill loading and essential domain rules in entrypoints; move lengthy examples and specialized procedures into references. Short descriptions should still activate a language skill for implementation, not only after a model recognizes a difficult design problem.
+Shared subagent templates (`explorer`, `coder`, `reviewer`, `deep-reviewer`) specify only role boundaries and return contracts across Codex (`gpt-6-luna`, `gpt-6.2-sol`, `gpt-6.2-astra`), Claude Code (`claude-sonnet-5-5`, `fable`), and OpenCode:
 
-Claude role files preload their baseline skills. The shared role prompts request the same skills when another harness does not preload them, without rereading contents already in context. Delegation instructions cover missing inheritance, skill discovery, and unsupported roles using the available tool schema.
-
-The optimization target is consistent task completion across the configured models, not the shortest prompt. Preserve required steps and output evidence while removing duplicate prose, unrelated reading, and repeated passing checks. Rendering validation checks configuration consistency; behavioral parity requires representative runs on each model and is not established by file-size reduction.
-
-For a task prompt, supply the outcome, affected scope, constraints, and completion evidence. For example:
-
-```text
-Update the shared reviewer prompt so findings include a triggering scenario and file reference.
-Preserve model and permission settings. Render the affected harness templates and apply the changes through chezmoi.
-Finish when the intended prompts are deployed; report any rendering or deployment blocker.
-```
-
-Shorter prompts and valid templates do not by themselves prove better model behavior. Compare representative real tasks before adding new global rules in response to a failure.
+- `explorer` handles bounded or parallelizable read-only lookups (`omitClaudeMd: true` in Claude Code).
+- `coder` implements scoped changes and reports `Changes`, `Verification`, and `Limitations`.
+- `reviewer` and `deep-reviewer` trigger only when requested (preventing high-effort models from spawning unrequested self-review loops) and require `path:line` evidence plus concrete failure scenarios.
 
 ## RTK
 
