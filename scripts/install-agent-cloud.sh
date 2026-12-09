@@ -8,14 +8,15 @@ main() (
     for tool in curl tar sha256sum git mktemp readlink awk; do
         command -v "$tool" >/dev/null 2>&1 || die "required tool missing: $tool"
     done
-    # The official APM and rtk releases are pinned to the repository's mise lock.
+    # Bootstrap mise directly with checksum verification; keep mise_version synced with config.toml min_version.
+    mise_version=2026.12.4
     case $(uname -m) in
         x86_64)
-            arch=x86_64 checksum=e6ee846e6625d2ed6e29a73273550e65b8482e6598d2ab3c24a9a68dc6678c17
-            rtk_target=x86_64-unknown-linux-musl rtk_checksum=5028d3b19a8f0990d30fec9fbb07e32782bc5698e618fb1861aad8a9ccba4eb5 ;;
+            mise_target=linux-x64-musl
+            mise_checksum=d4134d27d37c3d8dff6a366a4ddb0eabe0e1528c4426dd8158e23153aff88467 ;;
         aarch64)
-            arch=arm64 checksum=06e142d76368aa4d8b1e933979b8260b16eaa41abbccbb6173d34be51754f429
-            rtk_target=aarch64-unknown-linux-gnu rtk_checksum=8d6d1aad9e69b42481eda7039507d1f7ee93698f87713cecd873d287c1931632 ;;
+            mise_target=linux-arm64-musl
+            mise_checksum=8154706d830c133a71375fafa69b59ff688604d32106ad4aa1a1882f02ce99a1 ;;
         *) die 'supported architectures: x86_64 and aarch64' ;;
     esac
     codex=${CODEX_HOME:-$HOME/.codex}
@@ -79,16 +80,57 @@ main() (
     repo=$work/source
     mkdir "$repo"
     tar -xzf "$work/source.tar.gz" -C "$repo" --strip-components=1
-    fetch "https://github.com/microsoft/apm/releases/download/v0.39.1/apm-linux-$arch.tar.gz" "$work/apm.tar.gz"
-    printf '%s  %s\n' "$checksum" "$work/apm.tar.gz" | sha256sum -c -
-    tar -xzf "$work/apm.tar.gz" -C "$work"
-    fetch "https://github.com/rtk-ai/rtk/releases/download/v0.51.0/rtk-$rtk_target.tar.gz" "$work/rtk.tar.gz"
-    printf '%s  %s\n' "$rtk_checksum" "$work/rtk.tar.gz" | sha256sum -c -
-    mkdir -p "$stage/.apm/skills" "$work/home"
-    cp "$repo/skills/apm.yml" "$repo/skills/apm.lock.yaml" "$stage/"
-    for skill in "$repo"/skills/*/SKILL.md; do
-        cp -R "$(dirname "$skill")" "$stage/.apm/skills/"
-    done
+    mise_config=$repo/home/dot_config/mise/config.toml
+    mise_lock=$repo/home/dot_config/mise/mise.lock
+    mise_url="https://github.com/jdx/mise/releases/download/v${mise_version}/mise-v${mise_version}-${mise_target}.tar.gz"
+    fetch "$mise_url" "$work/mise.tar.gz"
+    printf '%s  %s\n' "$mise_checksum" "$work/mise.tar.gz" | sha256sum -c -
+    tar -xzf "$work/mise.tar.gz" -C "$work"
+    rtk_inline=$(awk '
+        /^\[/ { s = $0; sub(/[[:space:]]*(#.*)?$/, "", s); in_tools = (s == "[tools]"); next }
+        in_tools && /^[[:space:]]*("rtk"|rtk)[[:space:]]*=/ { print }
+    ' "$mise_config")
+    rtk_tables=$(awk '
+        /^\[/ {
+            s = $0; sub(/[[:space:]]*(#.*)?$/, "", s)
+            p = (s == "[tools.rtk]" || s ~ /^\[tools\.rtk\./ || s == "[tools.\"rtk\"]" || s ~ /^\[tools\."rtk"\./)
+        }
+        p
+    ' "$mise_config")
+    [ -n "$rtk_inline$rtk_tables" ] || die 'missing rtk in mise config'
+    mkdir -p "$work/home" "$work/project" "$work/linked" "$stage/.agents/skills" "$stage/bin"
+    # Only rtk and [skills] declarations and their lock entries are staged; other tools stay out of scope.
+    {
+        printf '[settings]\nexperimental = true\nlockfile = true\n\n'
+        [ -z "$rtk_inline" ] || printf '[tools]\n%s\n\n' "$rtk_inline"
+        [ -z "$rtk_tables" ] || printf '%s\n\n' "$rtk_tables"
+        awk '
+            function flush() {
+                if (in_skill && !is_local) printf "%s", buf
+                buf = ""; is_local = 0
+            }
+            /^\[/ {
+                flush()
+                s = $0; sub(/[[:space:]]*(#.*)?$/, "", s)
+                in_skill = (s ~ /^\[skills\./)
+            }
+            in_skill {
+                buf = buf $0 "\n"
+                if ($0 ~ /^[[:space:]]*source[[:space:]]*=[[:space:]]*"path:/) is_local = 1
+            }
+            END { flush() }
+        ' "$mise_config"
+    } > "$work/project/mise.toml"
+    {
+        printf 'lockfile_version = 6\n\n'
+        awk '
+            /^\[/{
+                s = $0; sub(/[[:space:]]*$/, "", s)
+                p = (s ~ /^\[\[skills\./ || s == "[[tools.rtk]]" || s ~ /^\[tools\.rtk\./ || s == "[[tools.\"rtk\"]]" || s ~ /^\[tools\."rtk"\./)
+            }
+            p
+        ' "$mise_lock"
+    } > "$work/project/mise.lock"
     # Forward only set proxy/CA variables; an empty value can disable a default.
     set --
     for var in HTTPS_PROXY HTTP_PROXY NO_PROXY https_proxy http_proxy no_proxy \
@@ -96,17 +138,32 @@ main() (
         eval "value=\${$var-}"
         [ -z "$value" ] || set -- "$@" "$var=$value"
     done
-    # Native APM owns dependency resolution, frozen-lock validation, and staging.
-    # Use a disposable HOME; don't load user Git credentials or lifecycle scripts.
-    (cd "$stage" && env -i PATH="$PATH" HOME="$work/home" "$@" \
-        GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 \
-        APM_NO_SCRIPTS=1 "$work/apm-linux-$arch/apm" \
-        install --frozen --target agent-skills --only apm)
-    cp "$repo/skills/.licenses/yomiyasu.LICENSE" "$stage/.agents/skills/yomiyasu/LICENSE"
-    # Deployed skills are copies; drop the dependency cache and staged sources.
-    rm -rf -- "$stage/apm_modules" "$stage/.apm"
-    mkdir "$stage/bin"
-    tar -xzf "$work/rtk.tar.gz" -C "$stage/bin" rtk
+    # A disposable HOME keeps user config and credentials out; locked mode fails on any unpinned entry.
+    mise_exec() {
+        cmd=$1
+        shift
+        (cd "$work/project" && env -i PATH="$PATH" HOME="$work/home" "$@" \
+            MISE_DATA_DIR="$work/mise-data" MISE_CACHE_DIR="$work/mise-cache" MISE_CONFIG_DIR="$work/mise-config" \
+            MISE_YES=1 MISE_LOCKED=1 MISE_TRUSTED_CONFIG_PATHS="$work/project" \
+            MISE_DISABLE_UPDATE_WARNING=1 \
+            GIT_CONFIG_NOSYSTEM=1 GIT_CONFIG_GLOBAL=/dev/null GIT_TERMINAL_PROMPT=0 \
+            MISE_BIN="$work/mise/bin/mise" MISE_LINKED="$work/linked" \
+            sh -eu -c "$cmd")
+    }
+    mise_exec '"$MISE_BIN" install && "$MISE_BIN" skills sync --dir "$MISE_LINKED"' "$@"
+    rtk_bin=$(mise_exec '"$MISE_BIN" which rtk' "$@")
+    [ -f "$rtk_bin" ] && [ -x "$rtk_bin" ] || die "missing rtk binary: $rtk_bin"
+    cp "$rtk_bin" "$stage/bin/rtk"
+    # Deployed skills are copies: resolve links into mise's data directory, which is discarded.
+    for skill in "$work"/linked/*/; do
+        [ -f "$skill/SKILL.md" ] || continue
+        cp -RL "$skill" "$stage/.agents/skills/"
+    done
+    for skill in "$repo"/skills/*/SKILL.md; do
+        name=$(basename "$(dirname "$skill")")
+        [ ! -e "$stage/.agents/skills/$name" ] || die "skill name collision: $name"
+        cp -R "$(dirname "$skill")" "$stage/.agents/skills/"
+    done
     printf '%s\n' "$ref" > "$stage/SOURCE_REF"
     # Shared preferences without the workstation-only section, plus cloud notes.
     awk '/^## /{skip=($0 == "## Local Environment")} !skip' \

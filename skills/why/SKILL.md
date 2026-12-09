@@ -1,62 +1,30 @@
 ---
 name: why
-description: Investigate the historical motivation, intent, and architectural decisions behind existing code. Use for "why was this built this way", "why did we choose X", regressions, or investigating legacy constraints.
+description: Investigates historical intent, trade-offs, and constraints behind code via git blame/log, PRs, issues, and ADRs. Use for "why was this built this way", "why did we choose X", regressions, or legacy constraints.
 ---
 
 # Why
 
-Investigate the motivation, constraints, and historical intent behind existing code.
+Uncover the historical forces and trade-offs behind existing code (companion to `how`, which maps current runtime mechanics).
 
-Companion to `how`. While reading the code reveals *what* it does, `why` reveals *what forces and trade-offs led to its shape*.
+## Workflow
 
-## Investigation Workflow
+1. **Anchor & Trace History** (query in parallel; note inaccessible sources as coverage gaps):
+   ```bash
+   git blame -L <start>,<end> <file>
+   git log -L <start>,<end>:<file>
+   git log -S "<symbol>" --oneline -20
+   ```
+   When commits reference PRs or issues, inspect discussions via `gh`:
+   ```bash
+   gh pr view <num> --json title,body,author,createdAt,mergedAt,comments,reviews
+   gh issue view <num> --json title,body,comments
+   ```
+   Also check ADRs/docs and defensive regression tests (guards, retries, timeouts often point to past incidents).
 
-### 1. Establish the Code Anchor
+2. **Label Every Claim by Epistemic Tier**:
+   - **Documented Fact**: Explicitly stated in a cited commit, PR, issue, or ADR (`[commit abc1234]`, `[PR #123]`).
+   - **Strong Inference**: Directly implied by a regression test, diff shape, or defensive guard (`path:line`).
+   - **Hypothesis**: Plausible rationale where records are silent—explicitly flagged as unconfirmed.
 
-Identify the target symbols, file paths, and line ranges. Trace commit and review history:
-
-```bash
-# Blame target lines to find relevant commits
-git blame -L <start>,<end> <file>
-
-# Trace line evolution through renames and refactors
-git log -L <start>,<end>:<file>
-
-# Recent commits touching the file with commit messages
-git log --oneline -20 -- <file>
-```
-
-When merge commits or commit messages reference PR numbers (`#1234`) or issue keys, inspect the discussion and linked tickets via `gh`:
-
-```bash
-gh pr view <number> --json title,body,author,createdAt,mergedAt,comments,reviews
-gh issue view <number> --json title,body,comments
-```
-
-### 2. Evidence Sources (Consult in Parallel)
-
-Query available evidence sources to gather context:
-
-1. **Source Control & PRs:** Git log, blame, PR discussions, review comments, and associated commit rationale (always available).
-2. **Issue / Ticket Trackers:** GitHub Issues, Linear, Jira (surfaces product/business forcing functions).
-3. **Architecture Docs & ADRs:** Design documents, RFCs, ADRs, architectural decisions in the repository.
-4. **Error & Incident History:** Postmortems, bug tickets, or defensively structured code (null checks, backoff retries, timeouts often originate from specific past outages).
-5. **Communication Records:** Team discussions or MCP tools if available in the environment.
-
-If an evidence category is unavailable, record it as an explicit coverage gap rather than guessing.
-
-### 3. Epistemic Posture
-
-Distinguish confirmed facts from inferences:
-
-- **Documented Fact:** Directly stated in commit messages, PR descriptions, ADRs, or linked tickets with citations (`[PR #123]`, `[commit abcd12]`).
-- **Strong Inference:** Directly implied by defensive code structures, regression test cases, or surrounding diffs.
-- **Hypothesis:** Plausible design rationale consistent with the code, but lacking written confirmation. Mark explicitly as an unconfirmed hypothesis.
-
-### 4. Output Structure
-
-- **The Code Anchor:** Targeted file, symbols, and historical commit SHAs / PR references.
-- **Documented Findings:** Quoted or cited rationale from PRs, commit messages, and issues.
-- **Inferred Constraints:** Edge cases, backward compatibility needs, or external invariants the code protects against.
-- **Open Unknowns:** Gaps where the paper trail is silent.
-- **Guidance for Modifying:** If this inquiry precedes a code change, list what must be **Preserved**, what is safe to **Change**, and what **Risks** to mitigate.
+Report: **Code Anchor** (`path:line`, originating commits/PRs), **Documented Findings**, **Inferred Constraints**, **Open Unknowns**, and (when preparing an edit) **Preserve / Safe to Change / Risks**.

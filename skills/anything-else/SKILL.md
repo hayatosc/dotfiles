@@ -19,7 +19,7 @@ Read the session first; then inspect only what it touched.
 
 - **Issue upkeep**: issues this work resolves (close or comment with the commit/PR), partially advances (update the checklist or add a progress note), makes stale or duplicate, or whose description is now wrong.
 - **Forgotten tasks**: follow-ups that surfaced mid-session and are not tracked. Check for an existing issue before proposing a new one.
-- **Do now**: small, high-value actions that are cheaper now than later: uncommitted or unpushed work, unrun relevant checks, docs or config that drifted, `chezmoi apply` or deployment not yet performed, temp files or debug code left behind, notes worth persisting.
+- **Do now**: small, high-value actions that are cheaper now than later: uncommitted or unpushed work, unrun relevant checks, docs or config that drifted, `chezmoi apply` or deployment not yet performed, temp files or debug code left behind, notes worth persisting. When the session surfaced reusable skill improvements or recurring agent mistakes, suggest running `reflect` (to route learnings into existing skills) or `correct` (to encode the invariant into types, lint rules, or tests).
 - **Skip**: anything speculative, cosmetic, or unrelated to the session. Omit it rather than padding the list.
 
 ## 3. Act within authorization

@@ -7,7 +7,7 @@ description: Implement or review Rust code and resolve ownership, API design, er
 
 ## Scope
 
-Apply this skill to decisions where multiple Rust designs compile but differ in soundness, cancellation behavior, compatibility, operational cost, or proof burden. Do not spend output on elementary ownership rules, `Option` versus `Result`, routine formatting, or other defaults unless they are the cause of the specific failure.
+Respect `edition` and `rust-version` (MSRV) in `Cargo.toml` (including Rust 2024 `unsafe extern` and explicit `unsafe` inside `unsafe fn`). Apply this skill to decisions where multiple Rust designs compile but differ in soundness, cancellation behavior, compatibility, operational cost, or proof burden. Do not spend output on elementary ownership rules, `Option` versus `Result`, routine formatting, or other defaults unless they are the cause of the specific failure.
 
 ## Decision Protocol
 

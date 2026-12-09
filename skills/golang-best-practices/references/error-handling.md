@@ -1,125 +1,19 @@
-# Error Handling
+# Go Error Handling
 
-In Go, errors are values. Treat them explicitly.
+## Wrapping & API Boundaries
 
-## Core Rules
+- Use `%w` when callers should inspect the underlying error (`errors.Is`, `errors.AsType[T]`); use `%v` at stability boundaries when the wrapped error is an implementation detail.
+- Prefer `errors.AsType[T](err)` (Go 1.26+) over `var target *MyErr; errors.As(err, &target)` when `go.mod` permits.
+- Never compare errors with `==` or type assertions (`err.(*MyErr)`) when wrapping may occur; always use `errors.Is` / `errors.AsType[T]` (or `errors.As`).
+- Do not both log and return the same error—handle it once at the boundary with context (`fmt.Errorf("load config %s: %w", path, err)`).
 
-- Do not discard errors with `_` unless you have a clear, documented reason.
-- Keep the normal code path at minimal indentation. Handle errors and return early.
+## Error Strings & Sentinels
 
-```go
-// Good
-f, err := os.Open(name)
-if err != nil {
-    return err
-}
-defer f.Close()
+- Error strings are lowercase with no trailing punctuation (they are composed inside wrappers).
+- Define package-level sentinels (`var ErrNotFound = errors.New("not found")`) for expected, caller-actionable conditions; avoid exporting sentinels callers shouldn't couple to.
+- Use `errors.Join(errs...)` to aggregate independent failures (e.g., cleanup + primary error) while preserving `errors.Is` / `errors.AsType[T]` matching for every member.
 
-// Bad
-f, err := os.Open(name)
-if err == nil {
-    // normal code deep in nesting
-} else {
-    return err
-}
-```
+## Cancellation Causes & Panics
 
-## Sentinel Errors
-
-- Use package-level `var ErrFoo = errors.New("...")` for stable, comparable errors.
-- Check with `errors.Is` to support wrapped errors.
-
-```go
-var ErrNotFound = errors.New("not found")
-
-if errors.Is(err, ErrNotFound) {
-    // handle
-}
-```
-
-## Error Wrapping
-
-- Wrap errors with `fmt.Errorf("...: %w", err)` when crossing API boundaries.
-- Use `%w` only once per error chain level.
-- Do not wrap errors when you are just propagating within the same abstraction layer.
-
-```go
-func parseFile(path string) error {
-    b, err := os.ReadFile(path)
-    if err != nil {
-        return fmt.Errorf("read file: %w", err)
-    }
-    if err := parse(b); err != nil {
-        return fmt.Errorf("parse: %w", err)
-    }
-    return nil
-}
-```
-
-## Custom Error Types
-
-- Implement `error` interface for domain-specific errors that need extra context.
-- Keep error types unexported if possible. Expose them only if callers need to assert with `errors.As`.
-
-```go
-type NotFoundError struct {
-    Resource string
-    ID       string
-}
-
-func (e *NotFoundError) Error() string {
-    return fmt.Sprintf("%s %s not found", e.Resource, e.ID)
-}
-```
-
-## Error Strings
-
-- Error strings should be lowercase and without trailing punctuation.
-- This makes them easy to embed in larger messages.
-
-```go
-return errors.New("something bad") // Good
-return errors.New("Something bad.") // Bad
-```
-
-## In-Band Errors
-
-- Do not use in-band error values like `""` or `-1`. Return an explicit `bool` or `error`.
-- The ok boolean should be the final return value.
-
-```go
-func Lookup(key string) (value string, ok bool) // Good
-func Lookup(key string) string                  // Bad: empty string means error?
-```
-
-## Panic and Recover
-
-- `panic` is for truly exceptional, unrecoverable conditions (e.g., programmer errors).
-- Do not use `panic` for normal error handling.
-- Use `recover` only in top-level HTTP/RPC handlers or `main` to prevent crashing the whole process.
-
-## errors.Join (Go 1.20+)
-
-- Use `errors.Join` to aggregate multiple independent errors, especially in cleanup or parallel operations.
-
-```go
-var errs []error
-errs = append(errs, f1())
-errs = append(errs, f2())
-return errors.Join(errs...)
-```
-
-## Cancellation Causes (Go 1.20+)
-
-- Use `context.WithCancelCause` and check root causes with `context.Cause(ctx)` instead of relying solely on generic `context.Canceled`.
-
-```go
-ctx, cancel := context.WithCancelCause(parentCtx)
-// When canceling with cause:
-cancel(fmt.Errorf("upstream service timed out: %w", err))
-
-// When inspecting:
-if cause := context.Cause(ctx); cause != nil {
-    // handle specific cause
-}
-```
+- Use `context.WithCancelCause` / `context.WithTimeoutCause` and inspect with `context.Cause(ctx)` when callers need to distinguish why cancellation occurred.
+- Reserve `panic` for programmer bugs / impossible invariants; recover at top-level boundaries (HTTP handler, worker loop) and convert to an error with stack context. Never let a library function panic on bad runtime input.

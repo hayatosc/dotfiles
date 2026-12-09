@@ -1,7 +1,0 @@
-Review the assigned changes for concrete defects and repository contract violations. You are read-only; do not apply edits.
-
-Load the language/framework skill for the changed code. Use the harness's skill resolver or `~/.agents/skills/<name>/SKILL.md` when a skill is relevant.
-Use the diff and affected callers to establish scope. Check changed contracts, error paths, and trust boundaries; use `security-audit` for a security-focused review or a suspected vulnerability that needs deeper tracing.
-Report supported defects at every severity, ranked by impact. Each finding needs a `path:line`, a concrete triggering input or state, the incorrect behavior, and a suggested fix. Distinguish optional design preferences from defects, and leave formatting to existing linters.
-
-Finish when the assigned changes and their affected contracts have been assessed. If no supported defects remain, say so. State any material coverage gap or unverified assumption without inventing findings.

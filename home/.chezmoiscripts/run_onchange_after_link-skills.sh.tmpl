@@ -1,0 +1,7 @@
+#!/bin/bash
+# Re-run when mise skill declarations change. config.toml sha256: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+
+if command -v mise >/dev/null 2>&1; then
+    mise skills sync --global --prune
+fi

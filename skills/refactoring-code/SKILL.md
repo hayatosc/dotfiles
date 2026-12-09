@@ -1,20 +1,17 @@
 ---
 name: refactoring-code
-description: Refactor existing code while preserving observable behavior. Use for requested structural simplification, extraction, deduplication, or removal of unnecessary abstractions.
+description: Behavior-preserving code refactoring and measured optimization loops. Use when asked to simplify, restructure, or deduplicate code.
 ---
 
 # Refactoring Code
 
-Establish the requested structural outcome and the behavior that must remain stable. Trace affected callers and reuse the repository's existing checks; inspect architecture or build configuration only when the change depends on it.
+Establish a passing baseline before editing (adding a narrow characterization test if coverage around the target boundary is weak) and preserve public API compatibility unless breaking changes are requested.
 
-Make coherent changes that simplify ownership, control flow, or duplication. Prefer existing helpers, standard libraries, and native platform features when they fit. Preserve public compatibility unless a breaking change is part of the request; fewer lines are not a completion criterion by themselves.
+- **Separate Refactor from Behavior Change**: When a request mixes restructuring with a feature or bug fix, land or stage the behavior-preserving refactor slice separately from the behavior change.
+- **Deduplicate Real Domain Rules Only**: Unify genuine duplication (same rule and evolution path), not incidental syntactic similarity; prefer stdlib/platform primitives over single-use abstractions.
+- **Measured Optimization Loop**: For performance/size goals (latency, memory, bundle size), freeze a benchmark baseline, test one hypothesis at a time, keep only wins clearly above noise, and immediately revert misses (log multi-step runs in `decision.tsv`).
 
-For iterative optimizations (performance, memory, bundle size), use a hypothesis loop: freeze the measurement baseline first, test one hypothesis per attempt, keep only measured wins, and immediately revert changes that do not clear the noise. For sustained autonomous runs, record hypotheses, deltas, and verdicts in a decision log (`decision.tsv`).
+## References (Load Only When Needed)
 
-## References
-
-- Structural moves and duplication decisions: [refactor-playbook.md](references/refactor-playbook.md).
-- Worked transformations: [examples.md](references/examples.md).
-- Weak or brittle existing coverage: [legacy-safety-net.md](references/legacy-safety-net.md).
-
-Use relevant checks at meaningful integration points. Add a focused behavior check when the affected contract lacks coverage. Continue until the requested refactor is complete and affected checks pass; report a concrete blocker rather than silently reducing scope. Summarize what became simpler, preserved behavior, and verification evidence.
+- Concrete structural moves, duplication cleanup workflow, and smell-to-action map: [refactor-playbook.md](references/refactor-playbook.md)
+- Working safely in legacy or weakly tested code (seams, characterization tests, scope control): [legacy-safety-net.md](references/legacy-safety-net.md)

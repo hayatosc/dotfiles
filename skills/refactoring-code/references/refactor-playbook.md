@@ -1,29 +1,26 @@
 # Refactor Playbook
 
-Follow the language and repository conventions for naming, comments, and expression.
+Follow the repository's existing naming, comment, and style conventions.
 
 ## Structural Moves
 
-- **Rename**: Align names with current role and language conventions (units, qualifiers, bounds). Do not bundle with structural edits.
-- **Extract**: Move sub-problems, pure utility logic, or multi-task phases into named helpers.
-- **Split**: Separate phases (parse, validate, execute, format) or uncouple file-history-only dependencies.
-- **Decompose Flow**: Remove boolean state/loop flags via early returns/breaks.
-- **Move**: Move logic toward data owner. Finish renames/extractions first.
-- **Isolate Side Effects**: Push I/O & state mutations to edges; keep decision logic pure.
-- **Remove Duplication**: Unify genuine duplication (same rule/evolution path). Do NOT unify accidental similarity.
-- **De-engineering**: Remove interfaces, factories, wrappers, and flags that serve no current contract. Replace custom code with standard library or native platform features when they fit. Judge simplification by behavior and clarity, not a negative line-count target.
+- **Rename**: Align names with current role and units/bounds. Do not bundle broad renames with structural edits.
+- **Extract**: Move sub-problems, pure utility logic, or distinct phases into named helpers.
+- **Split**: Separate phases (parse → validate → execute → format) or decouple unrelated responsibilities.
+- **Decompose Flow**: Replace boolean state/loop flags and deep nesting with early returns/breaks and explanatory variables.
+- **Move**: Move logic toward the module that owns the data. Complete renames and extractions first.
+- **Isolate Side Effects**: Push I/O and state mutations to the edges; keep decision logic pure.
+- **De-engineer**: Remove single-implementation interfaces, pass-through wrappers, and unused flags. Replace custom helpers with stdlib/native primitives when they fit. Judge simplification by clarity and behavior, not raw line count.
 
 ## Duplication Cleanup Workflow
 
-1. **Detect**: Search via `rg` (literals, regex) or structural search.
-2. **Classify**: Genuine (same rule) vs Accidental (different semantics).
-3. **Migrate**: Extract shared helper -> migrate call sites 1-by-1 -> test -> delete old code.
+1. **Detect**: Search via `rg` or `ast-grep`.
+2. **Classify**: Genuine duplication (same domain rule/change reason) vs. accidental similarity (different semantics—leave separate).
+3. **Migrate**: Extract shared helper → migrate call sites one by one → verify after each step → delete old code.
 
-## Code Smells & Actions
+## Smell → Action
 
-- Giant function / Multi-tasking -> Split by phase or extract sub-problems.
-- Complex conditionals / flags -> Use explanatory variables, De Morgan's, and early returns.
-- Entangled I/O -> Isolate side effects.
-- 1-impl interface -> Inline.
-- Delegating wrapper -> Delete & direct call.
-- Custom algorithm -> Replace with stdlib/native.
+- Giant / multi-task function → split by phase or extract pure helpers.
+- Tangled conditionals / boolean flags → explanatory variables, De Morgan's, early returns.
+- Entangled I/O + business logic → isolate side effects behind a narrow boundary.
+- Single-impl interface or pass-through wrapper → inline and call directly.

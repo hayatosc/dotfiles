@@ -1,3 +1,5 @@
+min_version = "2026.12.4"
+
 [tools]
 "aqua:eza-community/eza" = "0.23.5"
 "aqua:google-antigravity/antigravity-cli" = "1.5.25"
@@ -23,7 +25,6 @@ ghq = "1.12.0"
 "github:babarot/gomi" = "v1.14.0"
 "github:gfazioli/octoscope" = "v0.41.3"
 "github:hayatosc/git-cx" = "0.2.0"
-"github:microsoft/apm" = "v0.39.4"
 "github:mizchi/actrun" = "v0.32.1"
 "github:steipete/gogcli" = "v0.48.3"
 "github:zenbu-labs/terminal-browser" = "v0.16.7"
@@ -105,6 +106,163 @@ lockfile = true
 minimum_release_age = "3d"
 aqua.registry_cache_ttl = "1d"
 fetch_remote_versions_timeout = "30s"
+
+[settings.skills]
+dir = "~/.agents/skills"
+auto_sync = true
+prune = true
+
+# External agent skills pinned to full commit SHAs (locked in mise.lock).
+[skills.frontend-design]
+source = "github:anthropics/skills"
+path = "skills/frontend-design"
+ref = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+
+[skills.pptx]
+source = "github:anthropics/skills"
+path = "skills/pptx"
+ref = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+
+[skills.skill-creator]
+source = "github:anthropics/skills"
+path = "skills/skill-creator"
+ref = "c82f95bc9d46711013adb11f692bcd915f559ce0"
+
+[skills.security-audit]
+source = "github:cloudflare/security-audit-skill"
+path = "skills/security-audit"
+ref = "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
+
+[skills.architect]
+source = "github:cursor/plugins"
+path = "pstack/skills/architect"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.correct]
+source = "github:cursor/plugins"
+path = "pstack/skills/correct"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.create-formal-verification-skill]
+source = "github:cursor/plugins"
+path = "pstack/skills/create-formal-verification-skill"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.maintain-formal-verification-skill]
+source = "github:cursor/plugins"
+path = "pstack/skills/maintain-formal-verification-skill"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.reflect]
+source = "github:cursor/plugins"
+path = "pstack/skills/reflect"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.statechart]
+source = "github:cursor/plugins"
+path = "pstack/skills/statechart"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.tdd]
+source = "github:cursor/plugins"
+path = "pstack/skills/tdd"
+ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
+
+[skills.gh-stack]
+source = "github:github/gh-stack"
+path = "skills/gh-stack"
+ref = "80b6d6e910cc1b7eaa26b961d7721ade21084fed"
+
+[skills.modern-web-guidance]
+source = "github:GoogleChrome/modern-web-guidance"
+path = "skills/modern-web-guidance"
+ref = "583b65a74d801452949eee62242c1e432b804b1e"
+
+[skills.imozuru]
+source = "github:MaryCache/imozuru"
+path = "skills/imozuru"
+ref = "d33a9d8b261293b6051ec74f135f6b726d58b1be"
+
+[skills.yomiyasu]
+source = "github:nanaism/yomiyasu"
+path = "skills/yomiyasu"
+ref = "5477b4b9da5a08efce256abb1bb64174315fe78e"
+
+[skills.gh-address-comments]
+source = "github:openai/skills"
+path = "skills/.curated/gh-address-comments"
+ref = "49f948faa9258a0c61caceaf225e179651397431"
+
+[skills.gh-fix-ci]
+source = "github:openai/skills"
+path = "skills/.curated/gh-fix-ci"
+ref = "49f948faa9258a0c61caceaf225e179651397431"
+
+[skills.svelte-core-bestpractices]
+source = "github:sveltejs/ai-tools"
+path = "tools/skills/svelte-core-bestpractices"
+ref = "5c3ad9bac30f332e3e539d0a36a2c7822c44def2"
+
+[skills.agent-browser]
+source = "github:vercel-labs/agent-browser"
+path = "skills/agent-browser"
+ref = "5e837c34b155d745e8d21b3e16726b53feded2b9"
+
+[skills.web-design-guidelines]
+source = "github:vercel-labs/agent-skills"
+path = "skills/web-design-guidelines"
+ref = "5a37a6329fbad3666c3207392a6a7c0110e92efb"
+
+[skills.vue-best-practices]
+source = "github:vuejs-ai/skills"
+path = "skills/vue-best-practices"
+ref = "198f0cd8f7f9c0a3d9b566ccc16de6677519ee78"
+
+# Self-authored agent skills linked directly from the chezmoi source tree (not locked).
+[skills.anything-else]
+source = "path:~/.local/share/chezmoi/skills/anything-else"
+
+[skills.ast-grep]
+source = "path:~/.local/share/chezmoi/skills/ast-grep"
+
+[skills.blast-radius]
+source = "path:~/.local/share/chezmoi/skills/blast-radius"
+
+[skills.cognitive-rhythm-writing]
+source = "path:~/.local/share/chezmoi/skills/cognitive-rhythm-writing"
+
+[skills.golang-best-practices]
+source = "path:~/.local/share/chezmoi/skills/golang-best-practices"
+
+[skills.hono-best-practices]
+source = "path:~/.local/share/chezmoi/skills/hono-best-practices"
+
+[skills.how]
+source = "path:~/.local/share/chezmoi/skills/how"
+
+[skills.html-artifacts]
+source = "path:~/.local/share/chezmoi/skills/html-artifacts"
+
+[skills.japanese-tech-writing]
+source = "path:~/.local/share/chezmoi/skills/japanese-tech-writing"
+
+[skills.refactoring-code]
+source = "path:~/.local/share/chezmoi/skills/refactoring-code"
+
+[skills.rust-best-practices]
+source = "path:~/.local/share/chezmoi/skills/rust-best-practices"
+
+[skills.typescript-best-practices]
+source = "path:~/.local/share/chezmoi/skills/typescript-best-practices"
+
+[skills.verification]
+source = "path:~/.local/share/chezmoi/skills/verification"
+
+[skills.why]
+source = "path:~/.local/share/chezmoi/skills/why"
+
+[skills.workflow]
+source = "path:~/.local/share/chezmoi/skills/workflow"
 
 [env]
 AUBE_ALLOWED_UNPOPULAR_PACKAGES = "acpx,portless"

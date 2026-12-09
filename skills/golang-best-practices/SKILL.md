@@ -1,32 +1,21 @@
 ---
 name: golang-best-practices
-description: Implement or review Go code using shared API, error handling, concurrency, and testing conventions. Use the references for specialized design decisions.
+description: Go 1.24-1.27 idioms, error handling, concurrency, testing, and stdlib modernization. Use when implementing or reviewing Go packages.
 ---
 
 # Go Best Practices
 
-Respect the module's Go version (targeting Go 1.27 conventions) and established conventions. Prefer synchronous APIs with caller-owned concurrency, useful zero values, consumer-side interfaces, and explicit error handling. Use `crypto/rand` and `uuid` for security-sensitive randomness and identifiers.
+Respect the `go` version in `go.mod` (defaulting to Go 1.27 for new code).
 
-## Baseline for Implementation and Review
+- **API & Design**: Accept narrow interfaces at the consumer, return concrete types; keep APIs synchronous and let callers own concurrency.
+- **Error Handling**: Wrap with `%w` only when callers are expected to match via `errors.Is` / `errors.AsType[T]` (otherwise `%v` to avoid coupling to internal errors); never panic across package boundaries.
+- **Concurrency**: Every goroutine must have an explicit owner, cancellation path (`context.Context` as first arg, never in structs), and shutdown guarantee—no fire-and-forget goroutines.
+- **Modern Stdlib (1.24–1.27)**: Prefer `uuid` and `encoding/json/v2` (1.27+), `new(expr)` and `errors.AsType[T]` (1.26+), `testing/synctest` and `sync.WaitGroup.Go` (1.25+), `for b.Loop()`, `os.Root`, `crypto/rand.Text()`, and `go get -tool` (1.24+).
+- **Verification**: Run `go test ./...` on affected packages, adding `-race` whenever shared state or concurrency is touched.
 
-- Use `MixedCaps` names and document exported APIs with a sentence beginning with the name.
-- Pass `context.Context` first when an operation accepts context; propagate cancellation to work it starts.
-- Check returned errors. Explain intentional discards; return errors for normal failures rather than panicking.
-- Make goroutine ownership, shutdown, and error reporting explicit. Do not start background work with no owner.
-- Use `new(expr)` (Go 1.26+) for pointer literals and `b.Loop()` (Go 1.24+) for benchmarks.
-- Use `gofmt` and the project's import formatter on changed files. Run the affected package tests, plus race checks when the change concerns shared state and the environment supports them.
+## References (Load Only When Needed)
 
-## References
-
-Read only the reference relevant to the task:
-
-- New module or package boundaries: [project-layout.md](references/project-layout.md).
-- Naming, comments, or style decisions: [code-style.md](references/code-style.md).
-- Error propagation or custom errors: [error-handling.md](references/error-handling.md).
-- Goroutines, channels, cancellation, or synchronization: [concurrency.md](references/concurrency.md).
-- Test design: [testing.md](references/testing.md).
-- Slow code or allocations: [performance.md](references/performance.md).
-- User input, secrets, or cryptography: [security.md](references/security.md).
-- Version upgrades or modern standard library features: [modernize.md](references/modernize.md).
-
-Format changed Go files with the project's formatter and use relevant project checks. Rerun after changes or failures, not on every save. Finish when the requested behavior and affected contracts are established; document remaining limitations without broadening the task.
+- Go 1.24–1.27 API reference & migration patterns: [modernize.md](references/modernize.md)
+- Error wrapping, sentinels, `errors.AsType[T]`, `errors.Join`, cancel causes: [error-handling.md](references/error-handling.md)
+- Goroutine lifetimes, `errgroup`, channels/timers, `testing/synctest`: [concurrency.md](references/concurrency.md)
+- Table-driven tests, helpers, benchmarks, receiver style, `os.Root` security: [testing-and-style.md](references/testing-and-style.md)

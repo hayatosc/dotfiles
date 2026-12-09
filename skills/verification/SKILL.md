@@ -13,7 +13,7 @@ Verification proves behavior by driving the real system the way a user does. A p
 - A bug fix needs a reproduction that the current tests miss.
 - The repository has no scripted end-to-end check.
 
-Do not use this for type-only changes or edits already covered by a trustworthy end-to-end check.
+Do not use this for type-only changes or edits already covered by a trustworthy end-to-end check. For invariant-heavy concurrency, protocol, or state-machine logic, complement runtime verification with formal verification (`create-formal-verification-skill` / `maintain-formal-verification-skill` / `statechart`).
 
 ## Ownership and behavior changes
 
@@ -41,6 +41,8 @@ If an implementation changes existing behavior, including an unrequested refacto
 - Deterministic and fast; no network unless the feature needs it.
 - Print expected vs actual on failure and exit non-zero.
 - Write evidence under an ignored path such as `tmp/verify-<app>/`.
+- Never kill by process name; tear down only instances started by the run, and preserve evidence artifacts across cleanup.
+- For dry-run or test modes, observe actual side effects (files, network, git refs) rather than trusting the mode name.
 - Never print secrets or full environment dumps.
 - Prefer the project's own commands over reimplemented setup.
 
@@ -50,7 +52,7 @@ Evidence is a command, expected result, actual result, and artifact path. Do not
 
 ## Maintenance
 
-Update the skill when a feature or invariant changes. Stale verification is worse than none. Remove checks that no longer describe the product.
+Update the skill when a feature or invariant changes. Stale verification is worse than none. Remove checks that no longer describe the product. During a maintenance pass, edit only the verification skill and its helpers — never product code; classify failures as doc drift (fix the map), harness gap (fix the driver and re-run), or product gap (report it).
 
 ## Output contract
 

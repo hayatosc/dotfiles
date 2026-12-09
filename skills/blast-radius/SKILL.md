@@ -1,42 +1,28 @@
 ---
 name: blast-radius
-description: Find what a change could break beyond the immediate diff, and prove the one fact it's safe because of by running real code. Use for "blast radius of X", "what could this break", or evaluating risky diffs.
+description: Finds non-obvious downstream breakage of a diff and proves the core safety assumption by executing real code. Use for "blast radius of X" or evaluating risky diffs.
 ---
 
 # Blast Radius
 
-Identify what a change breaks outside its immediate diff before landing it. Use for "blast radius of X", "what could this break", or reviewing a change whose ripple effects are uncertain.
+Uncover breakage that direct grep/symbol search misses: wire/API/DB schemas, async/lifecycle ordering, feature-flag or config combinations, caching/invalidation, and indirect consumers.
 
-Grep or symbol search lists direct callers in seconds; the true job is uncovering the breakage that symbol search misses.
+## Confidence Ladder (Do Not Trust Plausible Prose)
 
-## Don't Trust a Plausible Writeup
+For each safety-critical fact, push to the highest feasible level:
 
-A blast-radius explanation that sounds convincing is dangerous if unverified. Identify the critical facts the change's safety depends on, and prove them by executing code rather than asserting safety in prose.
+1. **Asserted**: Stated without proof (unreliable).
+2. **Cited**: Pointed to exact code (`path:line`) or upstream definitions.
+3. **Reasoned**: Traced control/data flow step by step.
+4. **Executed**: Proven via a real test, CLI run, or temporary scratch script calling the actual code (fails loudly if wrong; delete scratch files after capturing output).
+5. **Observed**: Demonstrated in the live running app.
 
-### Confidence Ladder
+Any safety claim below Level 4 must be explicitly marked **unproven**.
 
-For each safety-critical fact, reach the highest feasible level:
+## Workflow
 
-1. **Asserted:** Stated without proof (unreliable).
-2. **Cited:** Pointed to exact code lines (`path:line`) or upstream definitions.
-3. **Reasoned:** Traced control/data flow step by step to demonstrate unreachable failure.
-4. **Executed:** Verified via an isolated script, test, or command that calls the real code and fails loudly if wrong.
-5. **Observed:** Demonstrated in the live running application.
+1. **Examine the Diff**: Identify behavioral shifts, contract changes, and implicit assumptions.
+2. **Isolate the Keystone Safety Fact**: Pinpoint the one central assumption safety depends on (e.g., "this helper only mutates expired entries") and prove it at Level 4+.
+3. **Probe Non-Obvious Surfaces**: Check serialization/wire formats, migrations, startup/shutdown ordering, error paths, and cross-module invariants.
 
-Any safety claim that cannot reach Level 4 or 5 must be explicitly reported as unproven.
-
-## Investigation Workflow
-
-1. **Examine the Change:** Inspect the diff, added/modified/removed symbols, contract shifts, and downstream behavioral changes.
-2. **Isolate the Keystone Fact:** Most safe changes rely on one central fact (e.g., "this helper only touches stale entries"). Pinpoint that fact; proving it eliminates broad speculation.
-3. **Probe Beyond Symbol Search:** Inspect serialization boundaries (JSON, DB schemas, network payloads), lifecycle timings (async microtasks, unmount hooks), feature flags, and multi-hop callers.
-4. **Assess Concrete Risks:** Distinguish confirmed hazards from checked-and-cleared edge cases. Assign concrete impact and likelihood to remaining risks.
-5. **Prove with Running Code:** Write a focused test or scratch script importing the real module to verify the keystone fact. Run it and report literal output.
-
-## Output Structure
-
-- **Summary of Change:** Observable behavioral shifts and non-obvious contract changes.
-- **Keystone Safety Fact:** The central premise making the change safe, its level on the confidence ladder, and execution evidence.
-- **Active Risks:** Real failure scenarios with `path:line` references, likelihood, impact, and reproduction steps.
-- **Cleared Scenarios:** Examined edge cases confirmed safe and the rationale.
-- **Verification Check:** The exact script or command used to prove safety.
+Report: **Behavioral Shift**, **Keystone Safety Fact** (with literal command/output evidence), **Active Risks** (`path:line`, trigger, impact), and **Cleared Cases**.

@@ -32,11 +32,19 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Read mise version
+        id: mise-version
+        run: |
+          version=$(awk -F'"' '/^min_version[[:space:]]*=/ { print $2; exit }' home/dot_config/mise/config.toml)
+          version=${version#v}
+          test -n "$version" || { echo 'missing min_version in home/dot_config/mise/config.toml' >&2; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           install: false
-          # lockfile を生成する mise-lock.yml と同じ版を使い、挙動を一致させる。
-          version: 2026.11.14
+          # Match mise-lock.yml and min_version in home/dot_config/mise/config.toml.
+          version: ${{ steps.mise-version.outputs.version }}
 
       - name: Copy dot_mise to .mise
         run: |

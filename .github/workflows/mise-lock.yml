@@ -45,15 +45,21 @@ jobs:
         with:
           token: ${{ steps.app-token.outputs.token }}
 
+      - name: Read mise version
+        id: mise-version
+        run: |
+          version=$(awk -F'"' '/^min_version[[:space:]]*=/ { print $2; exit }' home/dot_config/mise/config.toml)
+          version=${version#v}
+          test -n "$version" || { echo 'missing min_version in home/dot_config/mise/config.toml' >&2; exit 1; }
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
       - name: Setup mise
         uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
           install: false
           cache: true
-          # 新しめの mise は lock 解決時に platform entry を大量に skip する
-          # (2026.8.10 では 666 中 315 のみ書き込み)。lockfile 生成を決定論的に
-          # 保つため、完全解決を確認済みの版に固定する。
-          version: 2026.11.14
+          # Sync with min_version in home/dot_config/mise/config.toml; validate-mise-lock.ts guards completeness.
+          version: ${{ steps.mise-version.outputs.version }}
 
       - name: Regenerate and commit mise.lock via GraphQL
         env:

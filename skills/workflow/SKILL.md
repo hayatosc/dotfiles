@@ -10,7 +10,8 @@ Use this for work that needs more than a local edit. The loop is plan -> impleme
 ## 1. Plan
 
 - State the outcome, affected scope, constraints, and the evidence that will prove it.
-- For a bug, reproduce it first.
+- For non-trivial structural or boundary design, use `architect` before editing; for complex state lifecycles, model them with `statechart`.
+- For a bug, reproduce it first (use `tdd` when writing a failing regression test is cheap).
 - For a refactor, define the behavior that must not change.
 - Choose the smallest change that satisfies the outcome.
 
@@ -38,6 +39,7 @@ A "no refactors" rule does not override maintainer mode. Choose surgical for bug
 ## 4. Verify
 
 - Use the `verification` skill and drive the real app, not only tests.
+- For concurrency, protocol, or invariant-heavy logic, complement runtime checks with formal verification (`create-formal-verification-skill` / `maintain-formal-verification-skill`).
 - Record command, expected, actual, and artifact path.
 - If maintainer mode changed existing behavior, verify the previous behavior too or revert the extra change.
 - If verification fails, return to implementation; do not report success.
