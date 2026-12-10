@@ -10286,75 +10286,75 @@ url = "https://github.com/babarot/gomi/releases/download/v1.14.1/gomi_Windows_x8
 url_api = "https://api.github.com/repos/babarot/gomi/releases/assets/840220758"
 
 [[tools."github:gfazioli/octoscope"]]
-version = "0.41.3"
+version = "0.42.0"
 backend = "github:gfazioli/octoscope"
-specifiers = ["v0.41.3"]
+specifiers = ["v0.42.0"]
 
 [tools."github:gfazioli/octoscope"."platforms.linux-arm64"]
-checksum = "sha256:6e71dd1aaceb753bb011c61e0212a8965054422bd17f4c47acc7631889b8e257"
+checksum = "sha256:d6c823d985e38bb7a13b642885636ce0781ee307c92e4d364da7d490e63e9a91"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714079"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567250"
 
 [tools."github:gfazioli/octoscope"."platforms.linux-arm64-musl"]
-checksum = "sha256:6e71dd1aaceb753bb011c61e0212a8965054422bd17f4c47acc7631889b8e257"
+checksum = "sha256:d6c823d985e38bb7a13b642885636ce0781ee307c92e4d364da7d490e63e9a91"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_Linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714079"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_Linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567250"
 
 [tools."github:gfazioli/octoscope"."platforms.linux-x64"]
-checksum = "sha256:b6cbc64d0c9119628baa7f07c62b638c2afa6326a70a5ecf705279c900ce0703"
+checksum = "sha256:0a74abc7056d2c7d25bf21d440e4f03122075e6e21e1e9ed0528ecd5dc0e9fa0"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714203"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567430"
 
 [tools."github:gfazioli/octoscope"."platforms.linux-x64-baseline"]
-checksum = "sha256:b6cbc64d0c9119628baa7f07c62b638c2afa6326a70a5ecf705279c900ce0703"
+checksum = "sha256:0a74abc7056d2c7d25bf21d440e4f03122075e6e21e1e9ed0528ecd5dc0e9fa0"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714203"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567430"
 
 [tools."github:gfazioli/octoscope"."platforms.linux-x64-musl"]
-checksum = "sha256:b6cbc64d0c9119628baa7f07c62b638c2afa6326a70a5ecf705279c900ce0703"
+checksum = "sha256:0a74abc7056d2c7d25bf21d440e4f03122075e6e21e1e9ed0528ecd5dc0e9fa0"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714203"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567430"
 
 [tools."github:gfazioli/octoscope"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:b6cbc64d0c9119628baa7f07c62b638c2afa6326a70a5ecf705279c900ce0703"
+checksum = "sha256:0a74abc7056d2c7d25bf21d440e4f03122075e6e21e1e9ed0528ecd5dc0e9fa0"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_Linux_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714203"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_Linux_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567430"
 
 [tools."github:gfazioli/octoscope"."platforms.macos-arm64"]
-checksum = "sha256:aa5e5ddab5206dec1ea07c70abc1e486425bbcba33bb6cce1d459bfff8a59c11"
+checksum = "sha256:167a84712f3545d828ab042b9995b5e3830eeb6f169e919156e56a84666c92c6"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_macOS_arm64.tar.gz"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714074"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_macOS_arm64.tar.gz"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567258"
 
 [tools."github:gfazioli/octoscope"."platforms.macos-x64"]
-checksum = "sha256:99763f6a17dc8e55f6630faef7b99ee2755884f745266aa521a757eb7026c004"
+checksum = "sha256:dd22715bdbc58a70df00e6c9e72441799241ab769b7f793c00b4dccb3af0a258"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_macOS_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714156"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_macOS_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567420"
 
 [tools."github:gfazioli/octoscope"."platforms.macos-x64-baseline"]
-checksum = "sha256:99763f6a17dc8e55f6630faef7b99ee2755884f745266aa521a757eb7026c004"
+checksum = "sha256:dd22715bdbc58a70df00e6c9e72441799241ab769b7f793c00b4dccb3af0a258"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_macOS_x86_64.tar.gz"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714156"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_macOS_x86_64.tar.gz"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567420"
 
 [tools."github:gfazioli/octoscope"."platforms.windows-x64"]
-checksum = "sha256:abb616d04eb0cd58ba2582a0f6bef5df42b247ab7992df11ef17cd9653f44afc"
+checksum = "sha256:46495ce534dd1cb04d2c8e836c50bb09fc4f3571e5d7b896433df25d557916e5"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_Windows_x86_64.zip"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714205"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567447"
 
 [tools."github:gfazioli/octoscope"."platforms.windows-x64-baseline"]
-checksum = "sha256:abb616d04eb0cd58ba2582a0f6bef5df42b247ab7992df11ef17cd9653f44afc"
+checksum = "sha256:46495ce534dd1cb04d2c8e836c50bb09fc4f3571e5d7b896433df25d557916e5"
 checksum_source = "mise-versions"
-url = "https://github.com/gfazioli/octoscope/releases/download/v0.41.3/octoscope_0.41.3_Windows_x86_64.zip"
-url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/758714205"
+url = "https://github.com/gfazioli/octoscope/releases/download/v0.42.0/octoscope_0.42.0_Windows_x86_64.zip"
+url_api = "https://api.github.com/repos/gfazioli/octoscope/releases/assets/845567447"
 
 [[tools."github:hayatosc/git-cx"]]
 version = "0.2.0"
