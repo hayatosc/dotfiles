@@ -7668,75 +7668,75 @@ url = "https://github.com/eza-community/eza/releases/download/v0.23.5/eza.exe_x8
 url_api = "https://api.github.com/repos/eza-community/eza/releases/assets/471228877"
 
 [[tools."aqua:google-antigravity/antigravity-cli"]]
-version = "1.5.25"
+version = "1.5.26"
 backend = "aqua:google-antigravity/antigravity-cli"
-specifiers = ["1.5.25"]
+specifiers = ["1.5.26"]
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-arm64"]
-checksum = "sha256:b0b2245872d8d1663d62567ecb8c58138c92597aca8ebaabcdfa30b03bfb9115"
+checksum = "sha256:75ce6c8443e8041a165dd69df590178463ed04c459d435a03f8b638e1a8561e6"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521304"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622347"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-arm64-musl"]
-checksum = "sha256:b0b2245872d8d1663d62567ecb8c58138c92597aca8ebaabcdfa30b03bfb9115"
+checksum = "sha256:75ce6c8443e8041a165dd69df590178463ed04c459d435a03f8b638e1a8561e6"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_linux_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521304"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_linux_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622347"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64"]
-checksum = "sha256:1b46028b579c9e14ddff352caa5d921a4e9c6bd81cdfa936ab4c48ec5c217210"
+checksum = "sha256:d89c1b6bdb55695f108265deb7c524cf1a2d93a3d325d23376b0c53c385f90b0"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521324"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622336"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64-baseline"]
-checksum = "sha256:1b46028b579c9e14ddff352caa5d921a4e9c6bd81cdfa936ab4c48ec5c217210"
+checksum = "sha256:d89c1b6bdb55695f108265deb7c524cf1a2d93a3d325d23376b0c53c385f90b0"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521324"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622336"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64-musl"]
-checksum = "sha256:1b46028b579c9e14ddff352caa5d921a4e9c6bd81cdfa936ab4c48ec5c217210"
+checksum = "sha256:d89c1b6bdb55695f108265deb7c524cf1a2d93a3d325d23376b0c53c385f90b0"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521324"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622336"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:1b46028b579c9e14ddff352caa5d921a4e9c6bd81cdfa936ab4c48ec5c217210"
+checksum = "sha256:d89c1b6bdb55695f108265deb7c524cf1a2d93a3d325d23376b0c53c385f90b0"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_linux_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521324"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_linux_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622336"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.macos-arm64"]
-checksum = "sha256:e9ed99d5c5fda4dd3e426382e1b4d89965f52bfedea5883f9539225cb3f408c7"
+checksum = "sha256:20149228cba6b4a08fd78251c64ab60db17265495a2fb3d03d1596bc29ac5ab5"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_mac_arm64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521685"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_mac_arm64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622684"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.macos-x64"]
-checksum = "sha256:bd2b65c41a0d5790f162de3b47b5769612d2919a264ef0115aa7eada95fe4782"
+checksum = "sha256:c2477381a984705059c66f60e5b89699a2519633242053d4e8f7431add9280c2"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_mac_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521315"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_mac_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622334"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.macos-x64-baseline"]
-checksum = "sha256:bd2b65c41a0d5790f162de3b47b5769612d2919a264ef0115aa7eada95fe4782"
+checksum = "sha256:c2477381a984705059c66f60e5b89699a2519633242053d4e8f7431add9280c2"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_mac_x64.tar.gz"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521315"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_mac_x64.tar.gz"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622334"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.windows-x64"]
-checksum = "sha256:de7196fff446bd7cc853f14b31f7cb6976fd67efec94a8fc9ee16d92f7581093"
+checksum = "sha256:2459e2976aed4ff61de5289c00ee39f49fbc78c313c1e90a8d82a512dbf385e8"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_windows_x64.zip"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521709"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_windows_x64.zip"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622708"
 
 [tools."aqua:google-antigravity/antigravity-cli"."platforms.windows-x64-baseline"]
-checksum = "sha256:de7196fff446bd7cc853f14b31f7cb6976fd67efec94a8fc9ee16d92f7581093"
+checksum = "sha256:2459e2976aed4ff61de5289c00ee39f49fbc78c313c1e90a8d82a512dbf385e8"
 checksum_source = "mise-versions"
-url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.25/agy_cli_windows_x64.zip"
-url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/835521709"
+url = "https://github.com/google-antigravity/antigravity-cli/releases/download/1.5.26/agy_cli_windows_x64.zip"
+url_api = "https://api.github.com/repos/google-antigravity/antigravity-cli/releases/assets/848622708"
 
 [[tools."aqua:helix-editor/helix"]]
 version = "25.07.1"
@@ -12346,10 +12346,10 @@ checksum = "sha256:158f7685b44de51f6c0df1d153526cbcd3e1bc739a8dfc607721cef75de9e
 url = "https://nodejs.org/dist/v24.21.0/node-v24.21.0-win-x64.zip"
 
 [[tools."npm:@opencode/cli"]]
-version = "2.4.5"
-aube = { path = ".mise/locks/npm-opencode-cli/2.4.5", digest = "sha256:ebf070cab132c572aeaea99ce815a645ec42461180261abb9c258c98c137a936" }
+version = "2.4.6"
+aube = { path = ".mise/locks/npm-opencode-cli/2.4.6", digest = "sha256:74babfc7fc91d56cd70df49feb7860a3ca2e5e18d978ef8b28a3b8c78c35ca80" }
 backend = "npm:@opencode/cli"
-specifiers = ["2.4.5"]
+specifiers = ["2.4.6"]
 
 [[tools."npm:@xai-official/grok"]]
 version = "1.0.106"
