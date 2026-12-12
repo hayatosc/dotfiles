@@ -46,7 +46,7 @@ node = "24.21.0"
 "npm:@opencode/cli" = { version = "2.5.0", postinstall = "node $MISE_TOOL_INSTALL_PATH/node_modules/@opencode/cli/postinstall.mjs" }
 pnpm = "12.28.0"
 portless = "0.15.12"
-python = "3.15.2"
+python = "3.15.3"
 ripgrep = "15.2.0"
 rtk = "v0.52.0"
 rust = "1.100.1"
