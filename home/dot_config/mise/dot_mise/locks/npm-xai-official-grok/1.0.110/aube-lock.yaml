@@ -1,0 +1,88 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@xai-official/grok':
+        specifier: 1.0.110
+        version: 1.0.110
+
+packages:
+
+  '@iarna/toml@3.0.0':
+    resolution: {integrity: sha512-td6ZUkz2oS3VeleBcN+m//Q6HlCFCPrnI0FZhrt/h4XqLEdOyYp2u21nd8MdsR+WJy5r9PTDaHTDDfhf4H4l6Q==}
+
+  '@xai-official/grok-darwin-arm64@1.0.110':
+    resolution: {integrity: sha512-fmZAJ+0SbEXYqc4ph66CvksGYR5guoWVeQBuJ5XdX+35+IUyPNcRr6ho+H4Qd6ZR6Hha23h4O6Ys7Hr4/abpTQ==}
+    cpu: [arm64]
+    os: [darwin]
+
+  '@xai-official/grok-darwin-x64@1.0.110':
+    resolution: {integrity: sha512-60NO2ie9BxHk7URKIJxu2f8VgF7M0TEcIKiVgSrIgcNeumdBZg82/MJ2jzEZOXNDibt+KooGFbKvlSIX96SARQ==}
+    cpu: [x64]
+    os: [darwin]
+
+  '@xai-official/grok-linux-arm64@1.0.110':
+    resolution: {integrity: sha512-uNeJ3KkMdFFhf8uYUDK/oYVMEv4Xc/Zmz0mhM4H9EwH2zhQl4zwnGTbzQI6qzhljtCn1zX5Ohb+4M6QBVLb9Dg==}
+    cpu: [arm64]
+    os: [linux]
+
+  '@xai-official/grok-linux-x64@1.0.110':
+    resolution: {integrity: sha512-FIGNUrteAx697IaH22AWs+UD0N58yxdDdyS+aRW729XNoF4a0TvTGc45wsLt7rjcCWmdK7fEMsDRLwsdk3dAeg==}
+    cpu: [x64]
+    os: [linux]
+
+  '@xai-official/grok-win32-arm64@1.0.110':
+    resolution: {integrity: sha512-EQ0c2xvRPoict+rupE3PCQ2Nm5m0Da6g/ZKv0BKnfZ6Dm5hBEFKbEUdisQnXJYBde3yqm+JJNZEd+SoXV62CtQ==}
+    cpu: [arm64]
+    os: [win32]
+
+  '@xai-official/grok-win32-x64@1.0.110':
+    resolution: {integrity: sha512-Sy9CcfA4nBCbqGjIE2SZfsOGnBSvUKX+wI9IxTt9CR7cg3yEHCq4/0dUeHxuVslq5nNRAPx28E8jG8I88CXk4Q==}
+    cpu: [x64]
+    os: [win32]
+
+  '@xai-official/grok@1.0.110':
+    resolution: {integrity: sha512-tHpF0J862iKXd9MEm9OmI/xekcimVcmUUh6viA4Z0NJpSBTOulqY0uNH7i1la/xIgwy2qbeAU/MZh7iATP7Jyw==}
+    engines: {node: '>=20'}
+    cpu: [arm64, x64]
+    os: [darwin, linux, win32]
+    hasBin: true
+
+snapshots:
+
+  '@iarna/toml@3.0.0': {}
+
+  '@xai-official/grok-darwin-arm64@1.0.110':
+    optional: true
+
+  '@xai-official/grok-darwin-x64@1.0.110':
+    optional: true
+
+  '@xai-official/grok-linux-arm64@1.0.110':
+    optional: true
+
+  '@xai-official/grok-linux-x64@1.0.110':
+    optional: true
+
+  '@xai-official/grok-win32-arm64@1.0.110':
+    optional: true
+
+  '@xai-official/grok-win32-x64@1.0.110':
+    optional: true
+
+  '@xai-official/grok@1.0.110':
+    dependencies:
+      '@iarna/toml': 3.0.0
+    optionalDependencies:
+      '@xai-official/grok-darwin-arm64': 1.0.110
+      '@xai-official/grok-darwin-x64': 1.0.110
+      '@xai-official/grok-linux-arm64': 1.0.110
+      '@xai-official/grok-linux-x64': 1.0.110
+      '@xai-official/grok-win32-arm64': 1.0.110
+      '@xai-official/grok-win32-x64': 1.0.110
