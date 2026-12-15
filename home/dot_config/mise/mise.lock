@@ -8166,75 +8166,75 @@ checksum = "sha256:3c081c73865e7a3453a9d514cc2ba3d699880621bcf67bb17241ff5194cb1
 url = "https://github.com/oven-sh/bun/releases/download/bun-v1.4.5/bun-windows-x64-baseline.zip"
 
 [[tools.claude]]
-version = "2.1.345"
+version = "2.1.346"
 backend = "aqua:anthropics/claude-code"
-specifiers = ["2.1.345"]
+specifiers = ["2.1.346"]
 
 [tools.claude."platforms.linux-arm64"]
-checksum = "sha256:0ad3e0b08e0539795adeb86c83df89fc65efa291467ce3750b270e46b08202cd"
+checksum = "sha256:e586b14e6a44af84be0b100b4409324c37e8e4064c94e9c00757725e0c850373"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861754050"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866310705"
 
 [tools.claude."platforms.linux-arm64-musl"]
-checksum = "sha256:ee173b2c199b666e7c80d6d265ac03a7064cc03a570fb6c81eb3146c0d0aa6f1"
+checksum = "sha256:b5f179ff2dea51a3e61fc82be21b33ab059887d795ad14cde0bb08bde271256c"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-linux-arm64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861753617"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-linux-arm64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866310382"
 
 [tools.claude."platforms.linux-x64"]
-checksum = "sha256:51a298e7c13d1665b51c1515db0dcd66e78b7284bc044e277a3dac49bbf6cf91"
+checksum = "sha256:60f9a09285b5e4cc8dad9c9851a59ddd9d51012f6cb5b6fa0e2584fc29f1ad6e"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861754876"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866312469"
 
 [tools.claude."platforms.linux-x64-baseline"]
-checksum = "sha256:51a298e7c13d1665b51c1515db0dcd66e78b7284bc044e277a3dac49bbf6cf91"
+checksum = "sha256:60f9a09285b5e4cc8dad9c9851a59ddd9d51012f6cb5b6fa0e2584fc29f1ad6e"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861754876"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866312469"
 
 [tools.claude."platforms.linux-x64-musl"]
-checksum = "sha256:c97dcf740cbcf3050a5b7a8134954bebd5b62594e334fd31a5064f25ca9c73e9"
+checksum = "sha256:6cfb6813c3d9c6d5e2db6aefddb12e4d7513ab8be2c6c3e7ec84a5892b98b18e"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861754526"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866311121"
 
 [tools.claude."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:c97dcf740cbcf3050a5b7a8134954bebd5b62594e334fd31a5064f25ca9c73e9"
+checksum = "sha256:6cfb6813c3d9c6d5e2db6aefddb12e4d7513ab8be2c6c3e7ec84a5892b98b18e"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-linux-x64-musl.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861754526"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-linux-x64-musl.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866311121"
 
 [tools.claude."platforms.macos-arm64"]
-checksum = "sha256:f79e04f660ea956124bdbdafac5b0ac6cae0a3304b5cf59edfde029fe48a1926"
+checksum = "sha256:aade56f4eceeaa1c89e9c252389695d822300924fec57d026c6cc096cca78cea"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861752644"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866309543"
 
 [tools.claude."platforms.macos-x64"]
-checksum = "sha256:ebe5313a7677b009add9d3f35a621aae9eacbd476cd1929dbf38eefe07938964"
+checksum = "sha256:41cd557bfc46c12b66e1f2dd886604609d75fccbc0d6c55f74a658dda941a27b"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861753149"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866309999"
 
 [tools.claude."platforms.macos-x64-baseline"]
-checksum = "sha256:ebe5313a7677b009add9d3f35a621aae9eacbd476cd1929dbf38eefe07938964"
+checksum = "sha256:41cd557bfc46c12b66e1f2dd886604609d75fccbc0d6c55f74a658dda941a27b"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861753149"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866309999"
 
 [tools.claude."platforms.windows-x64"]
-checksum = "sha256:4588df2a5c0270d2f284f786024a1e79653db2cd42b2139d88f0ed9707c83a07"
+checksum = "sha256:a15d6d16d103327ce0d147c3fb8434b573e21963f2fb1684873e2135ab86046b"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861755758"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866313036"
 
 [tools.claude."platforms.windows-x64-baseline"]
-checksum = "sha256:4588df2a5c0270d2f284f786024a1e79653db2cd42b2139d88f0ed9707c83a07"
+checksum = "sha256:a15d6d16d103327ce0d147c3fb8434b573e21963f2fb1684873e2135ab86046b"
 checksum_source = "mise-versions"
-url = "https://github.com/anthropics/claude-code/releases/download/v2.1.345/claude-win32-x64.zip"
-url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/861755758"
+url = "https://github.com/anthropics/claude-code/releases/download/v2.1.346/claude-win32-x64.zip"
+url_api = "https://api.github.com/repos/anthropics/claude-code/releases/assets/866313036"
 
 [[tools.cloudflared]]
 version = "2026.12.0"
@@ -8308,75 +8308,75 @@ url = "https://github.com/cloudflare/cloudflared/releases/download/2026.12.0/clo
 url_api = "https://api.github.com/repos/cloudflare/cloudflared/releases/assets/827679612"
 
 [[tools.codex]]
-version = "0.177.1"
+version = "0.177.3"
 backend = "aqua:openai/codex"
-specifiers = ["0.177.1"]
+specifiers = ["0.177.3"]
 
 [tools.codex."platforms.linux-arm64"]
-checksum = "sha256:0524f51c4a8a70af7d34b233fe637fb766283b6aa9803f73d4d9bbf0d8cde305"
+checksum = "sha256:a2cc80cb84f729216d0c52304acb358cde6f0899b15306bbc81e995ecee55002"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863936796"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867711032"
 
 [tools.codex."platforms.linux-arm64-musl"]
-checksum = "sha256:0524f51c4a8a70af7d34b233fe637fb766283b6aa9803f73d4d9bbf0d8cde305"
+checksum = "sha256:a2cc80cb84f729216d0c52304acb358cde6f0899b15306bbc81e995ecee55002"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-aarch64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863936796"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-aarch64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867711032"
 
 [tools.codex."platforms.linux-x64"]
-checksum = "sha256:adddda54e486a41e38b700771d4bb0da1a1d51cc77a2b57dbd0ebfb08f06abf3"
+checksum = "sha256:385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863942944"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867717645"
 
 [tools.codex."platforms.linux-x64-baseline"]
-checksum = "sha256:adddda54e486a41e38b700771d4bb0da1a1d51cc77a2b57dbd0ebfb08f06abf3"
+checksum = "sha256:385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863942944"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867717645"
 
 [tools.codex."platforms.linux-x64-musl"]
-checksum = "sha256:adddda54e486a41e38b700771d4bb0da1a1d51cc77a2b57dbd0ebfb08f06abf3"
+checksum = "sha256:385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863942944"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867717645"
 
 [tools.codex."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:adddda54e486a41e38b700771d4bb0da1a1d51cc77a2b57dbd0ebfb08f06abf3"
+checksum = "sha256:385ad23ba6e5c83fecd3dba8e01f03b1aa3f86d183e0828a0e7af8699f0db850"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863942944"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867717645"
 
 [tools.codex."platforms.macos-arm64"]
-checksum = "sha256:1a293515c27c7208504829f27ccdbdff2d67061c4d9af88f848455e9d3648d02"
+checksum = "sha256:5cd7fc4752b7f9043fcbbf006ebe3bc733c7171ee5cdbf116fd43df1949b9736"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863933627"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867707702"
 
 [tools.codex."platforms.macos-x64"]
-checksum = "sha256:4a0fde4cb6eba874cf718fccb4900c7648001ad51a618ba9c5e9282ea349591e"
+checksum = "sha256:40db519595fe38ed193029cbb00d49234d612f4a661cb53e6678db6d4e93a389"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863939473"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867714356"
 
 [tools.codex."platforms.macos-x64-baseline"]
-checksum = "sha256:4a0fde4cb6eba874cf718fccb4900c7648001ad51a618ba9c5e9282ea349591e"
+checksum = "sha256:40db519595fe38ed193029cbb00d49234d612f4a661cb53e6678db6d4e93a389"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863939473"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867714356"
 
 [tools.codex."platforms.windows-x64"]
-checksum = "sha256:ac6037c1ffd4c3e9e6bd5681453db41816f94aabf59ebfe84c65ed1186530c90"
+checksum = "sha256:e3998128143b607e284d83064d700ed927c6993615d0124207054b93928a64db"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863941316"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867716329"
 
 [tools.codex."platforms.windows-x64-baseline"]
-checksum = "sha256:ac6037c1ffd4c3e9e6bd5681453db41816f94aabf59ebfe84c65ed1186530c90"
+checksum = "sha256:e3998128143b607e284d83064d700ed927c6993615d0124207054b93928a64db"
 checksum_source = "mise-versions"
-url = "https://github.com/openai/codex/releases/download/rust-v0.177.1/codex-package-x86_64-pc-windows-msvc.tar.gz"
-url_api = "https://api.github.com/repos/openai/codex/releases/assets/863941316"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-x86_64-pc-windows-msvc.tar.gz"
+url_api = "https://api.github.com/repos/openai/codex/releases/assets/867716329"
 
 [[tools."conda:ffmpeg"]]
 version = "8.1.1"
@@ -9699,75 +9699,75 @@ conda_deps = [
 ]
 
 [[tools.copilot]]
-version = "v1.0.124"
+version = "v1.0.125"
 backend = "aqua:github/copilot-cli"
-specifiers = ["v1.0.124"]
+specifiers = ["v1.0.125"]
 
 [tools.copilot."platforms.linux-arm64"]
-checksum = "sha256:907e281424fec5e6cf892a814aef4389a997cf329a36252aed2e7accc4ff0c4a"
+checksum = "sha256:8d5dd92fcebe4c68a49683710bd212fc156a791efdf2087cb07c901bc2385781"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960281"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476586"
 
 [tools.copilot."platforms.linux-arm64-musl"]
-checksum = "sha256:907e281424fec5e6cf892a814aef4389a997cf329a36252aed2e7accc4ff0c4a"
+checksum = "sha256:8d5dd92fcebe4c68a49683710bd212fc156a791efdf2087cb07c901bc2385781"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-linux-arm64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960281"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-arm64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476586"
 
 [tools.copilot."platforms.linux-x64"]
-checksum = "sha256:144d5c25764c14ee4b43ce821da5078952e126be15bcdc5ccb67d13f04a2e080"
+checksum = "sha256:46e3bfbc9d783da4c7013a49cd99528a3f02aa5496ba4e7bfce6397d3f2740e5"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960849"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476983"
 
 [tools.copilot."platforms.linux-x64-baseline"]
-checksum = "sha256:144d5c25764c14ee4b43ce821da5078952e126be15bcdc5ccb67d13f04a2e080"
+checksum = "sha256:46e3bfbc9d783da4c7013a49cd99528a3f02aa5496ba4e7bfce6397d3f2740e5"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960849"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476983"
 
 [tools.copilot."platforms.linux-x64-musl"]
-checksum = "sha256:144d5c25764c14ee4b43ce821da5078952e126be15bcdc5ccb67d13f04a2e080"
+checksum = "sha256:46e3bfbc9d783da4c7013a49cd99528a3f02aa5496ba4e7bfce6397d3f2740e5"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960849"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476983"
 
 [tools.copilot."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:144d5c25764c14ee4b43ce821da5078952e126be15bcdc5ccb67d13f04a2e080"
+checksum = "sha256:46e3bfbc9d783da4c7013a49cd99528a3f02aa5496ba4e7bfce6397d3f2740e5"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-linux-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960849"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-linux-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476983"
 
 [tools.copilot."platforms.macos-arm64"]
-checksum = "sha256:4c2c9310593fda360a13328899e93df4b275eae15149aefcd0a3dbf95ba6a949"
+checksum = "sha256:9a516ad3f782ee68bc9e18d6b85e87ac4253c53cbf2e87154a9da750563b3c1b"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-darwin-arm64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960285"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-darwin-arm64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476587"
 
 [tools.copilot."platforms.macos-x64"]
-checksum = "sha256:f580e0f9bfacb781ba358776d14e3c5846b75dd2bf74363d394a56e1096806bf"
+checksum = "sha256:6680db6edddf0af302ba8358ff0cd810db1fae9e07c301ca889ebb2c7733343a"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960276"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476583"
 
 [tools.copilot."platforms.macos-x64-baseline"]
-checksum = "sha256:f580e0f9bfacb781ba358776d14e3c5846b75dd2bf74363d394a56e1096806bf"
+checksum = "sha256:6680db6edddf0af302ba8358ff0cd810db1fae9e07c301ca889ebb2c7733343a"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-darwin-x64.tar.gz"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960276"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-darwin-x64.tar.gz"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476583"
 
 [tools.copilot."platforms.windows-x64"]
-checksum = "sha256:a37d5c64173a389b78320320ae9d4794aaea56a5d997c56eb7fdb9434f45955c"
+checksum = "sha256:9b1de9c353c084f037d2091d32dea5521f9e39330c3032b030fa373a81df6996"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-win32-x64.zip"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960282"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-win32-x64.zip"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476582"
 
 [tools.copilot."platforms.windows-x64-baseline"]
-checksum = "sha256:a37d5c64173a389b78320320ae9d4794aaea56a5d997c56eb7fdb9434f45955c"
+checksum = "sha256:9b1de9c353c084f037d2091d32dea5521f9e39330c3032b030fa373a81df6996"
 checksum_source = "mise-versions"
-url = "https://github.com/github/copilot-cli/releases/download/v1.0.124/copilot-win32-x64.zip"
-url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/855960282"
+url = "https://github.com/github/copilot-cli/releases/download/v1.0.125/copilot-win32-x64.zip"
+url_api = "https://api.github.com/repos/github/copilot-cli/releases/assets/866476582"
 
 [[tools.delta]]
 version = "0.23.0"
@@ -12352,10 +12352,10 @@ backend = "npm:@opencode/cli"
 specifiers = ["2.5.1"]
 
 [[tools."npm:@xai-official/grok"]]
-version = "1.0.111"
-aube = { path = ".mise/locks/npm-xai-official-grok/1.0.111", digest = "sha256:74dd81f63d6ed9623805ccb1e8abf51623ad0a31333892878457a86753d944d0" }
+version = "1.0.112"
+aube = { path = ".mise/locks/npm-xai-official-grok/1.0.112", digest = "sha256:cf06dad963367663570dcbeada575f299a5ffc5603043afd382aabc6defe8f89" }
 backend = "npm:@xai-official/grok"
-specifiers = ["1.0.111"]
+specifiers = ["1.0.112"]
 
 [[tools."npm:acpx"]]
 version = "0.24.0"
