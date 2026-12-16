@@ -151,6 +151,11 @@ source = "github:github/gh-stack"
 path = "skills/gh-stack"
 ref = "80b6d6e910cc1b7eaa26b961d7721ade21084fed"
 
+[skills.gh-pr-artifact]
+source = "github:github/gh-pr-artifact"
+path = "skills/gh-pr-artifact"
+ref = "4d2c0cffbbb75bebfdbffcadb982317dca84adf9"
+
 [skills.modern-web-guidance]
 source = "github:GoogleChrome/modern-web-guidance"
 path = "skills/modern-web-guidance"

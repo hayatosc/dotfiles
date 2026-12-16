@@ -51,6 +51,13 @@ ref = "49f948faa9258a0c61caceaf225e179651397431"
 commit = "49f948faa9258a0c61caceaf225e179651397431"
 checksum = "blake3:38e2e7913b59bc8d0cdcc3af96c110fa69c806cb9797907472ee532a14c85b70"
 
+[[skills.gh-pr-artifact]]
+source = "github:github/gh-pr-artifact"
+path = "skills/gh-pr-artifact"
+ref = "4d2c0cffbbb75bebfdbffcadb982317dca84adf9"
+commit = "4d2c0cffbbb75bebfdbffcadb982317dca84adf9"
+checksum = "blake3:5552ba8147152c913b17affe5c0a3d0ba0c665b89762875b326daca4da1a8c4d"
+
 [[skills.gh-stack]]
 source = "github:github/gh-stack"
 path = "skills/gh-stack"
