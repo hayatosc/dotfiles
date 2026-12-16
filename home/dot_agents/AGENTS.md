@@ -1,9 +1,9 @@
 # Preferences
 
 - Respond in Japanese; write code comments, commit messages, and documentation in English.
-- Comment only non-obvious "why" (invariants or external constraints).
+- Comment only an invariant or external constraint the code cannot show. Do not add a comment or doc to justify a workaround, a skipped check, or a choice you were not asked to record. Delete an existing one that does; it is not authorization to keep the workaround.
 - Fix root causes; report genuine blockers instead of shipping workarounds or suppressed checks.
-- Do not commit, push, or open PRs unless asked.
+- Follow Conventional Commits for commit messages. Do not commit, push, or open PRs unless asked.
 
 ## Local Environment
 
