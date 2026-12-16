@@ -1,0 +1,20 @@
+{{- /* Preserve a local expiry when the op:// reference already matches. Token refresh rewrites only expires; prompting on that drift blocks non-interactive chezmoi update. */ -}}
+{{- $dest := joinPath .chezmoi.homeDir ".pi" "agent" "auth.json" -}}
+{{- $managed := include (joinPath .chezmoi.sourceDir ".chezmoitemplates" "pi-auth.json") | fromJson -}}
+{{- $liveText := "" -}}
+{{- $live := dict -}}
+{{- if stat $dest -}}
+{{-   $liveText = include $dest -}}
+{{-   $live = $liveText | fromJson -}}
+{{- end -}}
+{{- range $id, $entry := $managed -}}
+{{-   $current := index $live $id -}}
+{{-   if and (kindIs "map" $current) (eq (index $current "type") (index $entry "type")) (eq (index $current "refresh" | default "") (index $entry "refresh" | default "")) (eq (index $current "key" | default "") (index $entry "key" | default "")) (eq (index $current "access" | default "") (index $entry "access" | default "")) (hasKey $current "expires") (hasKey $entry "expires") -}}
+{{-     $_ := set $entry "expires" (index $current "expires") -}}
+{{-   end -}}
+{{- end -}}
+{{- if and (ne $liveText "") (eq ($live | toJson) ($managed | toJson)) -}}
+{{ $liveText }}
+{{- else -}}
+{{ $managed | toPrettyJson }}
+{{- end -}}

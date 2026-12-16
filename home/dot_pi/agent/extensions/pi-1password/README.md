@@ -53,9 +53,12 @@ native auth method is rejected rather than silently reconfigured.
 - Local OAuth entries contain only `type: "oauth"`, an empty `access`, an
   `op://` value in `refresh`, and an expiry timestamp. Do not remove this extension
   while these entries are active: native Pi cannot resolve OAuth references.
-- The chezmoi auth source uses expiry `0`. On first use, an already valid vault
-  token is reused without rotation. Runtime expiry updates are safe to reset to
-  `0` on a later apply; do not copy real tokens back into the source.
+- The chezmoi auth source (`home/.chezmoitemplates/pi-auth.json`, deployed by
+  `home/dot_pi/agent/private_auth.json.tmpl`) uses expiry `0`. The template keeps
+  a local expiry when the provider type and `op://` reference already match, so a
+  token refresh does not make `chezmoi apply` rewrite the file. On first use, an
+  already valid vault token is reused without rotation. Do not copy real tokens
+  back into the source.
 - Migration uses Pi's auth-file directory lock, preserves unrelated providers,
   and atomically replaces the local file with mode `0600` only after vault
   verification succeeds. Unrecognized API key values are not migrated.
