@@ -33,7 +33,6 @@ fi
 (( $+commands[fd] )) && alias find="fd"
 (( $+commands[zoxide] )) && alias cd="z"
 (( $+commands[gomi] )) && alias rm="gomi"
-(( $+commands[sd] )) && alias sd="sed"
 
 for zshrc_file in ~/.config/zsh/rc.d/*.zsh(.N); do
   source "$zshrc_file"
@@ -41,7 +40,6 @@ done
 
 (( $+commands[starship] )) && eval "$(starship init zsh)"
 (( $+commands[zoxide] )) && eval "$(zoxide init zsh)"
-(( $+commands[git-wt] )) && eval "$(git wt --init zsh)"
 
 if (( $+commands[op] )); then
   zsh-defer -c 'eval "$(op completion zsh)"; compdef _op op'

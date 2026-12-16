@@ -4,7 +4,6 @@ min_version = "2026.12.4"
 "aqua:eza-community/eza" = "0.23.5"
 "aqua:google-antigravity/antigravity-cli" = "1.5.30"
 "aqua:helix-editor/helix" = "25.07.1"
-"aqua:k1LoW/git-wt" = "0.30.0"
 "aqua:rossmacarthur/sheldon" = "0.8.6"
 ast-grep = "0.51.3"
 aube = "v2.11.3"
@@ -15,7 +14,6 @@ cloudflared = "2026.12.0"
 codex = "0.177.3"
 "conda:ffmpeg" = "8.1.1"
 copilot = "v1.0.125"
-delta = "0.23.0"
 deno = "2.9.9"
 fd = "10.5.2"
 fzf = "0.75.0"
@@ -23,11 +21,7 @@ gcloud = "570.0.0"
 gh = "2.106.1"
 ghq = "1.12.0"
 "github:babarot/gomi" = "v1.14.1"
-"github:gfazioli/octoscope" = "v0.42.0"
-"github:hayatosc/git-cx" = "0.2.0"
 "github:mizchi/actrun" = "v0.32.1"
-"github:steipete/gogcli" = "v0.48.3"
-"github:zenbu-labs/terminal-browser" = "v0.19.0"
 go = "1.27.5"
 "go:golang.org/x/tools/gopls" = "v0.25.0"
 imagemagick = "7.1.2_25"
@@ -54,31 +48,15 @@ rust-analyzer = "2026-05-25"
 starship = "1.28.0"
 taplo = "0.10.0"
 tmux = "3.8"
-ttyd = "1.7.7"
 ty = "0.0.115"
 uv = "0.13.14"
 yarn = "4.19.0"
 yazi = { version = "26.9.1", postinstall = "ya pkg install" }
 zig = "0.16.0"
 zoxide = "0.11.0"
-"github:herdrdev/herdr" = "v0.9.5"
-sd = "1.1.0"
 shellcheck = "0.12.0"
 1password = "2.41.0"
-pi = "latest"
-
-[tools."http:moshi"]
-version = "0.4.56"
-postinstall = "ln -sfn $MISE_TOOL_INSTALL_PATH/moshi-hook $MISE_TOOL_INSTALL_PATH/moshi && ln -sfn $MISE_TOOL_INSTALL_PATH $(dirname $MISE_TOOL_INSTALL_PATH)/latest"
-version_list_url = "https://cdn.getmoshi.app/hook/latest/version.txt"
-version_regex = 'v?(\d+\.\d+\.\d+)'
-checksum_url = "https://cdn.getmoshi.app/hook/v{{ version }}/checksums.txt"
-
-[tools."http:moshi".platforms]
-linux-x64 = { url = "https://cdn.getmoshi.app/hook/v{{ version }}/moshi-hook_Linux_x86_64.tar.gz" }
-linux-arm64 = { url = "https://cdn.getmoshi.app/hook/v{{ version }}/moshi-hook_Linux_arm64.tar.gz" }
-macos-x64 = { url = "https://cdn.getmoshi.app/hook/v{{ version }}/moshi-hook_Darwin_x86_64.tar.gz" }
-macos-arm64 = { url = "https://cdn.getmoshi.app/hook/v{{ version }}/moshi-hook_Darwin_arm64.tar.gz" }
+pi = "1.5.2"
 
 [tools."http:moonbit"]
 version = "0.10.20+65efd5b93"
