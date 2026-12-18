@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       acpx:
-        specifier: 0.25.0
-        version: 0.25.0(bare-buffer@3.7.4)
+        specifier: 0.26.0
+        version: 0.26.0(bare-buffer@3.7.4)
 
 packages:
 
@@ -257,8 +257,8 @@ packages:
     resolution: {integrity: sha512-l6kJlgQMUTfXUg99330CO6oJhtYsUE7UDmM0DdP4VsCwl8zD0yiChx26hrrp1eXsyw8Sht0/zO1dl3X7M1WBsQ==}
     engines: {node: '>=22'}
 
-  acpx@0.25.0:
-    resolution: {integrity: sha512-MyvAIPgs3N+ByPuFqjdi2BRFI1v3Wsfy2JeSxjwDizyTkn7Te640xhBRIHesSRjouIavYBgvF3ew1jz0I8PUfQ==}
+  acpx@0.26.0:
+    resolution: {integrity: sha512-fLZBX0OFlHiDYPrzLV41OMyr266hFyTNWzdfp2iBd+QqLSgsBLhI68KKR3fRDZQXGgGVIDipRINa4EQ4M2yJgA==}
     engines: {node: '>=22.13.0'}
     hasBin: true
 
@@ -397,8 +397,8 @@ packages:
   text-decoder@1.2.7:
     resolution: {integrity: sha512-vlLytXkeP4xvEq2otHeJfSQIRyWxo/oZGEbXrtEEF9Hnmrdly59sUbzZ/QgyWuLYHctCHxFF4tRQZNQ9k60ExQ==}
 
-  tsx@4.23.15:
-    resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
+  tsx@4.23.16:
+    resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -553,13 +553,13 @@ snapshots:
       '@openclaw/fs-safe-win32-x64-msvc': 0.29.0
       jszip: 3.10.2
 
-  acpx@0.25.0(bare-buffer@3.7.4):
+  acpx@0.26.0(bare-buffer@3.7.4):
     dependencies:
       '@agentclientprotocol/sdk': 1.9.0(zod@4.6.7)
       '@openclaw/fs-safe': 0.29.0
       commander: 15.1.0
       skillflag: 0.2.1(bare-buffer@3.7.4)
-      tsx: 4.23.15
+      tsx: 4.23.16
       zod: 4.6.7
     transitivePeerDependencies:
       - bare-abort-controller
@@ -751,7 +751,7 @@ snapshots:
     transitivePeerDependencies:
       - react-native-b4a
 
-  tsx@4.23.15:
+  tsx@4.23.16:
     dependencies:
       esbuild: 0.28.2
     optionalDependencies:
