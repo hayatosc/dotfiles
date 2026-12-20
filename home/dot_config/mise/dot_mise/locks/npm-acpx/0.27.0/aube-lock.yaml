@@ -9,15 +9,19 @@ importers:
   .:
     dependencies:
       acpx:
-        specifier: 0.26.0
-        version: 0.26.0(bare-buffer@3.7.4)
+        specifier: 0.27.0
+        version: 0.27.0(bare-buffer@3.7.4)
 
 packages:
 
-  '@agentclientprotocol/sdk@1.9.0':
-    resolution: {integrity: sha512-saCOTPYBK1iqWqJFAYHXbg3+zCoFXyZZFoqQAwdTWkbrZZPpAETr80QOnYr2l+dzPwL0jpNhn3eDY8MoEIDbUA==}
+  '@agentclientprotocol/sdk@2.15.0':
+    resolution: {integrity: sha512-mB6TH8bRutv8sIO6/nfUzPbTGU+8wYgrK/YCl77CZppBw+LJngYIWVqho5W5ZdkUc7gApjw973HrRIAwfu6Cbg==}
     peerDependencies:
-      zod: ^3.25.0 || ^4.0.0
+      '@modelcontextprotocol/server': ^2.4.0
+      zod: ^3.25.76 || ^4.0.0
+    peerDependenciesMeta:
+      '@modelcontextprotocol/server':
+        optional: true
 
   '@clack/core@1.6.0':
     resolution: {integrity: sha512-4GZynIB2IIe431odxesswvWTCP6orvqd6e2b07b3VFWBQRqUqIHc/EPIZwFoKS692QBp+ooPuXKaJV8g4kXuYA==}
@@ -257,8 +261,8 @@ packages:
     resolution: {integrity: sha512-l6kJlgQMUTfXUg99330CO6oJhtYsUE7UDmM0DdP4VsCwl8zD0yiChx26hrrp1eXsyw8Sht0/zO1dl3X7M1WBsQ==}
     engines: {node: '>=22'}
 
-  acpx@0.26.0:
-    resolution: {integrity: sha512-fLZBX0OFlHiDYPrzLV41OMyr266hFyTNWzdfp2iBd+QqLSgsBLhI68KKR3fRDZQXGgGVIDipRINa4EQ4M2yJgA==}
+  acpx@0.27.0:
+    resolution: {integrity: sha512-CSvn4bXyBrG5YF5ktX5e0uH+eV4n/qZYXv3v67xVkn9EEFkzPFUQcsYkGy5T4BKQxP8jC24J3+VQG75cNW1Yfw==}
     engines: {node: '>=22.13.0'}
     hasBin: true
 
@@ -410,7 +414,7 @@ packages:
 
 snapshots:
 
-  '@agentclientprotocol/sdk@1.9.0(zod@4.6.7)':
+  '@agentclientprotocol/sdk@2.15.0(zod@4.6.7)':
     dependencies:
       zod: 4.6.7
 
@@ -553,15 +557,16 @@ snapshots:
       '@openclaw/fs-safe-win32-x64-msvc': 0.29.0
       jszip: 3.10.2
 
-  acpx@0.26.0(bare-buffer@3.7.4):
+  acpx@0.27.0(bare-buffer@3.7.4):
     dependencies:
-      '@agentclientprotocol/sdk': 1.9.0(zod@4.6.7)
+      '@agentclientprotocol/sdk': 2.15.0(zod@4.6.7)
       '@openclaw/fs-safe': 0.29.0
       commander: 15.1.0
       skillflag: 0.2.1(bare-buffer@3.7.4)
       tsx: 4.23.16
       zod: 4.6.7
     transitivePeerDependencies:
+      - '@modelcontextprotocol/server'
       - bare-abort-controller
       - bare-buffer
       - react-native-b4a
