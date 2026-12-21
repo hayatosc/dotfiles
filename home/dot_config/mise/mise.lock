@@ -11864,10 +11864,10 @@ backend = "npm:@xai-official/grok"
 specifiers = ["1.0.116"]
 
 [[tools."npm:acpx"]]
-version = "0.27.0"
-aube = { path = ".mise/locks/npm-acpx/0.27.0", digest = "sha256:fe3a637f131646d3d86f638d398dec71cea6af56a1a511dcce19c56a2109f1a9" }
+version = "0.27.1"
+aube = { path = ".mise/locks/npm-acpx/0.27.1", digest = "sha256:ae64f8fb65742730c52092b3c04e89f4df8419238b389c9687537327bc85f67e" }
 backend = "npm:acpx"
-specifiers = ["0.27.0"]
+specifiers = ["0.27.1"]
 
 [tools."npm:acpx".provenance]
 repository = "github.com/openclaw/acpx"
