@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       acpx:
-        specifier: 0.27.0
-        version: 0.27.0(bare-buffer@3.7.4)
+        specifier: 0.27.1
+        version: 0.27.1(bare-buffer@3.7.4)
 
 packages:
 
@@ -261,8 +261,8 @@ packages:
     resolution: {integrity: sha512-l6kJlgQMUTfXUg99330CO6oJhtYsUE7UDmM0DdP4VsCwl8zD0yiChx26hrrp1eXsyw8Sht0/zO1dl3X7M1WBsQ==}
     engines: {node: '>=22'}
 
-  acpx@0.27.0:
-    resolution: {integrity: sha512-CSvn4bXyBrG5YF5ktX5e0uH+eV4n/qZYXv3v67xVkn9EEFkzPFUQcsYkGy5T4BKQxP8jC24J3+VQG75cNW1Yfw==}
+  acpx@0.27.1:
+    resolution: {integrity: sha512-QPXGiNrCkL2TAfHHHvUUxejYRUWS5/R0YGEsaLjOrvhrR+tdtoT55zKsWqHUaGczVrKdrQ8w7jbI5ky7wbIiyg==}
     engines: {node: '>=22.13.0'}
     hasBin: true
 
@@ -557,7 +557,7 @@ snapshots:
       '@openclaw/fs-safe-win32-x64-msvc': 0.29.0
       jszip: 3.10.2
 
-  acpx@0.27.0(bare-buffer@3.7.4):
+  acpx@0.27.1(bare-buffer@3.7.4):
     dependencies:
       '@agentclientprotocol/sdk': 2.15.0(zod@4.6.7)
       '@openclaw/fs-safe': 0.29.0
