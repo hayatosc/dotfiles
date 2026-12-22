@@ -367,8 +367,8 @@ img, svg { max-width: 100%; height: auto; vertical-align: middle; }
 
 /* Medium official button size and states, with the adapter's modifier API. */
 .dads-button { display: inline-flex; align-items: center; justify-content: center; gap: 0.25rem; max-width: 100%; min-width: 6rem; min-height: 3rem; padding: var(--space-1) var(--space-2); font: 700 1rem/1 var(--font-sans); letter-spacing: 0.02em; border-radius: var(--border-radius-8); text-decoration: none; cursor: pointer; }
-.dads-button--solid { border: 4px double transparent; background: var(--color-key-900); color: var(--color-neutral-white); }
-.dads-button--outline { border: 1px solid currentColor; background: var(--surface); color: var(--color-key-900); }
+.dads-button--solid { border: 4px double transparent; padding-inline: calc(var(--space-2) - 4px); background: var(--color-key-900); color: var(--color-neutral-white); }
+.dads-button--outline { border: 1px solid currentColor; padding-inline: calc(var(--space-2) - 1px); background: var(--surface); color: var(--color-key-900); }
 @media (hover: hover) {
   .dads-button--solid:hover { background: var(--color-key-1000); color: var(--color-neutral-white); text-decoration: underline; }
   .dads-button--outline:hover { background: var(--color-key-200); color: var(--color-key-1000); text-decoration: underline; }

@@ -23,7 +23,7 @@ Read [build.md](references/build.md). Resolve the skill directory from this file
 python /absolute/path/to/html-artifacts/scripts/build.py /absolute/path/to/output.html --title "Subject"
 ```
 
-The builder reads `assets/template.html`, embeds **all** of `assets/dads.css` and `assets/print.js`, and inserts an offline Content Security Policy (CSP). It refuses to overwrite an existing file. No downloads, package install, server, bundler, or adjacent asset folder is needed. In this repository, use its Python runner (`uv run python` also works).
+The builder reads `assets/template.html`, embeds **all** of `assets/dads.css` and `assets/print.js`, and inserts an offline Content Security Policy (CSP). It refuses to overwrite an existing file. No downloads, package install, server, bundler, or adjacent asset folder is needed.
 
 ### 3. Edit the content, not the foundation
 

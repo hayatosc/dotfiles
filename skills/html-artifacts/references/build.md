@@ -8,7 +8,7 @@ Paths in this reference are relative to the installed skill directory. Do not as
 python /absolute/path/to/html-artifacts/scripts/build.py /path/to/output.html --title "Document title"
 ```
 
-The output must not already exist. The builder escapes the title, fills the date, inserts the **exact** CSS/print script, derives the print script's CSP hash, and validates the result before writing. The bundled template is source with markers, not a directly deliverable HTML file. Never manually copy/retype the CSS, insert an external `<link>`, or use the old `awk` substitution recipe (it does not insert the print script/CSP).
+The output must not already exist. The builder escapes the title, fills the date, inserts the **exact** CSS/print script, derives the print script's CSP hash, and validates the result before writing. The bundled template is source with markers, not a directly deliverable HTML file. Never manually copy/retype the CSS or insert an external `<link>`.
 
 Edit the output's body, title, language, metadata, and provenance for the requested subject. Keep `style#dads-css` and `script#dads-print` unchanged and leave the offline CSP early in `head`. The builder creates a working starter, not finished content: the checker intentionally cannot decide whether the prose satisfies the user's request.
 
@@ -42,7 +42,7 @@ Do not rewrite the core stylesheet or create new tokens. Prefer existing layout 
 </style>
 ```
 
-This is an explicit, browser-verified exception, not an invitation to redesign every document. Literal geometry such as `4px` borders, SVG coordinates, and media-query thresholds is legitimate; the former instruction that *every raw px value is a bug* was incorrect. Use tokens for palette, typography, spacing, shape, and elevation wherever applicable. CSS escapes, imports, `@font-face`, external `url()`, and custom token definitions are intentionally unsupported.
+This is an explicit, browser-verified exception, not an invitation to redesign every document. Literal geometry such as `4px` borders, SVG coordinates, and media-query thresholds is legitimate. Use tokens for palette, typography, spacing, shape, and elevation wherever applicable. CSS escapes, imports, `@font-face`, external `url()`, and custom token definitions are intentionally unsupported.
 
 ## Final validation
 

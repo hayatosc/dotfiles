@@ -4,7 +4,7 @@ This is an **unofficial document adapter**, not a full DADS implementation or a 
 
 ## Official sources and snapshot
 
-Reviewed 2026-10-22. Website guidance evolves independently of repository revisions; the bundle is pinned to the following source commits, **not** to a purported site-wide `v2.18.0` release. Research links below are ordinary navigation links, never runtime dependencies.
+Repository snapshots checked 2026-12-22, when the website was at v2.18.4; website guidance last reviewed 2026-10-22. Website guidance evolves independently of repository revisions; the bundle is pinned to the following source commits, **not** to a site-wide release. Research links below are ordinary navigation links, never runtime dependencies.
 
 | Source | What this adapter takes from it |
 |---|---|
@@ -15,13 +15,13 @@ Reviewed 2026-10-22. Website guidance evolves independently of repository revisi
 | [Corner shapes](https://design.digital.go.jp/dads/foundations/corner-shapes/) and [elevation](https://design.digital.go.jp/dads/foundations/elevation/) | Radius/elevation scales, not decorative shadows everywhere. |
 | [Link text](https://design.digital.go.jp/dads/foundations/link-text/) | Descriptive destinations, underline and accessible link presentation. |
 | [design-tokens, commit a96c66793fef07af96b16f5e87f688a263b66df0](https://github.com/digital-go-jp/design-tokens/tree/a96c66793fef07af96b16f5e87f688a263b66df0) · [examples/tokens.css](https://github.com/digital-go-jp/design-tokens/blob/a96c66793fef07af96b16f5e87f688a263b66df0/examples/tokens.css) | Complete generated CSS token block, copied verbatim into `assets/dads.css`: palettes, font sizes, line heights, radii, elevations, semantic/key aliases. |
-| [HTML examples, commit caa50d731cf515cfa5eae0093121f11ac5299235](https://github.com/digital-go-jp/design-system-example-components-html/tree/caa50d731cf515cfa5eae0093121f11ac5299235) | Reference implementations, not dependencies. See the exact component files below. |
-| [button.css](https://github.com/digital-go-jp/design-system-example-components-html/blob/caa50d731cf515cfa5eae0093121f11ac5299235/src/components/button/button.css) | Key 900/1000/1200 states, medium 96×48px minimum, 8px radius, 4px transparent double solid-button border, distinct disabled outline treatment. |
-| [link.css](https://github.com/digital-go-jp/design-system-example-components-html/blob/caa50d731cf515cfa5eae0093121f11ac5299235/src/components/link/link.css) | Blue-1000 default, magenta-900 visited, blue-900 hover, orange-800 active; 1px underline/3px offset, 3px hover underline, yellow/black focus. |
-| [table.css](https://github.com/digital-go-jp/design-system-example-components-html/blob/caa50d731cf515cfa5eae0093121f11ac5299235/src/components/table/table.css) | Gray-420 borders, gray-500 header borders, gray-100 header fill; 20px/16px cells and 12px/16px dense cells. |
-| [disclosure.css](https://github.com/digital-go-jp/design-system-example-components-html/blob/caa50d731cf515cfa5eae0093121f11ac5299235/src/components/disclosure/disclosure.css) and [heading.css](https://github.com/digital-go-jp/design-system-example-components-html/blob/caa50d731cf515cfa5eae0093121f11ac5299235/src/components/heading/heading.css) | Native disclosure semantics, focus styling, Standard heading scale; adapter keeps native disclosure markers rather than copying its icon API. |
+| [HTML examples, commit 65cf9bb6dfd1e0df0a974f7b32e7f89b87bc0645](https://github.com/digital-go-jp/design-system-example-components-html/tree/65cf9bb6dfd1e0df0a974f7b32e7f89b87bc0645) | Reference implementations, not dependencies. See the exact component files below. |
+| [button.css](https://github.com/digital-go-jp/design-system-example-components-html/blob/65cf9bb6dfd1e0df0a974f7b32e7f89b87bc0645/src/components/button/button.css) | Key 900/1000/1200 states, medium 96×48px minimum, 16px inline padding including the border, 8px radius, 4px transparent double solid-button border, distinct disabled outline treatment. |
+| [link.css](https://github.com/digital-go-jp/design-system-example-components-html/blob/65cf9bb6dfd1e0df0a974f7b32e7f89b87bc0645/src/components/link/link.css) | Blue-1000 default, magenta-900 visited, blue-900 hover, orange-800 active; 1px underline/3px offset, 3px hover underline, yellow/black focus. |
+| [table.css](https://github.com/digital-go-jp/design-system-example-components-html/blob/65cf9bb6dfd1e0df0a974f7b32e7f89b87bc0645/src/components/table/table.css) | Gray-420 borders, gray-500 header borders, gray-100 header fill; 20px/16px cells and 12px/16px dense cells. |
+| [disclosure.css](https://github.com/digital-go-jp/design-system-example-components-html/blob/65cf9bb6dfd1e0df0a974f7b32e7f89b87bc0645/src/components/disclosure/disclosure.css) and [heading.css](https://github.com/digital-go-jp/design-system-example-components-html/blob/65cf9bb6dfd1e0df0a974f7b32e7f89b87bc0645/src/components/heading/heading.css) | Native disclosure semantics, focus styling, Standard heading scale; adapter keeps native disclosure markers rather than copying its icon API. |
 
-The upstream repositories are MIT licensed ([tokens license](https://github.com/digital-go-jp/design-tokens/blob/a96c66793fef07af96b16f5e87f688a263b66df0/LICENSE), [examples license](https://github.com/digital-go-jp/design-system-example-components-html/blob/caa50d731cf515cfa5eae0093121f11ac5299235/LICENSE)). The copyright/permission notice is inside `assets/dads.css`, so generated files retain it. Keep it when updating the snapshot.
+The upstream repositories are MIT licensed ([tokens license](https://github.com/digital-go-jp/design-tokens/blob/a96c66793fef07af96b16f5e87f688a263b66df0/LICENSE), [examples license](https://github.com/digital-go-jp/design-system-example-components-html/blob/65cf9bb6dfd1e0df0a974f7b32e7f89b87bc0645/LICENSE)). The copyright/permission notice is inside `assets/dads.css`, so generated files retain it. Keep it when updating the snapshot.
 
 ## Token contract
 
@@ -85,16 +85,6 @@ Modifiers are additive: write `class="dads-badge dads-badge--success"`, not the 
 3. **Light-only:** metadata and root CSS declare `only light`. DADS token snapshots here do not supply a verified dark semantic mapping; partial background inversion would break contrast. A dark OS preference must still show the light document. This does not disable user forced colors.
 4. **Responsive:** minmax/min-width-zero layout, long-word wrapping, local labeled scroll regions. No `overflow-x:hidden` on the page. If `:has()` is unavailable, the shell stays a readable single column rather than requiring a polyfill.
 5. **Print:** keep provenance/header, hide navigation, wrap wide code/table content, open disclosures then restore state; no blanket `break-inside:avoid` on arbitrarily tall tables/code blocks. `::details-content` is additional enhancement, not the sole print mechanism.
-
-## Diagnosed failure modes
-
-- The old template shipped an unresolved CSS marker and relied on an inline instruction to paste the stylesheet. Partial/model-retyped CSS was neither prevented nor detected; the builder now assembles exact assets.
-- “Self-contained” was previously prose-only: external fonts/imports/CDNs, sibling assets, and SVG resource URLs were not checked. Installed font fallbacks, a dependency scan, and CSP now enforce the offline contract.
-- Pairing semantic warning yellow-900 with the pale yellow surface yielded only 4.16:1 for small badge text; the adapter uses yellow-1000 for that pairing.
-- Short token aliases and undocumented component APIs encouraged drift from official examples. The adapter now embeds canonical tokens and explicitly documents where its markup differs; official medium button height is 48px, not the old 44px.
-- `a:any-link` had greater specificity than `.dads-button--solid`, turning button text blue on its blue fill. Generic link states now use zero-specificity `:where()` selectors.
-- Layout/reset gaps included shrinkable grid children, long identifiers, and an unconditional sidebar even without a TOC. Theme support was unspecified, allowing partial dark inversion.
-- Setting `display:block` on children of closed `details` does not reliably expose the browser's hidden disclosure content for print. The bundled helper opens disclosures, guards duplicate print events, and restores their state; code/tables wrap on paper. Wide SVGs use local scrolling instead of shrinking their labels into unreadability.
 
 ## Maintaining the bundle
 
