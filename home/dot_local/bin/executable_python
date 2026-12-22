@@ -80,24 +80,15 @@ if [ "$#" -eq 1 ]; then
 fi
 unset _in_project _project_dir
 
-run_and_hint() {
-  "$@"
-  cmd_exit_code=$?
-  if [ $cmd_exit_code -ne 0 ]; then
-    echo "[uv-python] exit $cmd_exit_code — missing module? Use PYTHON_WITH=\"pkg\" or PEP 723 metadata. (PYTHON_UV=0 to bypass)" >&2
-  fi
-  exit $cmd_exit_code
-}
-
 if [ $# -eq 0 ] && [ ! -t 0 ]; then
-  run_and_hint uv run $uv_args --script -
+  exec uv run $uv_args --script -
 elif [ "$1" = "-" ]; then
   shift
-  run_and_hint uv run $uv_args --script - "$@"
+  exec uv run $uv_args --script - "$@"
 elif [ "$1" = "-c" ]; then
-  run_and_hint uv run $uv_args "$python_cmd" "$@"
+  exec uv run $uv_args "$python_cmd" "$@"
 elif [ $# -gt 0 ] && [ -f "$1" ]; then
-  run_and_hint uv run $uv_args --script "$@"
+  exec uv run $uv_args --script "$@"
 else
-  run_and_hint uv run $uv_args "$python_cmd" "$@"
+  exec uv run $uv_args "$python_cmd" "$@"
 fi

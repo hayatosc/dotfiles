@@ -26,6 +26,8 @@ if [ -d "/snap/bin" ]; then
     esac
 fi
 
+[ -n "${CLAUDECODE:-}" ] && setopt NO_NOMATCH
+
 # mise shims keep managed tools (pi, rtk, ...) available to non-interactive
 # shells such as `ssh host '<command>'`, which never source .zprofile or
 # .zshrc. Append after ~/.local/bin so the python wrappers there still win.
