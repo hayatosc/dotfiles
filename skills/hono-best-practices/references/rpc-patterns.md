@@ -18,7 +18,7 @@ import { z } from 'zod'
 // Build the whole router as a single chain so all routes are captured
 const route = new Hono()
   .get('/posts', (c) => {
-    return c.json([{ id: 1, title: 'Hello Hono' }] as const)
+    return c.json([{ id: 1, title: 'Hello Hono' }])
   })
   .post(
     '/posts',
@@ -143,57 +143,55 @@ export const client = hc<AppType>(import.meta.env.VITE_API_URL)
 
 Key: use `import type` for `AppType` to avoid pulling in server-side code.
 
-## Custom Fetch (Interceptors, Auth Headers)
+## Client Headers and Custom Fetch
 
-Pass a custom `fetch` function to inject headers, logging, or retry logic:
+Use the `headers` option for auth. It accepts an async function that runs on
+every request and keeps the headers `hc` sets itself:
 
 ```typescript
 const client = hc<AppType>('http://localhost:8787', {
-  fetch: async (input, init) => {
-    const token = await getAccessToken()
-    return fetch(input, {
-      ...init,
-      headers: {
-        ...init?.headers,
-        Authorization: `Bearer ${token}`,
-      },
-    })
-  },
+  headers: async () => ({
+    Authorization: `Bearer ${await getAccessToken()}`,
+  }),
 })
 ```
 
-This is the idiomatic way to add auth to all requests without modifying
-each individual call.
+Pass a custom `fetch` only for logging, retries, or a service binding. There,
+`init.headers` is a `Headers` instance: spreading it yields `{}` and drops
+`Content-Type`, so the server sees an empty JSON body. Copy it with
+`new Headers(init?.headers)` instead.
 
 ## Typed Error Responses
 
-Hono RPC fully types success responses but not error responses out of the
-box. The practical pattern is to type errors manually alongside the client:
+Responses returned by a route are typed per status code, but responses from
+`app.onError()` are not part of the route type. Add them with
+`ApplyGlobalResponse`, and pass explicit status codes in routes so the client
+can narrow on `res.status`:
 
 ```typescript
-// server: return structured errors consistently
-app.onError((err, c) => {
-  if (err instanceof HTTPException) {
-    return c.json({ error: err.message, code: err.status }, err.status)
-  }
-  return c.json({ error: 'Internal Server Error', code: 500 }, 500)
+// server
+import { HTTPException } from 'hono/http-exception'
+import type { ApplyGlobalResponse } from 'hono/client'
+
+const routes = new Hono().get('/posts', (c) => c.json([{ id: 1 }], 200))
+
+routes.onError((err, c) => {
+  if (err instanceof HTTPException) return err.getResponse()
+  return c.json({ error: 'Internal Server Error' }, 500)
 })
 
-// client: define a shared error type and check res.ok
-type ApiError = { error: string; code: number }
+export type AppType = ApplyGlobalResponse<
+  typeof routes,
+  { 500: { json: { error: string } } }
+>
 
-async function safeFetch<T>(
-  call: () => Promise<Response & { json(): Promise<T> }>
-): Promise<T> {
-  const res = await call()
-  if (!res.ok) {
-    const err = await (res as Response).json() as ApiError
-    throw new Error(`${err.code}: ${err.error}`)
-  }
-  return res.json()
+// client
+const res = await client.posts.$get()
+if (res.status === 500) {
+  const { error } = await res.json()   // string
+  throw new Error(error)
 }
-
-const posts = await safeFetch(() => client.posts.$get())
+const posts = await res.json()         // { id: number }[]
 ```
 
 ## Testing with RPC-style Client
@@ -250,11 +248,11 @@ The client still resolves the full path: `client.posts.$get()`.
 **Mistake: exporting `typeof app` after unchained additions**
 
 ```typescript
-// ❌ Only the last call's type is returned, earlier routes are lost
+// ❌ None of these routes are in the type of `app`
 const app = new Hono()
 app.get('/a', handlerA)    // side-effect, type not captured
 app.get('/b', handlerB)
-export type AppType = typeof app  // missing /a type info
+export type AppType = typeof app  // no routes: client.a and client.b do not exist
 ```
 
 **Mistake: importing the value instead of just the type**

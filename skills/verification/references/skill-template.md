@@ -26,6 +26,6 @@ Write logs and screenshots to `tmp/verify-<app>/`. Report the command, expected 
 
 ## Failure handling
 
-- Port or lock busy: stop the stale process, then retry once.
+- Port or lock busy: identify the holder. Stop it only if this run started it; otherwise use another port or report the blocker.
 - Missing dependency: report the exact install command instead of guessing.
 - Non-zero exit: attach the last 40 lines of the captured log.

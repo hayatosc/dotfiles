@@ -44,11 +44,13 @@ often misses edge cases (timing-safe comparison, correct header casing, etc.).
 | Request logging | `import { logger } from 'hono/logger'` |
 | CORS | `import { cors } from 'hono/cors'` |
 | JWT verification | `import { jwt } from 'hono/jwt'` |
+| JWT verification against a JWKS | `import { jwk } from 'hono/jwk'` |
+| CSRF protection | `import { csrf } from 'hono/csrf'` |
 | Bearer token auth | `import { bearerAuth } from 'hono/bearer-auth'` |
 | Basic auth | `import { basicAuth } from 'hono/basic-auth'` |
 | Secure headers (CSP, HSTS…) | `import { secureHeaders } from 'hono/secure-headers'` |
 | Request ID | `import { requestId } from 'hono/request-id'` |
-| Rate limiting (combine helper) | `import { some, every, except } from 'hono/combine'` |
+| Combine middleware (any / all / except) | `import { some, every, except } from 'hono/combine'` |
 | Response timing | `import { timing } from 'hono/timing'` |
 | ETag | `import { etag } from 'hono/etag'` |
 | Body size limit | `import { bodyLimit } from 'hono/body-limit'` |
@@ -68,15 +70,15 @@ const app = new Hono()
 **2. Third-party (`@hono/` namespace) — check before adding.**
 A number of well-maintained packages live under the `@hono/` scope:
 `@hono/sentry`, `@hono/prometheus`, `@hono/clerk-auth`, `@hono/oidc-auth`,
-`hono-rate-limiter`, etc. Before reaching for one, confirm with the user:
+`hono-rate-limiter` (Hono ships no rate limiter), etc. Before proposing one, check:
 - Is this package actively maintained?
 - Does the project already have a preferred solution (e.g., an existing
   auth provider)?
 - Is the added dependency worth it, or can the built-in `bearerAuth` /
   `jwt` cover the need?
 
-Never silently add third-party middleware — propose it, explain the trade-off,
-and get agreement first.
+Get agreement before adding a dependency the user did not name; explain the
+trade-off. If the user asked for that package, add it.
 
 **3. Custom `createMiddleware` — last resort, not first instinct.**
 Write a custom middleware only when neither built-in nor third-party covers
@@ -116,9 +118,9 @@ app
   .get('/api/me', (c) => c.json(c.var.user))
 ```
 
-Forgetting `await next()` silently swallows all subsequent handlers — the
-response will hang or return nothing. Always `await next()` unless you are
-intentionally short-circuiting (e.g., returning a 401 early).
+A middleware that neither calls `await next()` nor returns a response fails with
+`Context is not finalized` (500 through `onError`). Always `await next()` unless
+you are intentionally short-circuiting (e.g., returning a 401 early).
 
 ### Don't repeat logic in handlers — use `app.use()`
 

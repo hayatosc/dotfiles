@@ -92,9 +92,9 @@ const route = app
 export type AppType = typeof route
 ```
 
-**When you must split handlers into files**, use `createFactory` — it is the
-only safe way to separate handlers while preserving types (e.g. for complex
-business logic):
+**When you must split handlers into files**, use `createFactory` to preserve
+types (e.g. for complex business logic). v5 also has the experimental
+`defineHandler()`; see [v5.md](v5.md).
 
 ```typescript
 // features/posts/handlers.ts

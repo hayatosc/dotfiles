@@ -18,7 +18,8 @@ Use `outline` to inspect code structures without reading full source files or bu
 # Summarize one file before opening the full source.
 ast-grep outline src/parser.ts
 
-# List the exported surface of a directory (use glob — bare directory path returns nothing).
+# List symbol names for a directory; pass files (glob) to get signatures and line numbers.
+ast-grep outline src
 ast-grep outline src/*.ts
 
 # Focus on one symbol and expand its local details.

@@ -30,7 +30,7 @@ Treat advice according to its evidence level:
 2. Repeated production and community failure reports reveal where correct-looking designs are routinely misunderstood.
 3. Personal preferences, crate choices, lint sets, allocator choices, numeric thresholds, and architecture slogans are hypotheses until the repository's constraints or measurements support them.
 
-When community advice conflicts, preserve the decision variables instead of manufacturing a universal rule. Read [community-practice.md](references/community-practice.md) for recurring field lessons and the agent skills reviewed while building this skill.
+When community advice conflicts, preserve the decision variables instead of manufacturing a universal rule. Read [community-practice.md](references/community-practice.md) for recurring field lessons.
 
 ## Signals to Reconsider the Design
 
@@ -48,7 +48,7 @@ At these signals, return to the ownership, state-machine, API, or safety boundar
 
 ## Google Rust Style Baseline
 
-Apply these defaults alongside the decision protocol (see [google-style-guide.md](references/google-style-guide.md) for the full checklist):
+Apply these defaults alongside the decision protocol (see [google-style-guide.md](references/google-style-guide.md) for the full checklist). Where a topical reference sets a condition, follow the reference: for example, [api-design.md](references/api-design.md) keeps closed enums exhaustive, and adding `#[non_exhaustive]` to an already published type is a breaking change.
 
 - Favor unique ownership/borrowing over `Rc`/`Arc` and deep copies; keep application code direct rather than over-generalized.
 - Avoid glob imports (`use foo::*;`); import from one module per `use`, qualify top-level function calls (`module::func()`), and use types unqualified.
@@ -62,7 +62,7 @@ Read only the references needed for the decision:
 - Google Rust Style Guide baseline (imports, APIs, naming, implementation): [google-style-guide.md](references/google-style-guide.md)
 
 - Symptom-driven diagnosis and common expert traps: [stumbling-blocks.md](references/stumbling-blocks.md)
-- Community field lessons, disputed heuristics, and lessons from other Rust agent skills: [community-practice.md](references/community-practice.md)
+- Community field lessons and disputed heuristics: [community-practice.md](references/community-practice.md)
 - Ownership topology, self-reference, lifetimes, pinning, and trait coherence: [core-idioms.md](references/core-idioms.md)
 - Public API evolution, traits, dynamic dispatch, errors, and SemVer: [api-design.md](references/api-design.md)
 - Documentation comments, intra-doc links, doc tests, section standards, and lint enforcement: [documentation.md](references/documentation.md)

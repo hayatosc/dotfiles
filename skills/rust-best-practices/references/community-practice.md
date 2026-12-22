@@ -1,4 +1,4 @@
-# Community Field Practice and Agent-Skill Review
+# Community Field Practice
 
 Use this reference when a question asks for “idiomatic,” “production-ready,” or “best practice” but the language specification does not select one design. Community evidence is useful for locating recurring failure modes; it does not turn a popular preference into a guarantee.
 
@@ -74,27 +74,3 @@ Community experience highlights compile time, binary size, instruction-cache pre
 Practical pattern: keep a thin generic adapter where caller ergonomics or inlining matters, then convert to a concrete or dynamic non-generic inner operation. Measure both runtime and build/binary effects before turning static dispatch into ideology.
 
 Sources: [dynamic dispatch cost discussion](https://users.rust-lang.org/t/how-much-slower-is-a-dynamic-dispatch-really/98181), [generics and compile-time experience](https://users.rust-lang.org/t/soft-question-significantly-improve-rust-compile-time-via-minimizing-generics/103632), [static versus dynamic dispatch motivation](https://users.rust-lang.org/t/clarify-static-dynamic-dispatch-in-one-function/62227).
-
-## Lessons from Other Rust Agent Skills
-
-The following public skills were inspected as design inputs, not copied as authorities:
-
-- [actionbook/rust-skills](https://github.com/actionbook/rust-skills): its strongest idea is routing a visible compiler symptom upward through language mechanics, design choice, and domain constraints. Its modular progressive disclosure is useful. Some leaf skills reduce judgment to beginner checklists or contain unsafe oversimplifications, so individual rules require independent verification.
-- [joshuadavidthomas/agent-skills Rust skill](https://github.com/joshuadavidthomas/agent-skills/tree/main/rust): strong at naming agent failure modes, separating boundary DTOs from domain models, and cross-linking focused references. Statements such as “every domain string is a newtype” or “every external call needs a timeout” are intentionally forceful teaching defaults, not universal production rules.
-- [NAV Copilot rust-development](https://github.com/navikt/copilot/tree/main/skills/rust-development): useful example of a production-oriented skill with concrete procedures. Its fixed dependency set, `tokio` feature choice, allocator recommendation, and blanket public-API rules show why project setup advice must not be generalized without workload and compatibility context.
-- [huiali/rust-skills](https://github.com/huiali/rust-skills): useful topic decomposition across ownership, async, unsafe, FFI, testing, and performance. Much of its top-level guidance is elementary, and some unsafe tables imply that `MaybeUninit`, `NonNull`, or `repr(C)` solve obligations they only help represent.
-
-Patterns adopted here:
-
-- route symptoms to the underlying design/domain layer;
-- organize references by the decision being made;
-- name recurring agent rationalizations explicitly;
-- keep the top-level skill as a decision protocol rather than an encyclopedia.
-
-Patterns deliberately rejected:
-
-- universal dependencies, lint groups, allocators, numeric thresholds, or runtime feature sets;
-- “always use type X” rules that omit lifecycle and workload constraints;
-- unsafe checklists that conflate non-nullness with validity, layout with ABI/protocol, or tool success with proof;
-- beginner syntax advice that the target agent already knows;
-- popularity or repository stars as evidence that technical content is correct.

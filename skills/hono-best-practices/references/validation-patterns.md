@@ -7,14 +7,14 @@ Default to **`@hono/standard-validator`** (`sValidator`). It works with any
 ArkType…) and lets you swap schemas without touching route code.
 
 Reach for `@hono/zod-validator` only when you specifically need to access
-`ZodError` internals (e.g., `.error.flatten()` for client-side form field
-errors) and Standard Schema's `.issues` array is not enough.
+`ZodError` internals (e.g., `z.flattenError(result.error)` for client-side form
+field errors) and Standard Schema's `.issues` array is not enough.
 
 | Package | When to use |
 |---------|-------------|
 | `@hono/standard-validator` | **Default** — Zod, Valibot, ArkType, or when you might switch |
 | `@hono/zod-openapi` | Need OpenAPI 3.x spec auto-generated alongside validation |
-| `@hono/zod-validator` | Exception: need `ZodError`-specific API (`.flatten()`, `.format()`) |
+| `@hono/zod-validator` | Exception: need the `ZodError` itself (`z.flattenError()`, `z.treeifyError()`) |
 | `@hono/typebox-validator` / `@hono/effect-validator` | Niche schema libraries |
 
 Install:
@@ -62,7 +62,7 @@ app.post('/users', sValidator('json', schema), handler)
 ## Custom Error Hook
 
 The third argument to `sValidator` intercepts validation failures.
-Return a response to short-circuit; return nothing to continue normally:
+Return a response to replace the default 400; return nothing to keep it:
 
 ```typescript
 app.post(
@@ -78,7 +78,6 @@ app.post(
         400
       )
     }
-    // returning nothing → next handler runs
   }),
   (c) => {
     const data = c.req.valid('json')
@@ -132,7 +131,8 @@ app.post(
 
 > ⚠️ **Content-Type is required for `json` and `form`.** If the header is
 > missing, the body parses as an empty object — validators will fail with
-> confusing errors. In tests, always set `'Content-Type': 'application/json'`
+> confusing errors. A header holding several media types is rejected with 400
+> (5.0.3+, 4.13.27+). In tests, always set `'Content-Type': 'application/json'`
 > explicitly.
 
 ## Reusing Schemas Across Server and Client
@@ -178,6 +178,7 @@ When you need both validation and auto-generated OpenAPI docs, use
 
 ```typescript
 import { OpenAPIHono, createRoute, z } from '@hono/zod-openapi'
+import { swaggerUI } from '@hono/swagger-ui'
 
 const PostSchema = z.object({
   id:    z.number().openapi({ example: 1 }),
@@ -244,11 +245,11 @@ z.object({ page: z.coerce.number().int().positive().default(1) })
 
 **Mistake: not returning from the hook for error paths**
 
-If the hook function does not `return` a response when `!result.success`,
-execution continues to the main handler with invalid data:
+If the hook does not `return` its response when `!result.success`, that response
+is discarded and the client gets the validator's default 400 body:
 
 ```typescript
-// ❌ Missing return — handler runs with bad data
+// ❌ Missing return — custom error body is lost
 sValidator('json', schema, (result, c) => {
   if (!result.success) {
     c.json({ error: 'bad input' }, 400)  // no return!

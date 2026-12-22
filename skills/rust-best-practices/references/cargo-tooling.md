@@ -11,7 +11,7 @@ Cargo normally unifies features requested for a package, so any union can appear
 - Distinguish capabilities (`serde`, `tls`) from policy choices (“use backend X exclusively”). Capabilities compose more naturally.
 - Keep optional dependencies private to feature naming with `dep:name` when the dependency name should not become a permanent public feature.
 - Avoid putting expensive or environment-specific capabilities into `default` unless most users require them; removing a default feature later can break assumptions.
-- Use resolver v2/current workspace resolver behavior intentionally, but do not assume it eliminates all unification across normal dependency edges.
+- Choose the workspace resolver intentionally: edition 2024 defaults to resolver 3, which adds `rust-version`-aware version selection to resolver 2's feature separation. A virtual workspace must set `resolver` itself. Do not assume either eliminates all unification across normal dependency edges.
 
 Test no-default, default, all-features, and meaningful pairs/unions. For a workspace, test from representative downstream packages because the root invocation may not reproduce consumer resolution.
 

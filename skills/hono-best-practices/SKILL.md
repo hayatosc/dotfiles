@@ -1,11 +1,13 @@
 ---
 name: hono-best-practices
-description: Implement or review Hono routes, middleware, validation, and RPC typing. Use for Hono-specific behavior or inference issues, not generic TypeScript work.
+description: Implement or review Hono routes, middleware, validation, and RPC typing. Use for Hono-specific behavior, v4 to v5 upgrades, or inference issues, not generic TypeScript work.
 ---
 
 # Hono Best Practices
 
 Preserve the inference chain from route definitions to the RPC client and validate external input at runtime. Follow the repository's runtime, validator, and test setup.
+
+Examples target Hono v5. Check the installed major version first; before upgrading a v4 project or using a runtime adapter, read [v5.md](references/v5.md).
 
 ## Required Baseline
 
@@ -22,7 +24,8 @@ Preserve the inference chain from route definitions to the RPC client and valida
 | Route composition, handler extraction, or missing client routes | [routing.md](references/routing.md) |
 | Bindings, context variables, `createFactory`, middleware scope or ordering | [context-and-middleware.md](references/context-and-middleware.md) |
 | Multi-target validation, schema reuse, Content-Type pitfalls, or OpenAPI | [validation-patterns.md](references/validation-patterns.md) |
-| Status-code RPC unions, custom `fetch`, or monorepo project references | [rpc-patterns.md](references/rpc-patterns.md) |
+| Status-code RPC unions, client headers, or monorepo project references | [rpc-patterns.md](references/rpc-patterns.md) |
+| v4 to v5 upgrade, runtime adapters, or `hono/handler` | [v5.md](references/v5.md) |
 
 Read only the reference that resolves the current question. Check the installed version and [official Hono docs](https://hono.dev/) when an API or runtime detail is uncertain.
 

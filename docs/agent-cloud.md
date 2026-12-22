@@ -190,7 +190,7 @@ Once installation succeeds, the `current` symlink switches atomically, missing s
 
 This deliberately does not provide a transactional multi-file publisher, a custom ownership database, or tamper detection for locally edited generations. Do not edit installed generations; change the source instead. A disk error or hard interruption during final publication can leave partially created links/config; rerun after fixing the error. A stale `dotfiles-agent-cloud/lock` directory after SIGKILL must be removed only after confirming no installation is running.
 
-`mise`, `rtk`, and external skill versions, URLs, and checksums all come from [`home/dot_config/mise/config.toml`](../home/dot_config/mise/config.toml) and [`home/dot_config/mise/mise.lock`](../home/dot_config/mise/mise.lock), so updating the mise configuration updates the cloud installer and workflows together.
+`rtk` and external skill versions, URLs, and checksums come from [`home/dot_config/mise/config.toml`](../home/dot_config/mise/config.toml) and [`home/dot_config/mise/mise.lock`](../home/dot_config/mise/mise.lock), so updating them there updates the cloud installer and workflows together. The mise version and its checksums are pinned in the installer and must be updated together with `min_version`.
 
 ## Verification
 

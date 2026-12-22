@@ -23,5 +23,5 @@ which rtk             # Verify correct binary
 
 ## Hook-Based Usage
 
-All other commands are automatically rewritten by the Claude Code hook.
+The installed agent hook or plugin (Claude Code, Codex, Antigravity, Pi, OpenCode) rewrites supported shell commands automatically.
 Example: `git status` → `rtk git status` (transparent, 0 tokens overhead)
