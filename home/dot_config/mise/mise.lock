@@ -12177,64 +12177,75 @@ url = "https://github.com/BurntSushi/ripgrep/releases/download/15.2.0/ripgrep-15
 url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/478119643"
 
 [[tools.rtk]]
-version = "v0.52.0"
+version = "v1.4.0"
 backend = "aqua:rtk-ai/rtk"
-specifiers = ["v0.52.0"]
+specifiers = ["v1.4.0"]
 
 [tools.rtk."platforms.linux-arm64"]
-checksum = "sha256:b1de881a0381f1f059ce9dbb0cfb97e0f94f22460965f39aaff77b2956024fa9"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755126"
+checksum = "sha256:cc57c1abe7d087bbcc161143d77551f1040ca07012d94d934d13f9db4f5c09f6"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513708"
 
 [tools.rtk."platforms.linux-arm64-musl"]
-checksum = "sha256:b1de881a0381f1f059ce9dbb0cfb97e0f94f22460965f39aaff77b2956024fa9"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-aarch64-unknown-linux-gnu.tar.gz"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755126"
+checksum = "sha256:cc57c1abe7d087bbcc161143d77551f1040ca07012d94d934d13f9db4f5c09f6"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-aarch64-unknown-linux-gnu.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513708"
 
 [tools.rtk."platforms.linux-x64"]
-checksum = "sha256:46765d4e570ccb3d759e95bcec11feb42fceed5ab2453eac8d787f81d4a0cdab"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755124"
+checksum = "sha256:de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513705"
 
 [tools.rtk."platforms.linux-x64-baseline"]
-checksum = "sha256:46765d4e570ccb3d759e95bcec11feb42fceed5ab2453eac8d787f81d4a0cdab"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755124"
+checksum = "sha256:de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513705"
 
 [tools.rtk."platforms.linux-x64-musl"]
-checksum = "sha256:46765d4e570ccb3d759e95bcec11feb42fceed5ab2453eac8d787f81d4a0cdab"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755124"
+checksum = "sha256:de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513705"
 
 [tools.rtk."platforms.linux-x64-musl-baseline"]
-checksum = "sha256:46765d4e570ccb3d759e95bcec11feb42fceed5ab2453eac8d787f81d4a0cdab"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-x86_64-unknown-linux-musl.tar.gz"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755124"
+checksum = "sha256:de84bd34266d0bcf78b7a33c94e603611ad29df3eacf8cc24cec411466d141c9"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-unknown-linux-musl.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513705"
 
 [tools.rtk."platforms.macos-arm64"]
-checksum = "sha256:49ac56bc5edd58ce0c03bf7cc137f8cf2a6253e7707b8236e07321ad66cdc043"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755114"
+checksum = "sha256:fc29c0490326f1a165283f5cab5a33f41849f13f1b1aec9f163dcab4715c7044"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513698"
 
 [tools.rtk."platforms.macos-x64"]
-checksum = "sha256:81748ec5557b21965097531653fc5198bf734cdf240484816f6d9cfa9e816034"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755116"
+checksum = "sha256:f80213989170874ca32b41a719eeebd8060ed4ce625db27204714f1efdaccb62"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513686"
 
 [tools.rtk."platforms.macos-x64-baseline"]
-checksum = "sha256:81748ec5557b21965097531653fc5198bf734cdf240484816f6d9cfa9e816034"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755116"
+checksum = "sha256:f80213989170874ca32b41a719eeebd8060ed4ce625db27204714f1efdaccb62"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513686"
 
 [tools.rtk."platforms.windows-x64"]
-checksum = "sha256:76055258f531830e7ae25c9152c2428ed9932533df4ad07ad74e684e25e1b125"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755121"
+checksum = "sha256:cf37502dbbc57591600469164729770d8669ce59beaa15862e6a92f4c3644ee4"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513684"
 
 [tools.rtk."platforms.windows-x64-baseline"]
-checksum = "sha256:76055258f531830e7ae25c9152c2428ed9932533df4ad07ad74e684e25e1b125"
-url = "https://github.com/rtk-ai/rtk/releases/download/v0.52.0/rtk-x86_64-pc-windows-msvc.zip"
-url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/636755121"
+checksum = "sha256:cf37502dbbc57591600469164729770d8669ce59beaa15862e6a92f4c3644ee4"
+checksum_source = "mise-versions"
+url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-pc-windows-msvc.zip"
+url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513684"
 
 [[tools.rust]]
 version = "1.100.1"
