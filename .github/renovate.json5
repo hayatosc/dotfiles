@@ -29,7 +29,17 @@
   },
   // Renovate 内の `mise lock` 失敗の artifact エラー通知 (PR コメント / Issue) を抑制する。
   suppressNotifications: ["artifactErrors"],
+  // Renovate の mise manager は aqua:1password/cli を GitHub タグで解決しようと
+  // するが、aqua registry の 1password/cli は type: http で GitHub タグを持たない。
+  ignoreDeps: ["1password"],
   packageRules: [
+    {
+      // conda datasource の既定 URL はチャンネルを含まず 404 になる。
+      // mise の conda backend は conda-forge を使う。
+      description: "Look up conda packages in conda-forge",
+      matchDatasources: ["conda"],
+      registryUrls: ["https://api.anaconda.org/package/conda-forge/"],
+    },
     {
       matchUpdateTypes: ["minor", "patch"],
       automerge: true,
