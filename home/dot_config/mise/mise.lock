@@ -16,6 +16,13 @@ ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
 commit = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
 checksum = "blake3:8d67ab09fbf9c8477c158a9b2b9f09e83dec70af6362349755815940dcaf48d0"
 
+[[skills.break-ui]]
+source = "github:emilkowalski/skills"
+path = "skills/break-ui"
+ref = "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+commit = "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+checksum = "blake3:c0c78d1f473d99b7c050338c526d8afbe2f08fdb35c0817b958d72e0a8b27267"
+
 [[skills.correct]]
 source = "github:cursor/plugins"
 path = "pstack/skills/correct"
@@ -29,6 +36,13 @@ path = "pstack/skills/create-formal-verification-skill"
 ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
 commit = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
 checksum = "blake3:b56cad4f01cc8c3d30c7d91e0df2751cd8195712547a6ce636fd4873f8590709"
+
+[[skills.durable-objects]]
+source = "github:cloudflare/skills"
+path = "skills/durable-objects"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+commit = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+checksum = "blake3:e74e02b7ed764372a22f1bcee85b382f902222090c285ecfc5e8354f69975b3f"
 
 [[skills.frontend-design]]
 source = "github:anthropics/skills"
@@ -135,6 +149,13 @@ ref = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
 commit = "cdc384e8db8b16cd19717e2d12ed5597c10eaeeb"
 checksum = "blake3:6ff9e2ab6fce64dcb3a37de062a0cbda560f527a0a2a775fbb12841067c754dc"
 
+[[skills.ui-research]]
+source = "github:emilkowalski/skills"
+path = "skills/ui-research"
+ref = "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+commit = "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+checksum = "blake3:03a203e5dd583176820ea2ef9d042b56f4eb890aa62cb4b1f3b2ef819a6ee87c"
+
 [[skills.vue-best-practices]]
 source = "github:vuejs-ai/skills"
 path = "skills/vue-best-practices"
@@ -148,6 +169,13 @@ path = "skills/web-design-guidelines"
 ref = "5a37a6329fbad3666c3207392a6a7c0110e92efb"
 commit = "5a37a6329fbad3666c3207392a6a7c0110e92efb"
 checksum = "blake3:fbde97ec5125b1021a9b9faa8fa9a3fdfe8c7207b1e3654822e11d41961c6659"
+
+[[skills.workers-best-practices]]
+source = "github:cloudflare/skills"
+path = "skills/workers-best-practices"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+commit = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+checksum = "blake3:c706b7dd60c10b899f74179d34be68a4083acadca74774387f43793d60807ffa"
 
 [[skills.yomiyasu]]
 source = "github:nanaism/yomiyasu"

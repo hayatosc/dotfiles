@@ -106,6 +106,26 @@ source = "github:anthropics/skills"
 path = "skills/skill-creator"
 ref = "c82f95bc9d46711013adb11f692bcd915f559ce0"
 
+[skills.break-ui]
+source = "github:emilkowalski/skills"
+path = "skills/break-ui"
+ref = "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+
+[skills.ui-research]
+source = "github:emilkowalski/skills"
+path = "skills/ui-research"
+ref = "82d613b20ae1ef6e8c1951232d8f8edabf784f95"
+
+[skills.durable-objects]
+source = "github:cloudflare/skills"
+path = "skills/durable-objects"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
+[skills.workers-best-practices]
+source = "github:cloudflare/skills"
+path = "skills/workers-best-practices"
+ref = "632f781b4a1f889050af7dbf70e83375135ba1ad"
+
 [skills.security-audit]
 source = "github:cloudflare/security-audit-skill"
 path = "skills/security-audit"
