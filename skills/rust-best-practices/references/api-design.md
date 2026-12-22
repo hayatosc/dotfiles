@@ -90,7 +90,7 @@ Feature gates are public API topology. A downstream graph may enable any union.
 
 ## Documentation as API Contract
 
-Treat doc comments (`///` and `//!`) as primary interface specifications:
+For published crates, crates that already enforce `missing_docs`, or when the user asks for documentation, treat doc comments (`///` and `//!`) as interface specifications. Elsewhere, write only `# Safety` sections and `// SAFETY:` comments.
 
 - Provide a concise 1-line summary before the first blank line for search and module index previews.
 - Use intra-doc links ([`Type`], [`function()`]) to hyperlink domain concepts across docs.

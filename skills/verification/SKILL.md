@@ -13,7 +13,7 @@ Verification proves behavior by driving the real system the way a user does. A p
 - A bug fix needs a reproduction that the current tests miss.
 - The repository has no scripted end-to-end check.
 
-Do not use this for type-only changes or edits already covered by a trustworthy end-to-end check. For invariant-heavy concurrency, protocol, or state-machine logic, complement runtime verification with formal verification (`create-formal-verification-skill` / `maintain-formal-verification-skill` / `statechart`).
+Do not use this for type-only changes or edits already covered by a trustworthy end-to-end check. For invariant-heavy concurrency, protocol, or state-machine logic, complement runtime verification with formal verification (`create-formal-verification-skill` / `maintain-formal-verification-skill` / `statechart`); when the harness does not offer these skills, suggest them to the user.
 
 ## Ownership and behavior changes
 
@@ -21,15 +21,17 @@ If an implementation changes existing behavior, including an unrequested refacto
 
 ## Create the project-local skill
 
+Do this only when the project has no driver for the behavior and the check will be repeated. For a one-off check, drive the app directly and report the evidence.
+
 1. Find how the project runs: README, package scripts, mise tasks, Makefile, Cargo, Docker, or CI.
 2. Choose the smallest driver that exercises the behavior:
    - CLI/TUI: a shell script invoking the built binary with fixtures.
    - HTTP/service: start it, send requests, assert status and body.
-   - Browser UI: the harness browser tool or a project Playwright script.
+   - Browser UI: the harness browser tool or a project Playwright script, including the visual checks in [driver-patterns.md](references/driver-patterns.md).
    - Desktop: the harness computer/browser tools where available.
-3. Commit the driver as a project script with subcommands: `doctor`, `start`, `exercise`, `capture`, `stop`.
+3. Save the driver as a project script (leave it uncommitted unless the user asked for a commit) with subcommands: `doctor`, `start`, `exercise`, `capture`, `stop`.
 4. Write `verify-<app>/SKILL.md` in the project skill folder:
-   - `.agents/skills/` for DSH, Codex, OpenCode, and Pi
+   - `.agents/skills/` for Codex, OpenCode, and Pi
    - `.claude/skills/` for Claude Code
    - `.pi/skills/` for Pi
    - `.cursor/skills/` for Cursor

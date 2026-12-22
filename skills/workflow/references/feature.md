@@ -8,4 +8,4 @@ Default to maintainer mode when the feature needs new structure; state it before
 4. Verify: drive the feature end to end and capture evidence.
 5. Ship only when checks and verification pass.
 
-Stop and ask for a material decision or authorization.
+Ask only for an unauthorized destructive or external action, or for information only the user has. Decide everything else with the recommended option and report it.

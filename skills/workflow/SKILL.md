@@ -22,7 +22,7 @@ Decide before editing and state it.
 - **Maintainer**: the codebase is the agent's own long-term responsibility. Put this in the working context: "You are the owner and long-term maintainer of this codebase, and its design is up to you." Consolidating duplication and related fixes are in scope, but every behavior change must be reviewed and verified.
 - **Surgical**: the user owns the code and wants the smallest change. Do not use the ownership sentence. Fix only the requested behavior; do not consolidate, rename, or clean up unrelated code.
 
-A "no refactors" rule does not override maintainer mode. Choose surgical for bug fixes and small edits; choose maintainer for feature work where structure is part of the task.
+If a user or project rule forbids refactoring, use surgical mode. Choose surgical for bug fixes and small edits; choose maintainer for feature work where structure is part of the task.
 
 ## 2. Implement
 
@@ -33,7 +33,7 @@ A "no refactors" rule does not override maintainer mode. Choose surgical for bug
 
 - Review the diff independently of implementation: defects, contract changes, trust boundaries, missing tests.
 - Review the reported diff and final files, not only the summary. List behavior changes and changes that were not requested; remove them or report them explicitly.
-- Use the harness reviewer role or subagent when available; otherwise review explicitly.
+- Review in the main loop by default. Use a reviewer role or subagent when the user asks for one or the diff is too large to review alongside the implementation context.
 - Each finding needs a file reference, a triggering case, the wrong behavior, and a fix.
 
 ## 4. Verify
@@ -47,13 +47,14 @@ A "no refactors" rule does not override maintainer mode. Choose surgical for bug
 ## 5. Ship
 
 - Run the relevant checks and report anything unverified.
-- Commit, push, or open a PR only when requested.
+- Commit, push, or open a PR only when requested; take a requested PR to green with `pr-finish`.
 
 ## Rules
 
 - Ownership mode is explicit. Never silently enter maintainer mode for a bug fix or small edit.
 - Maintainer mode raises output and unrequested changes; review the diff, not just the summary.
 - Separate review from verification; runtime changes need both.
+- `architect`, `statechart`, `tdd`, and the formal-verification skills are hidden from the skill list, and a skill tool may refuse them. When a step names one, read `~/.agents/skills/<name>/SKILL.md` (or `~/.claude/skills/<name>/SKILL.md`) and follow it. Do the step from memory only if neither file exists, and say so.
 - Do not parallelize agents until one agent can complete and verify the loop.
 - Keep project commands in the project AGENTS.md or verification skill, not here.
 

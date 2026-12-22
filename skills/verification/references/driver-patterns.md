@@ -18,6 +18,12 @@
 - Otherwise drive the harness browser tool through the user path: navigate, fill, submit, assert visible state.
 - Capture a screenshot and the console errors on failure.
 
+For a visible change, passing assertions are not enough. Capture and look at screenshots at a phone width and a desktop width, with every dialog, menu, and sidebar the change touches open, and with long text and empty states. Look for:
+
+- unwanted scrollbars, clipped or overlapping elements, and misaligned icons or labels;
+- unrequested changes to color, spacing, or typography elsewhere on the screen;
+- copy the user does not need in order to act: caveats, implementation details, or internal names. Remove it.
+
 ## Desktop
 
 - Use the harness computer tool when available.

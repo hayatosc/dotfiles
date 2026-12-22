@@ -1,6 +1,6 @@
 # Documentation Comments and Rustdoc Standards
 
-Use this reference when writing, reviewing, or testing doc comments (`///` and `//!`) for crates, modules, and API items. In Rust, documentation is part of the public API contract: doc tests ensure code samples remain accurate and functional across refactorings, intra-doc links navigate the type graph safely, and standard section headers clearly define invariants and failure modes.
+Use this reference when the crate is published, already enforces `missing_docs`, or the user asks for documentation. Otherwise write only `# Safety` sections and `// SAFETY:` comments, and let names and types carry the rest. In published crates, documentation is part of the public API contract: doc tests ensure code samples remain accurate and functional across refactorings, intra-doc links navigate the type graph safely, and standard section headers clearly define invariants and failure modes.
 
 ## Doc Comment Types and Placement
 
