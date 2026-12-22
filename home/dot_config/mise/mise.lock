@@ -11900,10 +11900,13 @@ backend = "npm:vscode-langservers-extracted"
 specifiers = ["4.10.0"]
 
 [[tools."npm:yaml-language-server"]]
-version = "1.25.0"
-aube = { path = ".mise/locks/npm-yaml-language-server/1.25.0", digest = "sha256:657ab95a3535ef33ff84dfc982e85eeadabdd8722da9c75401cbdcaa6f702116" }
+version = "2.0.0"
+aube = { path = ".mise/locks/npm-yaml-language-server/2.0.0", digest = "sha256:4668794d463742e870107228fb3632e3e0221e9fdf2bc4768cca7553bfd1a7e5" }
 backend = "npm:yaml-language-server"
-specifiers = ["1.25.0"]
+specifiers = ["2.0.0"]
+
+[tools."npm:yaml-language-server".provenance]
+repository = "github.com/redhat-developer/yaml-language-server"
 
 [[tools.pi]]
 version = "v1.10.0"
