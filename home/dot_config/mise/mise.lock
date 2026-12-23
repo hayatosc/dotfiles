@@ -12517,10 +12517,10 @@ checksum = "sha256:97cde0e6f2bfc44422cdb37ea507ca06f257b8bd70852ee532d44684e4656
 url = "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip"
 
 [[tools."npm:@opencode/cli"]]
-version = "2.6.4"
-aube = { path = ".mise/locks/npm-opencode-cli/2.6.4", digest = "sha256:f05930c119421708c4dbd71b9a733a41461727ad97c828081f4e815278d2d38b" }
+version = "2.6.5"
+aube = { path = ".mise/locks/npm-opencode-cli/2.6.5", digest = "sha256:5742f77a16d9ec9dbe3c800415c0d747521462a354e56363404ba4e16610309a" }
 backend = "npm:@opencode/cli"
-specifiers = ["2.6.4"]
+specifiers = ["2.6.5"]
 
 [tools."npm:@opencode/cli".provenance]
 repository = "github.com/anomalyco/opencode"
