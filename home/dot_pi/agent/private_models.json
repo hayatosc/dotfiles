@@ -1,11 +1,14 @@
 {
   "providers": {
     "fireworks": {
-      "baseUrl": "https://api.fireworks.ai/inference/v1",
-      "api": "openai-completions",
       "apiKey": "!op read op://dev/u57tykvcwn5gllxn6ljou4htqm/credential",
       "models": [
-        { "id": "auto", "name": "Fireworks Nexus Auto" }
+        {
+          "id": "auto",
+          "name": "Fireworks Nexus Auto",
+          "baseUrl": "https://api.fireworks.ai/inference/v1",
+          "api": "openai-completions"
+        }
       ]
     }
   }
