@@ -9,13 +9,13 @@ importers:
   .:
     dependencies:
       '@antfu/ni':
-        specifier: 30.6.0
-        version: 30.6.0
+        specifier: 30.7.0
+        version: 30.7.0
 
 packages:
 
-  '@antfu/ni@30.6.0':
-    resolution: {integrity: sha512-vRZX+aPd9UzUMjsCeH0CR4ldbCwwGaKjbotF7PBRyZdbZRZJz3Em+HXUNaxGWcdajRpTBL1HQ0KECudftPs7CQ==}
+  '@antfu/ni@30.7.0':
+    resolution: {integrity: sha512-Wi0+mq2YZLg5tPgrjrW/rVywggZ3aL0vMxy2NLUcpfg8rTgfGNFpdefN/pZAabWCn67ppLvZ/0FsDXFnvHPrhA==}
     engines: {node: '>=20.19.0'}
     hasBin: true
 
@@ -31,15 +31,15 @@ packages:
   fzf@0.5.2:
     resolution: {integrity: sha512-Tt4kuxLXFKHy8KT40zwsUPUkg1CrsgY25FxA2U/j/0WgEDCk3ddc/zLTCCcbSHX9FcKtLuVaDGtGE/STWC+j3Q==}
 
-  package-manager-detector@1.9.0:
-    resolution: {integrity: sha512-zAMfbta9nPA8AKkA4WdmNAT8R8s6Dk0/xwPsqNnRidMFcLo1YkLuPDTgs2f64XdzS8vbLNnoJ+uUIkgbz7oRHA==}
+  package-manager-detector@1.10.0:
+    resolution: {integrity: sha512-FlC7wr4YYRfVyk1E3u3qwi7Vh6qVvPowYkHQSDEoSKCN0o0F7w0TzNfJSBb/1rwEQbU3c96Exx/2vMYiCIx+wQ==}
 
   picomatch@4.0.7:
     resolution: {integrity: sha512-qcJu88Q2IWqJsDD529JKMdwGm/dvInW4HvQnRwiH9JtihJvzGOscDtHE3x1pBKeUOTysQ8kVmLnJ2kJu7yhcGA==}
     engines: {node: '>=12'}
 
-  tinyexec@1.3.1:
-    resolution: {integrity: sha512-GCvB3aoys96IuDFBMcTB46JOR6mdMtAToqwiW8JlWhsoh1mhHi/xn9ss/Dg7N555GiJyEt2qzoG/NHCwM6h1EA==}
+  tinyexec@1.6.0:
+    resolution: {integrity: sha512-0NVlXz0MHQ2c6UkCEgasj3w0M8hMj3KBF1Gy35yH0yJtOowfcoRj3pei9jZYJz5a4Z4MMLL/S7/5d2Tg0fX4Cw==}
     engines: {node: '>=18'}
 
   tinyglobby@0.2.17:
@@ -48,11 +48,11 @@ packages:
 
 snapshots:
 
-  '@antfu/ni@30.6.0':
+  '@antfu/ni@30.7.0':
     dependencies:
       fzf: 0.5.2
-      package-manager-detector: 1.9.0
-      tinyexec: 1.3.1
+      package-manager-detector: 1.10.0
+      tinyexec: 1.6.0
       tinyglobby: 0.2.17
 
   fdir@6.5.0(picomatch@4.0.7):
@@ -61,11 +61,11 @@ snapshots:
 
   fzf@0.5.2: {}
 
-  package-manager-detector@1.9.0: {}
+  package-manager-detector@1.10.0: {}
 
   picomatch@4.0.7: {}
 
-  tinyexec@1.3.1: {}
+  tinyexec@1.6.0: {}
 
   tinyglobby@0.2.17:
     dependencies:

@@ -12462,10 +12462,13 @@ url = "https://github.com/jesseduffield/lazygit/releases/download/v0.68.0/lazygi
 url_api = "https://api.github.com/repos/jesseduffield/lazygit/releases/assets/870635618"
 
 [[tools.ni]]
-version = "30.6.0"
-aube = { path = ".mise/locks/ni/30.6.0", digest = "sha256:6180ffdff67f5860d3cf15e6ebe787d10732b51ff6f9aa7afabec23578b080d8" }
+version = "30.7.0"
+aube = { path = ".mise/locks/ni/30.7.0", digest = "sha256:de26637f275928bba0509ebf2b42ffaa17d933790fd13f82f4d3d1fe20fea658" }
 backend = "npm:@antfu/ni"
-specifiers = ["30.6.0"]
+specifiers = ["30.7.0"]
+
+[tools.ni.provenance]
+repository = "github.com/made-in-common/ni"
 
 [[tools.node]]
 version = "24.24.0"
