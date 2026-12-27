@@ -12933,9 +12933,9 @@ url = "https://github.com/rtk-ai/rtk/releases/download/v1.4.0/rtk-x86_64-pc-wind
 url_api = "https://api.github.com/repos/rtk-ai/rtk/releases/assets/889513684"
 
 [[tools.rust]]
-version = "1.100.1"
+version = "1.101.0"
 backend = "core:rust"
-specifiers = ["1.100.1"]
+specifiers = ["1.101.0"]
 
 [[tools.rust-analyzer]]
 version = "2026-05-25"
