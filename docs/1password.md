@@ -7,8 +7,8 @@ non-interactive shells.
 
 The relevant source files are:
 
-- [home/dot_config/mise/config.toml](home/dot_config/mise/config.toml) — pins `1password` via mise
-- [home/dot_zshenv](home/dot_zshenv) — loads the service account token for every zsh shell
+- [home/.config/mise/config.toml](../home/.config/mise/config.toml) — pins `1password` via mise
+- [home/.zshenv](../home/.zshenv) — loads the service account token for every zsh shell
 
 ---
 

@@ -18,8 +18,8 @@ Keep `pipefail`: a plain POSIX pipeline reports only the receiving shell's statu
 | `$CLAUDE_CONFIG_DIR/skills/<name>` | The same skill links for Claude Code |
 | `$CODEX_HOME/AGENTS.md`, `$CLAUDE_CONFIG_DIR/CLAUDE.md` | Shared preferences, written only if absent |
 | `$CODEX_HOME/config.toml` | [Codex reasoning defaults](../cloud/codex/config.toml), written only if absent |
-| `$CODEX_HOME/hooks/rtk-codex.sh` | [rtk hook script for Codex](../home/dot_codex/hooks/executable_rtk-codex.sh), written only if absent |
-| `~/.agents/RTK.md` | [rtk troubleshooting notes](../home/dot_agents/private_RTK.md), written only if absent |
+| `$CODEX_HOME/hooks/rtk-codex.sh` | [rtk hook script for Codex](../home/.codex/hooks/rtk-codex.sh), written only if absent |
+| `~/.agents/RTK.md` | [rtk troubleshooting notes](../home/.agents/RTK.md), written only if absent |
 | `~/.local/bin/rtk` | Link to [rtk](https://github.com/rtk-ai/rtk), pinned in mise |
 | `$XDG_DATA_HOME/dotfiles-agent-cloud` | The installed generation and its `current` link |
 | `<repository>/.claude/settings.local.json`, `<repository>/.codex/hooks.json` | rtk rewrite hooks for Claude Code and Codex, written only if absent and excluded from Git; see [Per-repository setup](#per-repository-setup) |
@@ -93,7 +93,7 @@ Start a new session and check:
 - The setup step shows `Agent cloud skills installed from <sha>`.
 - `/context` lists `/root/.claude/CLAUDE.md`.
 - Asking Claude which skills are available lists the repository skills, for example `typescript-best-practices`.
-- `rtk --version` prints the `rtk` version configured in [`home/dot_config/mise/config.toml`](../home/dot_config/mise/config.toml).
+- `rtk --version` prints the `rtk` version configured in [`home/.config/mise/config.toml`](../home/.config/mise/config.toml).
 - `git config --local user.email` in the repository prints `145091553+hayatosc@users.noreply.github.com`.
 - A plain `git status` run by Claude prints rtk's compact output, such as `* <branch>` followed by `clean — nothing to commit`.
 
@@ -174,7 +174,7 @@ The rtk `PreToolUse` entries live in [`shared/rtk_hook_claude.json`](../shared/r
 
 ## How it works
 
-One POSIX shell script resolves `main` to a commit with `git ls-remote`, downloads that commit's source, and downloads a checksum-pinned official mise tarball (kept in sync with `min_version` in [`home/dot_config/mise/config.toml`](../home/dot_config/mise/config.toml)), then reads `rtk` and external `[skills.*]` from `config.toml` and [`home/dot_config/mise/mise.lock`](../home/dot_config/mise/mise.lock). Set `DOTFILES_REF` to a full commit SHA to install a specific reviewed commit instead; CI uses this to test a pull request's own skills and lock. To freeze an environment, replace `main` in the URL with a reviewed commit SHA on `main` and run the script with `DOTFILES_REF` set to the same SHA.
+One POSIX shell script resolves `main` to a commit with `git ls-remote`, downloads that commit's source, and downloads a checksum-pinned official mise tarball (kept in sync with `min_version` in [`home/.config/mise/config.toml`](../home/.config/mise/config.toml)), then reads `rtk` and external `[skills.*]` from `config.toml` and [`home/.config/mise/mise.lock`](../home/.config/mise/mise.lock). Set `DOTFILES_REF` to a full commit SHA to install a specific reviewed commit instead; CI uses this to test a pull request's own skills and lock. To freeze an environment, replace `main` in the URL with a reviewed commit SHA on `main` and run the script with `DOTFILES_REF` set to the same SHA.
 
 The script extracts only `rtk` and the `[skills.*]` declarations and their `mise.lock` entries into a throwaway project, then runs `mise install` and `mise skills sync` with `MISE_LOCKED=1`, so an unpinned entry fails the install. Linked skills are copied out of mise's data directory, `rtk` is copied via `mise which rtk`, local skills are added beside them, and the installed commit is recorded in `SOURCE_REF`.
 
@@ -190,7 +190,7 @@ Once installation succeeds, the `current` symlink switches atomically, missing s
 
 This deliberately does not provide a transactional multi-file publisher, a custom ownership database, or tamper detection for locally edited generations. Do not edit installed generations; change the source instead. A disk error or hard interruption during final publication can leave partially created links/config; rerun after fixing the error. A stale `dotfiles-agent-cloud/lock` directory after SIGKILL must be removed only after confirming no installation is running.
 
-`rtk` and external skill versions, URLs, and checksums come from [`home/dot_config/mise/config.toml`](../home/dot_config/mise/config.toml) and [`home/dot_config/mise/mise.lock`](../home/dot_config/mise/mise.lock), so updating them there updates the cloud installer and workflows together. The mise version and its checksums are pinned in the installer and must be updated together with `min_version`.
+`rtk` and external skill versions, URLs, and checksums come from [`home/.config/mise/config.toml`](../home/.config/mise/config.toml) and [`home/.config/mise/mise.lock`](../home/.config/mise/mise.lock), so updating them there updates the cloud installer and workflows together. The mise version and its checksums are pinned in the installer and must be updated together with `min_version`.
 
 ## Verification
 

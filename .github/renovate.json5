@@ -80,7 +80,6 @@
       description: "Group Language Servers (minor and patch)",
       matchDepNames: [
         "npm:bash-language-server",
-        "npm:typescript-language-server",
         "npm:vscode-langservers-extracted",
         "npm:yaml-language-server",
         "go:golang.org/x/tools/gopls",

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import fastExtension from "../home/dot_pi/agent/extensions/fast.ts";
+import fastExtension from "../home/.pi/agent/extensions/fast.ts";
 
 function loadExtension(provider = "openai") {
   const handlers = new Map();

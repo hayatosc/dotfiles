@@ -5,13 +5,13 @@
 | Surface | Source | Use |
 |---|---|---|
 | Repository instructions | `AGENTS.md` | Edit locations and `mise dotfiles` deployment |
-| Shared preferences | `home/dot_agents/AGENTS.md` | Language, local tools, authorization, and completion |
+| Shared preferences | `home/.agents/AGENTS.md` | Language, local tools, authorization, and completion |
 | rtk rewrite hooks | `shared/rtk_hook_*.json` | Included in `shared/claude-settings.json` / `shared/codex-hooks.json` and by the [cloud installer](agent-cloud.md#rtk-hooks) |
-| Self-authored skills | `skills/<name>/SKILL.md` (declared via `path:` in `home/dot_config/mise/config.toml`) | Task-specific routing and completion contracts |
+| Self-authored skills | `skills/<name>/SKILL.md` (declared via `path:` in `home/.config/mise/config.toml`) | Task-specific routing and completion contracts |
 | Supporting knowledge | `skills/<name>/references/` and `assets/` | Examples and details loaded on demand for the selected task |
-| External skills | `[skills.*]` in `home/dot_config/mise/config.toml`, locked in `mise.lock` | Pinned to full commit SHAs; mise fetches them, installed copies are not source files |
+| External skills | `[skills.*]` in `home/.config/mise/config.toml`, locked in `mise.lock` | Pinned to full commit SHAs; mise fetches them, installed copies are not source files |
 
-Chezmoi's `symlink_*` templates link `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, and `~/.pi/agent/AGENTS.md` to `~/.agents/AGENTS.md`. The corresponding skill links point to `~/.agents/skills/`.
+`[dotfiles]` entries in `home/.config/mise/config.toml` symlink `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`, `~/.gemini/GEMINI.md`, and `~/.pi/agent/AGENTS.md` to `~/.agents/AGENTS.md`. `scripts/link-agent-dirs.sh` links the corresponding `skills` directories to `~/.agents/skills/`.
 
 ## Deployment
 
@@ -25,7 +25,7 @@ Edit `home/.pi/agent/settings.json` directly (it is symlinked to `~/.pi/agent/se
 
 ### Language servers
 
-Pi uses TypeScript 7's native LSP (`tsc --lsp --stdio`), not `typescript-language-server` and `tsserver`. TypeScript is installed and versioned globally by `home/dot_config/mise/config.toml` and its lockfile. Pi runs `mise exec -- tsc --lsp --stdio` to resolve the configured compiler even in already-running shells, without duplicating its version in Pi settings. A project-local mise override takes precedence over the global version and must also provide the native LSP. The obsolete `typescript-language-server` package is no longer managed or required.
+Pi uses TypeScript 7's native LSP (`tsc --lsp --stdio`), not `typescript-language-server` and `tsserver`. TypeScript is installed and versioned globally by `home/.config/mise/config.toml` and its lockfile. Pi runs `mise exec -- tsc --lsp --stdio` to resolve the configured compiler even in already-running shells, without duplicating its version in Pi settings. A project-local mise override takes precedence over the global version and must also provide the native LSP. The obsolete `typescript-language-server` package is no longer managed or required.
 
 Bash diagnostics require ShellCheck in addition to `bash-language-server`; both are managed by mise. Rust analysis requires matching standard-library sources (`rustup component add rust-src` for the active toolchain). If rustup reports a file conflict, preserve the existing source tree before repairing it rather than overwriting it blindly.
 
@@ -35,7 +35,7 @@ After changing LSP definitions, run `/reload` in Pi. An instance that failed bef
 
 Validate the local RTK hook with Node.js 22.18+ and RTK on `PATH`: `node --test tests/test_pi_rtk.mjs`. To regenerate it, run `rtk init --agent pi --global --hook-only` in a disposable HOME before copying it into the source tree; do not run the initializer against the deployed file.
 
-The local `home/dot_pi/agent/extensions/fast.ts` extension adds `/fast` (toggle) and `/fast on|off|status` for the `openai` and legacy `openai-codex` providers. Other providers produce an error. Fast mode requests `service_tier: "priority"` without changing authentication or reasoning effort; backend support is still required and Pi's cost estimate may not reflect the higher tier. It starts disabled and resets on session start or model selection. Turning it off stops the extension's override; any service tier configured elsewhere still applies. Reload Pi after deployment. Validate with `node --test tests/test_pi_fast.mjs` (Node.js 22.18+).
+The local `home/.pi/agent/extensions/fast.ts` extension adds `/fast` (toggle) and `/fast on|off|status` for the `openai` and legacy `openai-codex` providers. Other providers produce an error. Fast mode requests `service_tier: "priority"` without changing authentication or reasoning effort; backend support is still required and Pi's cost estimate may not reflect the higher tier. It starts disabled and resets on session start or model selection. Turning it off stops the extension's override; any service tier configured elsewhere still applies. Reload Pi after deployment. Validate with `node --test tests/test_pi_fast.mjs` (Node.js 22.18+).
 
 `scripts/install-pi-packages.sh` (invoked by `mise run install-pi-packages`) runs `pi update --extensions --no-approve` when `settings.json` changes. It installs/reconciles global packages without loading project-local packages. Unversioned packages update to the latest release when the script runs. If Pi is unavailable, installation is skipped; apply again after installing Pi.
 
@@ -73,4 +73,4 @@ Follow the [Agent Skills specification & best practices](https://agentskills.io/
 
 ## RTK
 
-RTK hooks filter supported command output. Use `rtk gain` for usage information or `rtk proxy <command>` when unfiltered output is needed. See [the local RTK reference](../home/dot_agents/private_RTK.md) for hook troubleshooting.
+RTK hooks filter supported command output. Use `rtk gain` for usage information or `rtk proxy <command>` when unfiltered output is needed. See [the local RTK reference](../home/.agents/RTK.md) for hook troubleshooting.

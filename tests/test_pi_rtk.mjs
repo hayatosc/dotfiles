@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
-import rtkExtension from "../home/dot_pi/agent/extensions/rtk.ts";
+import rtkExtension from "../home/.pi/agent/extensions/rtk.ts";
 
 async function loadExtension(rewrite) {
   const handlers = new Map();
