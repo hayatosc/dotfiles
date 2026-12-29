@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "effortLevel": "high",
+  "enabledPlugins": {
+    "code-review@claude-plugins-official": true,
+    "gopls-lsp@claude-plugins-official": true,
+    "rust-analyzer-lsp@claude-plugins-official": true,
+    "security-guidance@claude-plugins-official": true,
+    "typescript-lsp@claude-plugins-official": true
+  },
+  "hooks": {
+    "PreToolUse": [
+      { "hooks": [ { "command": "command -v rtk >/dev/null && rtk hook claude || true", "type": "command" } ], "matcher": "Bash" }
+    ]
+  },
+  "mcpServers": {
+    "claude_ai_Context7": {
+      "disabled": true
+    },
+    "claude_ai_Gmail": {
+      "disabled": true
+    },
+    "claude_ai_Google_Calendar": {
+      "disabled": true
+    },
+    "claude_ai_Notion": {
+      "disabled": true
+    }
+  },
+  "model": "claude-opus-5-6",
+  "permissions": {
+    "allow": [],
+    "defaultMode": "auto",
+    "deny": [
+      "Read(.env)",
+      "Read(.env.*)",
+      "Bash(sudo *)",
+      "Bash(chmod 777 *)",
+      "Bash(npm install -g *)",
+      "Bash(git config *)",
+      "Bash(gh repo delete:*)"
+    ]
+  },
+  "skipAutoPermissionPrompt": true,
+  "skipDangerousModePermissionPrompt": true,
+  "statusLine": {
+    "command": "bun run ~/.claude/scripts/statusline.ts",
+    "type": "command"
+  },
+  "tui": "fullscreen"
+}

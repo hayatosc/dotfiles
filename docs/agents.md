@@ -4,9 +4,9 @@
 
 | Surface | Source | Use |
 |---|---|---|
-| Repository instructions | `AGENTS.md` | Edit locations and chezmoi deployment |
+| Repository instructions | `AGENTS.md` | Edit locations and `mise dotfiles` deployment |
 | Shared preferences | `home/dot_agents/AGENTS.md` | Language, local tools, authorization, and completion |
-| rtk rewrite hooks | `home/.chezmoitemplates/rtk_hook_*.json` | Included by the Claude Code and Codex hook templates and by the [cloud installer](agent-cloud.md#rtk-hooks) |
+| rtk rewrite hooks | `shared/rtk_hook_*.json` | Included in `shared/claude-settings.json` / `shared/codex-hooks.json` and by the [cloud installer](agent-cloud.md#rtk-hooks) |
 | Self-authored skills | `skills/<name>/SKILL.md` (declared via `path:` in `home/dot_config/mise/config.toml`) | Task-specific routing and completion contracts |
 | Supporting knowledge | `skills/<name>/references/` and `assets/` | Examples and details loaded on demand for the selected task |
 | External skills | `[skills.*]` in `home/dot_config/mise/config.toml`, locked in `mise.lock` | Pinned to full commit SHAs; mise fetches them, installed copies are not source files |
@@ -15,13 +15,13 @@ Chezmoi's `symlink_*` templates link `~/.claude/CLAUDE.md`, `~/.codex/AGENTS.md`
 
 ## Deployment
 
-`home/` is chezmoi's source root; `skills/` is outside it. After source edits, inspect `chezmoi status` and run `chezmoi apply --force`. If unrelated destination drift exists, pass the affected target paths to apply rather than overwriting it.
+`home/` contains dotfiles with real filenames deployed via `mise dotfiles` (`home/.config/mise/config.toml`); `skills/` is outside it. After source edits, inspect `mise run dot-diff` and run `mise run dot-apply`.
 
-mise (`skills.auto_sync`, `skills.prune`) links both external skills and self-authored `path:` skills into `~/.agents/skills/` on `mise install` and `mise skills sync --global --prune`. [The sync script](../home/.chezmoiscripts/run_onchange_after_link-skills.sh.tmpl) triggers `mise skills sync --global --prune` when `config.toml` changes. Update external skills with `mise skills upgrade` and keep SHA pins in `config.toml`.
+mise (`skills.auto_sync`, `skills.prune`) links both external skills and self-authored `path:` skills into `~/.agents/skills/` on `mise install` and `mise skills sync --global --prune`. `mise run link-skills` runs `mise skills sync --global --prune` during bootstrap and `dot-apply`. Update external skills with `mise skills upgrade` and keep SHA pins in `config.toml`.
 
 ## Pi
 
-After changing settings in Pi, use `chezmoi add ~/.pi/agent/settings.json` to capture them; otherwise apply restores the repository version. Pi discovers `~/.agents/skills/` directly, so no skill symlink is needed.
+Edit `home/.pi/agent/settings.json` directly (it is symlinked to `~/.pi/agent/settings.json`). Pi discovers `~/.agents/skills/` directly, so no skill symlink is needed.
 
 ### Language servers
 
@@ -37,9 +37,9 @@ Validate the local RTK hook with Node.js 22.18+ and RTK on `PATH`: `node --test 
 
 The local `home/dot_pi/agent/extensions/fast.ts` extension adds `/fast` (toggle) and `/fast on|off|status` for the `openai` and legacy `openai-codex` providers. Other providers produce an error. Fast mode requests `service_tier: "priority"` without changing authentication or reasoning effort; backend support is still required and Pi's cost estimate may not reflect the higher tier. It starts disabled and resets on session start or model selection. Turning it off stops the extension's override; any service tier configured elsewhere still applies. Reload Pi after deployment. Validate with `node --test tests/test_pi_fast.mjs` (Node.js 22.18+).
 
-`home/.chezmoiscripts/run_onchange_after_install-pi-packages.sh.tmpl` runs `pi update --extensions --no-approve` after apply when the package list or Pi executable path changes. It installs/reconciles global packages without loading project-local packages. Unversioned packages update to the latest release when the script runs. If Pi is unavailable, installation is skipped; apply again after installing Pi.
+`scripts/install-pi-packages.sh` (invoked by `mise run install-pi-packages`) runs `pi update --extensions --no-approve` when `settings.json` changes. It installs/reconciles global packages without loading project-local packages. Unversioned packages update to the latest release when the script runs. If Pi is unavailable, installation is skipped; apply again after installing Pi.
 
-Do not add `auth.json`, `sessions/`, installed packages (`npm/`), provider caches, or extension runtime state such as `claude-bridge.json` to chezmoi. Authentication remains local to each machine. On a new machine, install Pi, apply configuration, then authenticate the providers you use.
+`sessions/`, installed packages (`npm/`), provider caches, and extension runtime state such as `claude-bridge.json` are not managed here. `auth.json` is merged from `shared/pi-auth-base.json` (`merge = true`) and `shared/pi-auth-defaults.json` (`merge = "missing"` so refreshed `expires` values are preserved).
 
 ## Maintaining Prompts
 
@@ -69,7 +69,7 @@ Follow the [Agent Skills specification & best practices](https://agentskills.io/
 ### 3. Lifecycle, Evaluation & Hygiene
 
 - **Test trigger accuracy and output delta**: When creating or substantially editing a skill, test realistic prompts against `description` (should trigger / should not trigger) and compare with-skill vs. baseline outputs on real tasks before pruning rules.
-- **External vs. local registration**: Pin external skills to full commit SHAs in `home/dot_config/mise/config.toml` (locked in `mise.lock` with `blake3` checksums) and audit any bundled scripts, network calls, or prompt overrides before adding. Declare every self-authored `skills/<name>/SKILL.md` via `source = "path:~/.local/share/chezmoi/skills/<name>"` in `config.toml`; `tests/test_agent_cloud.py` guards 1-to-1 parity.
+- **External vs. local registration**: Pin external skills to full commit SHAs in `home/.config/mise/config.toml` (locked in `mise.lock` with `blake3` checksums) and audit any bundled scripts, network calls, or prompt overrides before adding. Declare every self-authored `skills/<name>/SKILL.md` via `source = "path:~/.dotfiles/skills/<name>"` in `config.toml`; `tests/test_agent_cloud.py` guards 1-to-1 parity.
 
 ## RTK
 

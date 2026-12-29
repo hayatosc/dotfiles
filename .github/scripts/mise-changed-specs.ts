@@ -5,8 +5,8 @@
 // conda: バックエンドは Renovate 非対応かつ CI での導入が不安定なため除外する。
 import { $ } from "bun";
 
-const CONFIG = "home/dot_config/mise/config.toml";
-const LOCK = "home/dot_config/mise/mise.lock";
+const CONFIG = "home/.config/mise/config.toml";
+const LOCK = "home/.config/mise/mise.lock";
 
 const base = process.env.BASE_SHA;
 if (!base) {

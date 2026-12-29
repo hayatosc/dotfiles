@@ -6,7 +6,7 @@ set -euo pipefail
 curl -q -fsSL https://raw.githubusercontent.com/hayatosc/dotfiles/main/scripts/install-agent-cloud.sh | sh
 ```
 
-This installs the repository's Agent Skills, rtk, and minimal cloud defaults into a Claude Code on the web or Codex cloud environment. It does not run chezmoi or apply workstation settings. Add the block above to the environment's **Setup script** (Claude Code) or **Install script** (Codex), as described per platform below.
+This installs the repository's Agent Skills, rtk, and minimal cloud defaults into a Claude Code on the web or Codex cloud environment. It does not apply workstation dotfiles. Add the block above to the environment's **Setup script** (Claude Code) or **Install script** (Codex), as described per platform below.
 
 Keep `pipefail`: a plain POSIX pipeline reports only the receiving shell's status, so a failed download could otherwise look successful. The installer wraps its commands in a function, so a truncated download does not start running, and its own downloads complete before any downloaded code executes.
 
@@ -26,7 +26,7 @@ Keep `pipefail`: a plain POSIX pipeline reports only the receiving shell's statu
 
 Defaults: `CODEX_HOME=~/.codex`, `CLAUDE_CONFIG_DIR=~/.claude`, `XDG_DATA_HOME=~/.local/share`.
 
-Files shared with the workstation come from `home/`, the chezmoi source. The instruction file is generated from [`home/dot_agents/AGENTS.md`](../home/dot_agents/AGENTS.md) without its `## Local Environment` section, followed by the [cloud notes](../cloud/session-notes.md). Keep that heading name when editing the shared file; a unit test guards it. Only cloud-specific content lives in [`cloud/`](../cloud): the cloud notes and the Codex seed config, whose reasoning defaults differ from the workstation's.
+Files shared with the workstation come from `home/`. The instruction file is generated from [`home/.agents/AGENTS.md`](../home/.agents/AGENTS.md) without its `## Local Environment` section, followed by the [cloud notes](../cloud/session-notes.md). Keep that heading name when editing the shared file; a unit test guards it. Only cloud-specific content lives in [`cloud/`](../cloud): the cloud notes and the Codex seed config, whose reasoning defaults differ from the workstation's.
 
 On the workstation a PreToolUse hook rewrites commands through rtk. Claude Code cloud sessions do not read `~/.claude/settings.json`, so the installer writes the hook into each repository's local agent settings instead (see [What Claude Code reads](#what-claude-code-reads) and [What Codex reads](#what-codex-reads)). Where no hook applies, the cloud notes tell the agent to prefix output-heavy commands with `rtk` itself.
 
@@ -158,7 +158,7 @@ Cloud agents commit with the platform's identity; Claude Code on the web, for ex
 
 ### rtk hooks
 
-The rtk `PreToolUse` entries live in [`home/.chezmoitemplates/rtk_hook_claude.json`](../home/.chezmoitemplates/rtk_hook_claude.json) and [`home/.chezmoitemplates/rtk_hook_codex.json`](../home/.chezmoitemplates/rtk_hook_codex.json). The workstation's `~/.claude/settings.json` and `~/.codex/hooks.json` templates include them, and the installer wraps each in a `{"hooks": {"PreToolUse": [...]}}` file per repository:
+The rtk `PreToolUse` entries live in [`shared/rtk_hook_claude.json`](../shared/rtk_hook_claude.json) and [`shared/rtk_hook_codex.json`](../shared/rtk_hook_codex.json). The workstation's `shared/claude-settings.json` and `shared/codex-hooks.json` include them, and the installer wraps each in a `{"hooks": {"PreToolUse": [...]}}` file per repository:
 
 | File | Agent | Runs |
 |---|---|---|
@@ -199,4 +199,4 @@ sh -n scripts/install-agent-cloud.sh
 python3 -m unittest discover -s tests -v
 ```
 
-The focused tests exercise the POSIX pipe entrypoint, `main` resolution and explicit refs, first install/rerun, generation pruning, instruction/config preservation for both agents, the rtk link, per-repository commit identity and rtk hooks, unrelated skills, collisions, CA forwarding, dependency/download/checksum failures, and redirected destinations in disposable homes. Python is test-only. CI also runs the real installer twice for the pull request's commit in an isolated HOME. Desktop chezmoi/mise behavior is unchanged.
+The focused tests exercise the POSIX pipe entrypoint, `main` resolution and explicit refs, first install/rerun, generation pruning, instruction/config preservation for both agents, the rtk link, per-repository commit identity and rtk hooks, unrelated skills, collisions, CA forwarding, dependency/download/checksum failures, and redirected destinations in disposable homes. Python is test-only. CI also runs the real installer twice for the pull request's commit in an isolated HOME. Desktop dotfiles/mise behavior is unchanged.

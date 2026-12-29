@@ -18,7 +18,7 @@
     "290341541+hayatosc-dotfiles-bot[bot]@users.noreply.github.com",
   ],
   mise: {
-    managerFilePatterns: ["^home/dot_config/mise/config\\.toml$"],
+    managerFilePatterns: ["^home/\\.config/mise/config\\.toml$"],
   },
   // Mend ホスト型では mise config を trust できず Renovate 内の `mise lock` が
   // 失敗する (mise 子プロセスに CI / MISE_TRUSTED_CONFIG_PATHS を渡せないため)。
@@ -97,7 +97,7 @@
       description: "Group external mise agent skills (weekly, manual review)",
       matchManagers: ["custom.regex"],
       matchDatasources: ["git-refs"],
-      matchFileNames: ["home/dot_config/mise/config.toml"],
+      matchFileNames: ["home/.config/mise/config.toml"],
       groupName: "mise-skills",
       schedule: ["before 9am on monday"],
       automerge: false,
@@ -106,7 +106,7 @@
   customManagers: [
     {
       customType: "regex",
-      managerFilePatterns: ["^home/dot_config/mise/config\\.toml$"],
+      managerFilePatterns: ["^home/\\.config/mise/config\\.toml$"],
       matchStrings: [
         "moonbit\\s*=\\s*\"(?<currentValue>[^\"]+)\"",
       ],
@@ -118,7 +118,7 @@
     {
       customType: "regex",
       description: "Update mise external agent skills pinned to full GitHub commit SHAs",
-      managerFilePatterns: ["^home/dot_config/mise/config\\.toml$"],
+      managerFilePatterns: ["^home/\\.config/mise/config\\.toml$"],
       matchStrings: [
         '\\[skills\\.[^\\]]+\\]\\s*\\n\\s*source\\s*=\\s*"github:(?<depName>[^"]+)"\\s*\\n(?:\\s*path\\s*=\\s*"[^"]+"\\s*\\n)?\\s*ref\\s*=\\s*"(?<currentDigest>[a-f0-9]{40})"',
       ],

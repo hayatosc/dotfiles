@@ -21,8 +21,7 @@ jobs:
   install:
     runs-on: ubuntu-latest
     env:
-      # chezmoi のソースパスにある mise 設定を global config として使わせる
-      MISE_GLOBAL_CONFIG_FILE: ${{ github.workspace }}/home/dot_config/mise/config.toml
+      MISE_GLOBAL_CONFIG_FILE: ${{ github.workspace }}/home/.config/mise/config.toml
       MISE_EXPERIMENTAL: "1"
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       MISE_GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -35,25 +34,16 @@ jobs:
       - name: Read mise version
         id: mise-version
         run: |
-          version=$(awk -F'"' '/^min_version[[:space:]]*=/ { print $2; exit }' home/dot_config/mise/config.toml)
+          version=$(awk -F'"' '/^min_version[[:space:]]*=/ { print $2; exit }' home/.config/mise/config.toml)
           version=${version#v}
-          test -n "$version" || { echo 'missing min_version in home/dot_config/mise/config.toml' >&2; exit 1; }
+          test -n "$version" || { echo 'missing min_version in home/.config/mise/config.toml' >&2; exit 1; }
           echo "version=$version" >> "$GITHUB_OUTPUT"
 
       - uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           install: false
-          # Match mise-lock.yml and min_version in home/dot_config/mise/config.toml.
+          # Match mise-lock.yml and min_version in home/.config/mise/config.toml.
           version: ${{ steps.mise-version.outputs.version }}
-
-      - name: Copy dot_mise to .mise
-        run: |
-          # mise refuses to read lockfile sidecars through a symlinked .mise, so
-          # copy the directory the same way mise-lock.yml does.
-          rm -rf home/dot_config/mise/.mise
-          if [ -d home/dot_config/mise/dot_mise ]; then
-            cp -a home/dot_config/mise/dot_mise home/dot_config/mise/.mise
-          fi
 
       - name: Install changed tools
         env:

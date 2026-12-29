@@ -5,17 +5,29 @@
 ## Prerequirements
 
 - git
-- chezmoi
 - zsh
 - mise
 
 ## Install
 
+```sh
+mise bootstrap \
+  --from https://github.com/hayatosc/dotfiles.git \
+  --from-dir ~/.dotfiles \
+  --config-dir home/.config/mise
 ```
-chezmoi init https://github.com/hayatosc/dotfiles
-chezmoi apply
 
-mise install
+## Update
+
+```sh
+mise run dot-update
+```
+
+Preview or apply local edits without pulling:
+
+```sh
+mise run dot-diff
+mise run dot-apply
 ```
 
 ## Docs

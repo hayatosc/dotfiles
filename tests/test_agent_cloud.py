@@ -47,18 +47,18 @@ class InstallerTests(unittest.TestCase):
                     "DOTFILES_REF", "REQUESTS_CA_BUNDLE"):
             self.env.pop(key, None)
         self.source_files = {
-            "home/dot_config/mise/config.toml": (
+            "home/.config/mise/config.toml": (
                 '[tools]\n'
                 'bat = "1"\n'
                 'rtk = "v0.99.0"\n\n'
                 '[skills.yomiyasu]\n'
                 'source = "github:o/r"\n\n'
                 '[skills.local]\n'
-                'source = "path:~/.local/share/chezmoi/skills/local"\n\n'
+                'source = "path:~/.dotfiles/skills/local"\n\n'
                 '[env]\n'
                 'A = "1"\n'
             ),
-            "home/dot_config/mise/mise.lock": (
+            "home/.config/mise/mise.lock": (
                 'lockfile_version = 6\n\n'
                 '[[skills.yomiyasu]]\n'
                 'commit = "abc"\n\n'
@@ -70,13 +70,13 @@ class InstallerTests(unittest.TestCase):
                 'url = "https://example.com/rtk.tar.gz"\n'
             ),
             "skills/local/SKILL.md": "local skill\n",
-            "home/dot_agents/AGENTS.md": "# Prefs\n\nshared\n\n## Local Environment\n\n- alias\n",
+            "home/.agents/AGENTS.md": "# Prefs\n\nshared\n\n## Local Environment\n\n- alias\n",
             "cloud/session-notes.md": "## Cloud Session\n",
             "cloud/codex/config.toml": "model_reasoning_effort = 'high'\n",
-            "home/.chezmoitemplates/rtk_hook_claude.json": '{"matcher": "Bash"}\n',
-            "home/.chezmoitemplates/rtk_hook_codex.json": '{"matcher": "exec"}\n',
-            "home/dot_codex/hooks/executable_rtk-codex.sh": "rtk codex fixture\n",
-            "home/dot_agents/private_RTK.md": "rtk notes\n",
+            "shared/rtk_hook_claude.json": '{"matcher": "Bash"}\n',
+            "shared/rtk_hook_codex.json": '{"matcher": "exec"}\n',
+            "home/.codex/hooks/rtk-codex.sh": "rtk codex fixture\n",
+            "home/.agents/RTK.md": "rtk notes\n",
         }
         self.bundle_source()
         self.mise = '''#!/bin/sh
@@ -315,10 +315,11 @@ cp "$src" "$last"
 
     def test_desktop_templates_include_shared_rtk_hooks(self):
         # The cloud hook files are built from the fragments the desktop configs render.
-        for template, fragment in (("home/dot_claude/private_settings.json.tmpl", "rtk_hook_claude.json"),
-                                   ("home/dot_codex/hooks.json.tmpl", "rtk_hook_codex.json")):
-            self.assertIn(f'{{{{ template "{fragment}" . }}}}', (ROOT / template).read_text())
-            json.loads((ROOT / "home/.chezmoitemplates" / fragment).read_text())
+        for config_path, fragment in (("shared/claude-settings.json", "rtk_hook_claude.json"),
+                                      ("shared/codex-hooks.json", "rtk_hook_codex.json")):
+            cfg = json.loads((ROOT / config_path).read_text())
+            hook = json.loads((ROOT / "shared" / fragment).read_text())
+            self.assertIn(hook, cfg["hooks"]["PreToolUse"])
 
     def test_identity_override_and_root(self):
         repo = self.root / "elsewhere"
@@ -345,7 +346,7 @@ cp "$src" "$last"
 
     def test_repository_instructions_keep_stripped_section(self):
         # The installer drops this workstation-only section by its exact heading.
-        text = (ROOT / "home/dot_agents/AGENTS.md").read_text()
+        text = (ROOT / "home/.agents/AGENTS.md").read_text()
         self.assertIn("\n## Local Environment\n", text)
 
     def test_collision_leaves_existing_deployment(self):
@@ -446,8 +447,8 @@ esac
         self.assertEqual(list(elsewhere.iterdir()), [])
 
     def test_missing_rtk_in_config_is_rejected(self):
-        self.source_files["home/dot_config/mise/config.toml"] = self.source_files[
-            "home/dot_config/mise/config.toml"
+        self.source_files["home/.config/mise/config.toml"] = self.source_files[
+            "home/.config/mise/config.toml"
         ].replace('rtk = "v0.99.0"\n', "", 1)
         self.bundle_source()
         result = self.run_install(False)
@@ -465,9 +466,9 @@ esac
         self.assertNotIn("rtk 0.", cloud_wf)
 
     def test_repo_mise_config_and_lock_provide_cloud_tools(self):
-        with (ROOT / "home/dot_config/mise/config.toml").open("rb") as f:
+        with (ROOT / "home/.config/mise/config.toml").open("rb") as f:
             config = tomllib.load(f)
-        with (ROOT / "home/dot_config/mise/mise.lock").open("rb") as f:
+        with (ROOT / "home/.config/mise/mise.lock").open("rb") as f:
             lock = tomllib.load(f)
 
         self.assertEqual(lock.get("lockfile_version"), 6)
@@ -502,7 +503,7 @@ esac
         repo_local_skills = {p.parent.name for p in (ROOT / "skills").glob("*/SKILL.md")}
         self.assertEqual(set(local_skills_cfg), repo_local_skills)
         for name, spec in local_skills_cfg.items():
-            self.assertEqual(spec, {"source": f"path:~/.local/share/chezmoi/skills/{name}"})
+            self.assertEqual(spec, {"source": f"path:~/.dotfiles/skills/{name}"})
         self.assertEqual(set(external_skills_cfg), set(skills_lock))
         for name, spec in external_skills_cfg.items():
             locked = skills_lock[name][0]

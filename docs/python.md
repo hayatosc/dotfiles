@@ -3,7 +3,7 @@
 This dotfiles repository implements a custom Python executable wrapper to seamlessly route python commands through `uv run` for robust environment isolation and project-local dependency resolution.
 
 The source files are located at:
-- [home/dot_local/bin/executable_python](file:///home/hayato/.local/share/chezmoi/home/dot_local/bin/executable_python) (symlinked to `/home/hayato/.local/bin/python` and `/home/hayato/.local/bin/python3`)
+- [home/.local/bin/python](file:///home/hayato/.dotfiles/home/.local/bin/python) (symlinked to `/home/hayato/.local/bin/python` and `/home/hayato/.local/bin/python3`)
 
 ---
 

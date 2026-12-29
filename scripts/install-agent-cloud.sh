@@ -80,8 +80,8 @@ main() (
     repo=$work/source
     mkdir "$repo"
     tar -xzf "$work/source.tar.gz" -C "$repo" --strip-components=1
-    mise_config=$repo/home/dot_config/mise/config.toml
-    mise_lock=$repo/home/dot_config/mise/mise.lock
+    mise_config=$repo/home/.config/mise/config.toml
+    mise_lock=$repo/home/.config/mise/mise.lock
     mise_url="https://github.com/jdx/mise/releases/download/v${mise_version}/mise-v${mise_version}-${mise_target}.tar.gz"
     fetch "$mise_url" "$work/mise.tar.gz"
     printf '%s  %s\n' "$mise_checksum" "$work/mise.tar.gz" | sha256sum -c -
@@ -167,12 +167,12 @@ main() (
     printf '%s\n' "$ref" > "$stage/SOURCE_REF"
     # Shared preferences without the workstation-only section, plus cloud notes.
     awk '/^## /{skip=($0 == "## Local Environment")} !skip' \
-        "$repo/home/dot_agents/AGENTS.md" > "$work/AGENTS.md"
+        "$repo/home/.agents/AGENTS.md" > "$work/AGENTS.md"
     cat "$repo/cloud/session-notes.md" >> "$work/AGENTS.md"
     # Repository-local hook files wrap the rtk entries shared with the desktop templates.
     for agent in $target_agents; do
         printf '{ "hooks": { "PreToolUse": [ %s ] } }\n' \
-            "$(cat "$repo/home/.chezmoitemplates/rtk_hook_$agent.json")" > "$work/hooks.$agent.json"
+            "$(cat "$repo/shared/rtk_hook_$agent.json")" > "$work/hooks.$agent.json"
     done
     # Preflight every name before publishing. Only our exact link is replaceable.
     preflight() {
@@ -206,7 +206,7 @@ main() (
         *" codex "*)
             seed "$work/AGENTS.md" "$codex/AGENTS.md"
             seed "$repo/cloud/codex/config.toml" "$codex/config.toml"
-            seed "$repo/home/dot_codex/hooks/executable_rtk-codex.sh" "$codex/hooks/rtk-codex.sh"
+            seed "$repo/home/.codex/hooks/rtk-codex.sh" "$codex/hooks/rtk-codex.sh"
             ;;
     esac
     case " $target_agents " in
@@ -214,7 +214,7 @@ main() (
             seed "$work/AGENTS.md" "$claude/CLAUDE.md"
             ;;
     esac
-    seed "$repo/home/dot_agents/private_RTK.md" "$HOME/.agents/RTK.md"
+    seed "$repo/home/.agents/RTK.md" "$HOME/.agents/RTK.md"
     ln -s "$stage" "$data/lock/current"
     mv -Tf "$data/lock/current" "$data/current"
     live=$stage

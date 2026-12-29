@@ -8,9 +8,10 @@ on:
       - tests/test_html_artifacts.py
       - cloud/**
       - skills/**
-      - home/dot_agents/AGENTS.md
-      - home/dot_config/mise/config.toml
-      - home/dot_config/mise/mise.lock
+      - home/.agents/AGENTS.md
+      - home/.config/mise/config.toml
+      - home/.config/mise/mise.lock
+      - shared/rtk_hook_*.json
       - .github/workflows/agent-cloud.yml
   workflow_dispatch:
 
@@ -72,7 +73,7 @@ jobs:
             (sec == "[tools.rtk]" || sec == "[tools.\"rtk\"]") && /^[[:space:]]*version[[:space:]]*=/ {
               v = $0; sub(/^[^"]*"/, "", v); sub(/".*$/, "", v); print v; exit
             }
-          ' home/dot_config/mise/config.toml)
+          ' home/.config/mise/config.toml)
           expected_rtk=${expected_rtk#v}
           test -n "$expected_rtk"
           test "$("$HOME/.local/bin/rtk" --version)" = "rtk $expected_rtk"
@@ -82,7 +83,7 @@ jobs:
           test -f "$HOME/.agents/RTK.md"
           for pair in claude:.claude/settings.local.json codex:.codex/hooks.json; do
             file=${pair#*:}
-            test "$(jq -c . "$file")" = "$(jq -c '{hooks: {PreToolUse: [.]}}' "home/.chezmoitemplates/rtk_hook_${pair%%:*}.json")"
+            test "$(jq -c . "$file")" = "$(jq -c '{hooks: {PreToolUse: [.]}}' "shared/rtk_hook_${pair%%:*}.json")"
             git check-ignore -q "$file"
             test "$(grep -cx "/$file" .git/info/exclude)" -eq 1
           done
