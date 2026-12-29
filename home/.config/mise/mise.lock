@@ -12463,7 +12463,7 @@ url_api = "https://api.github.com/repos/jesseduffield/lazygit/releases/assets/87
 
 [[tools.ni]]
 version = "30.7.0"
-aube = { path = ".mise/locks/ni/30.7.0", digest = "sha256:de26637f275928bba0509ebf2b42ffaa17d933790fd13f82f4d3d1fe20fea658" }
+aube = { path = "locks/ni/30.7.0", digest = "sha256:de26637f275928bba0509ebf2b42ffaa17d933790fd13f82f4d3d1fe20fea658" }
 backend = "npm:@antfu/ni"
 specifiers = ["30.7.0"]
 
@@ -12521,7 +12521,7 @@ url = "https://nodejs.org/dist/v24.24.0/node-v24.24.0-win-x64.zip"
 
 [[tools."npm:@opencode/cli"]]
 version = "2.6.7"
-aube = { path = ".mise/locks/npm-opencode-cli/2.6.7", digest = "sha256:4058079c58ca236600c9ce6ba54cd45f2804036d10158a1026827871ca00caee" }
+aube = { path = "locks/npm-opencode-cli/2.6.7", digest = "sha256:4058079c58ca236600c9ce6ba54cd45f2804036d10158a1026827871ca00caee" }
 backend = "npm:@opencode/cli"
 specifiers = ["2.6.7"]
 
@@ -12530,13 +12530,13 @@ repository = "github.com/anomalyco/opencode"
 
 [[tools."npm:@xai-official/grok"]]
 version = "1.0.120"
-aube = { path = ".mise/locks/npm-xai-official-grok/1.0.120", digest = "sha256:f2660f91f3e18eb205f7443f2cb52fd012d5e233d5ebee4a2c68a4a10e099f9f" }
+aube = { path = "locks/npm-xai-official-grok/1.0.120", digest = "sha256:f2660f91f3e18eb205f7443f2cb52fd012d5e233d5ebee4a2c68a4a10e099f9f" }
 backend = "npm:@xai-official/grok"
 specifiers = ["1.0.120"]
 
 [[tools."npm:acpx"]]
 version = "0.27.4"
-aube = { path = ".mise/locks/npm-acpx/0.27.4", digest = "sha256:8285bcb0d9d6119e048f663285e37dc53e473eb18087258c28fb552709962337" }
+aube = { path = "locks/npm-acpx/0.27.4", digest = "sha256:8285bcb0d9d6119e048f663285e37dc53e473eb18087258c28fb552709962337" }
 backend = "npm:acpx"
 specifiers = ["0.27.4"]
 
@@ -12545,7 +12545,7 @@ repository = "github.com/openclaw/acpx"
 
 [[tools."npm:agent-browser"]]
 version = "0.45.1"
-aube = { path = ".mise/locks/npm-agent-browser/0.45.1", digest = "sha256:9abfff86600d1185c20bd9908b127a19179cbc61decc2d30f440079b920b45e5" }
+aube = { path = "locks/npm-agent-browser/0.45.1", digest = "sha256:9abfff86600d1185c20bd9908b127a19179cbc61decc2d30f440079b920b45e5" }
 backend = "npm:agent-browser"
 specifiers = ["0.45.1"]
 
@@ -12554,25 +12554,25 @@ repository = "github.com/vercel-labs/agent-browser"
 
 [[tools."npm:bash-language-server"]]
 version = "5.8.1"
-aube = { path = ".mise/locks/npm-bash-language-server/5.8.1", digest = "sha256:c211b6123e6e8967e02b459ea1721e5bb36cd9f4c200f2523ae1339118087bfa" }
+aube = { path = "locks/npm-bash-language-server/5.8.1", digest = "sha256:c211b6123e6e8967e02b459ea1721e5bb36cd9f4c200f2523ae1339118087bfa" }
 backend = "npm:bash-language-server"
 specifiers = ["5.8.1"]
 
 [[tools."npm:typescript"]]
 version = "7.1.2"
-aube = { path = ".mise/locks/npm-typescript/7.1.2", digest = "sha256:0b55d5da4fc13e60abde9157379855fd7f019bc1e00b5efe783bbf1bd64dd964" }
+aube = { path = "locks/npm-typescript/7.1.2", digest = "sha256:0b55d5da4fc13e60abde9157379855fd7f019bc1e00b5efe783bbf1bd64dd964" }
 backend = "npm:typescript"
 specifiers = ["7.1.2"]
 
 [[tools."npm:vscode-langservers-extracted"]]
 version = "4.10.0"
-aube = { path = ".mise/locks/npm-vscode-langservers-extracted/4.10.0", digest = "sha256:cfcde76c1138b72ec42fbaa9ffa06cc0e4a64bb3343ae5399e3a54d8b9a15de6" }
+aube = { path = "locks/npm-vscode-langservers-extracted/4.10.0", digest = "sha256:cfcde76c1138b72ec42fbaa9ffa06cc0e4a64bb3343ae5399e3a54d8b9a15de6" }
 backend = "npm:vscode-langservers-extracted"
 specifiers = ["4.10.0"]
 
 [[tools."npm:yaml-language-server"]]
 version = "2.0.0"
-aube = { path = ".mise/locks/npm-yaml-language-server/2.0.0", digest = "sha256:4668794d463742e870107228fb3632e3e0221e9fdf2bc4768cca7553bfd1a7e5" }
+aube = { path = "locks/npm-yaml-language-server/2.0.0", digest = "sha256:4668794d463742e870107228fb3632e3e0221e9fdf2bc4768cca7553bfd1a7e5" }
 backend = "npm:yaml-language-server"
 specifiers = ["2.0.0"]
 
@@ -12723,7 +12723,7 @@ provenance = "github-attestations"
 
 [[tools.portless]]
 version = "0.19.0"
-aube = { path = ".mise/locks/portless/0.19.0", digest = "sha256:9a5b249bd93b961d4eec4b204f54d47034793df23e70a33b333c8e1d80ca20c4" }
+aube = { path = "locks/portless/0.19.0", digest = "sha256:9a5b249bd93b961d4eec4b204f54d47034793df23e70a33b333c8e1d80ca20c4" }
 backend = "npm:portless"
 specifiers = ["0.19.0"]
 
