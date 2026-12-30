@@ -12529,10 +12529,10 @@ specifiers = ["2.6.7"]
 repository = "github.com/anomalyco/opencode"
 
 [[tools."npm:@xai-official/grok"]]
-version = "1.0.120"
-aube = { path = "locks/npm-xai-official-grok/1.0.120", digest = "sha256:f2660f91f3e18eb205f7443f2cb52fd012d5e233d5ebee4a2c68a4a10e099f9f" }
+version = "1.0.121"
+aube = { path = "locks/npm-xai-official-grok/1.0.121", digest = "sha256:5109625d903eef0a6e4e2bea153a760491b71de69303f480fe592a8981ced72f" }
 backend = "npm:@xai-official/grok"
-specifiers = ["1.0.120"]
+specifiers = ["1.0.121"]
 
 [[tools."npm:acpx"]]
 version = "0.27.4"
