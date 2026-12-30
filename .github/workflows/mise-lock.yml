@@ -69,7 +69,7 @@ jobs:
           MISE_FETCH_REMOTE_VERSIONS_TIMEOUT: 30s
           REPO: ${{ github.repository }}
           BRANCH: ${{ github.ref_name }}
-          FILES: home/.config/mise/mise.lock home/.config/mise/.mise
+          FILES: home/.config/mise/mise.lock home/.config/mise/locks
           MESSAGE: "chore(mise): update mise.lock"
           REGENERATE_CMD: |
             set -o pipefail
