@@ -3,7 +3,7 @@ set -euo pipefail
 
 src="${CHEZMOI_SOURCE_DIR:-$HOME/.local/share/chezmoi}"
 dst="${DOTFILES_DIR:-$HOME/.dotfiles}"
-repo="https://github.com/hayatosc/dotfiles.git"
+repo=""
 dry_run=0
 remove_chezmoi=0
 
@@ -23,7 +23,7 @@ Options:
       --remove-chezmoi  Remove ~/.local/bin/chezmoi, ~/.config/chezmoi, and home/.chezmoidata after success
       --src <DIR>       Source chezmoi directory (default: $CHEZMOI_SOURCE_DIR or ~/.local/share/chezmoi)
       --dst <DIR>       Target dotfiles directory (default: $DOTFILES_DIR or ~/.dotfiles)
-      --repo <URL>      Repository URL for mise bootstrap --from
+      --repo <URL>      Repository URL for mise bootstrap --from (default: checkout origin)
   -h, --help            Show this help message
 EOF
 }
@@ -80,6 +80,15 @@ elif [ -d "$dst" ]; then
     [ -f "$dst/home/.config/mise/config.toml" ] || die "expected $dst/home/.config/mise/config.toml"
 else
     die "source directory not found: $src"
+fi
+
+if [ -z "$repo" ]; then
+    repo_dir="$src"
+    if [ "$need_move" -eq 0 ]; then
+        repo_dir="$dst"
+    fi
+    repo="$(git -C "$repo_dir" remote get-url origin 2>/dev/null || true)"
+    repo="${repo:-https://github.com/hayatosc/dotfiles.git}"
 fi
 
 need_backup_mise=0
