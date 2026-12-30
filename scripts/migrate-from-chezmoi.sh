@@ -5,7 +5,7 @@ src="${CHEZMOI_SOURCE_DIR:-$HOME/.local/share/chezmoi}"
 dst="${DOTFILES_DIR:-$HOME/.dotfiles}"
 repo=""
 dry_run=0
-remove_chezmoi=0
+remove_chezmoi=1
 
 die() {
     printf 'dot-migrate: %s\n' "$*" >&2
@@ -20,7 +20,7 @@ Migrate an existing chezmoi checkout to the mise dotfiles layout.
 
 Options:
   -n, --dry-run         Print the planned migration steps without changing anything
-      --remove-chezmoi  Remove ~/.local/bin/chezmoi, ~/.config/chezmoi, and home/.chezmoidata after success
+      --remove-chezmoi  Remove chezmoi artifacts, empty home/dot_config, and backup after success (default)
       --src <DIR>       Source chezmoi directory (default: $CHEZMOI_SOURCE_DIR or ~/.local/share/chezmoi)
       --dst <DIR>       Target dotfiles directory (default: $DOTFILES_DIR or ~/.dotfiles)
       --repo <URL>      Repository URL for mise bootstrap --from (default: checkout origin)
@@ -124,7 +124,11 @@ if [ "$dry_run" -eq 1 ]; then
     echo "  mise bootstrap --from $repo --from-dir $dst --config-dir home/.config/mise --yes --force-dotfiles"
     if [ "$remove_chezmoi" -eq 1 ]; then
         echo "  rm -f $HOME/.local/bin/chezmoi"
-        echo "  rm -rf $HOME/.config/chezmoi $dst/home/.chezmoidata"
+        echo "  rm -rf $HOME/.config/chezmoi $HOME/.cache/chezmoi $dst/home/.chezmoidata"
+        echo "  find $dst/home/dot_config -depth -type d -empty -delete"
+        if [ -n "$backup_dir" ]; then
+            echo "  rm -rf $backup_dir"
+        fi
     fi
     exit 0
 fi
@@ -169,14 +173,23 @@ succeeded=1
 
 if [ "$remove_chezmoi" -eq 1 ]; then
     rm -f "$HOME/.local/bin/chezmoi"
-    rm -rf "$HOME/.config/chezmoi" "$dst/home/.chezmoidata"
-    echo "dot-migrate: removed chezmoi binary, ~/.config/chezmoi, and $dst/home/.chezmoidata"
+    rm -rf "$HOME/.config/chezmoi" "$HOME/.cache/chezmoi" "$dst/home/.chezmoidata"
+    if [ -d "$dst/home/dot_config" ]; then
+        find "$dst/home/dot_config" -depth -type d -empty -delete
+    fi
+    if [ -n "$backup_dir" ]; then
+        rm -rf "$backup_dir"
+    fi
+    echo "dot-migrate: removed chezmoi artifacts and migration leftovers"
+    if [ -x /snap/bin/chezmoi ]; then
+        echo "dot-migrate: snap package 'chezmoi' is still installed; remove with: snap remove chezmoi"
+    fi
 fi
 
 echo "dot-migrate: complete ($dst -> $mise_dir)"
-if [ -n "$backup_dir" ]; then
+if [ -n "$backup_dir" ] && [ "$remove_chezmoi" -eq 0 ]; then
     echo "dot-migrate: previous mise config backed up to $backup_dir"
 fi
 if [ "$remove_chezmoi" -eq 0 ]; then
-    echo "dot-migrate: after verifying, you can remove ~/.local/bin/chezmoi, ~/.config/chezmoi, and $dst/home/.chezmoidata"
+    echo "dot-migrate: after verifying, you can remove ~/.local/bin/chezmoi, ~/.config/chezmoi, ~/.cache/chezmoi, and $dst/home/.chezmoidata"
 fi
