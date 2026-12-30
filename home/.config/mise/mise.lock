@@ -12536,7 +12536,7 @@ specifiers = ["1.0.121"]
 
 [[tools."npm:acpx"]]
 version = "0.27.4"
-aube = { path = "locks/npm-acpx/0.27.4", digest = "sha256:8285bcb0d9d6119e048f663285e37dc53e473eb18087258c28fb552709962337" }
+aube = { path = "locks/npm-acpx/0.27.4", digest = "sha256:903f617c2905496330de9cb04447e9be64795348c692f806ebb3fcd3a85c129b" }
 backend = "npm:acpx"
 specifiers = ["0.27.4"]
 
@@ -12554,7 +12554,7 @@ repository = "github.com/vercel-labs/agent-browser"
 
 [[tools."npm:bash-language-server"]]
 version = "5.8.1"
-aube = { path = "locks/npm-bash-language-server/5.8.1", digest = "sha256:c211b6123e6e8967e02b459ea1721e5bb36cd9f4c200f2523ae1339118087bfa" }
+aube = { path = "locks/npm-bash-language-server/5.8.1", digest = "sha256:583fc2e5b4571e2e9c6dfdefb252e29eb95a628e93526d697c15b4f18cb341ba" }
 backend = "npm:bash-language-server"
 specifiers = ["5.8.1"]
 
@@ -12566,13 +12566,13 @@ specifiers = ["7.1.2"]
 
 [[tools."npm:vscode-langservers-extracted"]]
 version = "4.10.0"
-aube = { path = "locks/npm-vscode-langservers-extracted/4.10.0", digest = "sha256:cfcde76c1138b72ec42fbaa9ffa06cc0e4a64bb3343ae5399e3a54d8b9a15de6" }
+aube = { path = "locks/npm-vscode-langservers-extracted/4.10.0", digest = "sha256:d69e532dcdb586d1e15ca48b5e4ecfdf1cb8a44fea5d7999931e7e4437d30877" }
 backend = "npm:vscode-langservers-extracted"
 specifiers = ["4.10.0"]
 
 [[tools."npm:yaml-language-server"]]
 version = "2.0.0"
-aube = { path = "locks/npm-yaml-language-server/2.0.0", digest = "sha256:4668794d463742e870107228fb3632e3e0221e9fdf2bc4768cca7553bfd1a7e5" }
+aube = { path = "locks/npm-yaml-language-server/2.0.0", digest = "sha256:f074596384a9c3336cda6a03b347a45b2a864738ae3fc008a3ca92f98de283bc" }
 backend = "npm:yaml-language-server"
 specifiers = ["2.0.0"]
 
