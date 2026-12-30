@@ -100,6 +100,13 @@ ref = "583b65a74d801452949eee62242c1e432b804b1e"
 commit = "583b65a74d801452949eee62242c1e432b804b1e"
 checksum = "blake3:91d80f5027dc1b666315e7fa099fe0b359396359625b246467b91081d0d9773f"
 
+[[skills.obelisk]]
+source = "github:tommy0103/obelisk-skill"
+path = "skills/obelisk"
+ref = "d32d1b9494b9529b3f642397d4def36a7c1a5715"
+commit = "d32d1b9494b9529b3f642397d4def36a7c1a5715"
+checksum = "blake3:937f0ab3cefcb6cf5ad11150a476f82d81a0cef87f32de716f0ced5988c9d1dc"
+
 [[skills.pptx]]
 source = "github:anthropics/skills"
 path = "skills/pptx"
@@ -12400,6 +12407,12 @@ url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 [tools.node."platforms.windows-x64-baseline"]
 checksum = "sha256:d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37de1e"
 url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
+
+[[tools."npm:@obelisk-apps/cli"]]
+version = "1.0.0-rc.1"
+aube = { path = "locks/npm-obelisk-apps-cli/1.0.0-rc.1", digest = "sha256:926699249cea76d18eacc4669b5bbcc226584e938e94ead1c6f6e136471fc623" }
+backend = "npm:@obelisk-apps/cli"
+specifiers = ["1.0.0-rc.1"]
 
 [[tools."npm:@opencode/cli"]]
 version = "2.6.7"
