@@ -87,7 +87,8 @@ aqua.registry_cache_ttl = "1d"
 fetch_remote_versions_timeout = "30s"
 
 [settings.skills]
-dir = "~/.agents/skills"
+dir = ".agents/skills"
+global_dirs = [".agents/skills"]
 auto_sync = true
 prune = true
 
