@@ -331,7 +331,21 @@ postinstall = ""
 
 [tasks.dot-update]
 description = "Pull dotfiles repo and run mise bootstrap"
-run = 'git -C "${DOTFILES_DIR:-$HOME/.dotfiles}" pull --ff-only && mise bootstrap --prune-dotfiles'
+run = """
+(
+  cd "${DOTFILES_DIR:-$HOME/.dotfiles}" || exit 1
+  lock=home/.config/mise/mise.lock
+  if git diff --quiet -- "$lock" || ! git diff --cached --quiet -- "$lock"; then
+    git pull --ff-only
+  else
+    git stash push -m 'dot-update: mise.lock' -- "$lock" || exit 1
+    status=0
+    git pull --ff-only || status=$?
+    git stash pop || exit 1
+    exit "$status"
+  fi
+) && mise bootstrap --prune-dotfiles
+"""
 
 [tasks.dot-apply]
 description = "Apply dotfiles and run idempotent setup tasks"
